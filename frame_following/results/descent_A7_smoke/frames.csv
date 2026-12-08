@@ -1,0 +1,10 @@
+run,frame,mode,found,inside,truth_x,truth_y,ms,err_px,k,k_margin,vote
+tracker,f0000,full,True,True,540.1,331.68,165.4,0.27,7,9.28,7
+tracker,f0020,full,True,True,647.52,414.77,161.5,0.38,7,7.8,7
+tracker,f0039,full,True,True,674.12,328.73,156.2,0.05,7,6.25,7
+tracker_cv,f0000,full,True,True,540.1,331.68,145.6,0.27,7,9.28,7
+tracker_cv,f0020,full,True,True,647.52,414.77,154.5,0.38,7,7.8,7
+tracker_cv,f0039,full,True,True,674.12,328.73,171.3,0.05,7,6.25,7
+per_frame,f0000,full,True,True,540.1,331.68,152.0,0.27,7,9.28,7
+per_frame,f0020,full,True,True,647.52,414.77,157.7,0.38,7,7.8,7
+per_frame,f0039,full,True,True,674.12,328.73,152.7,0.05,7,6.25,7

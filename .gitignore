@@ -1,0 +1,6 @@
+renders/
+renders_*.log
+__pycache__/
+*.pyc
+detector_eval/out/overlays/
+detector_eval/out/sheet.png
