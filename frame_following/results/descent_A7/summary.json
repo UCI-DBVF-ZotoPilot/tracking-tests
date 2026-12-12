@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "sequence": "descent_A7",
+    "frames": 40,
+    "t_s": [
+      0,
+      6
+    ],
+    "height_m": [
+      10,
+      2
+    ],
+    "k_true": 7,
+    "bad_px": 10.0,
+    "spp": 128,
+    "rings": "0.055:0.075,0.095:0.125,0.130:0.148@k7"
+  },
+  "runs": [
+    {
+      "run": "tracker",
+      "frames": 40,
+      "in_view": 40,
+      "found": 40,
+      "correct": 40,
+      "wrong": 0,
+      "err_median_px": 0.25,
+      "err_max_px": 0.46,
+      "modes": {
+        "full": 38,
+        "roi": 2
+      },
+      "ms_median": 136.9,
+      "ms_roi_median": 1.4,
+      "id_frames_accepted": 40,
+      "id_frames_wrong": 0,
+      "id_vote_final": 7,
+      "id_vote_correct_from_frame": 0,
+      "longest_gap_frames": 0
+    },
+    {
+      "run": "tracker_cv",
+      "frames": 40,
+      "in_view": 40,
+      "found": 40,
+      "correct": 40,
+      "wrong": 0,
+      "err_median_px": 0.25,
+      "err_max_px": 0.46,
+      "modes": {
+        "full": 21,
+        "roi": 19
+      },
+      "ms_median": 136.3,
+      "ms_roi_median": 3.5,
+      "id_frames_accepted": 40,
+      "id_frames_wrong": 0,
+      "id_vote_final": 7,
+      "id_vote_correct_from_frame": 0,
+      "longest_gap_frames": 0
+    },
+    {
+      "run": "per_frame",
+      "frames": 40,
+      "in_view": 40,
+      "found": 40,
+      "correct": 40,
+      "wrong": 0,
+      "err_median_px": 0.25,
+      "err_max_px": 0.46,
+      "modes": {
+        "full": 40
+      },
+      "ms_median": 168.8,
+      "ms_roi_median": null,
+      "id_frames_accepted": 40,
+      "id_frames_wrong": 0,
+      "id_vote_final": 7,
+      "id_vote_correct_from_frame": 0,
+      "longest_gap_frames": 0
+    }
+  ]
+}
