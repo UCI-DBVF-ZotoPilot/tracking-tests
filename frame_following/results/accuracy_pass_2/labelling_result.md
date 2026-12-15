@@ -3,6 +3,10 @@
 Implemented in payload_vision 8a5e7ec (`DetectorConfig.label_rings`, off by default), after the render
 geometry fix (sim2real 62205bc, truth tracking_tests 1bc6db5). Plan: `labelling_plan.md`.
 
+**Update:** the 4 m limit is lifted (user, 2026-12-14): `label_max_depth_m` now defaults to no limit, so
+the labelled centre is used at every height; labelling itself stays off by default. The re-run with the
+new default (`data/eval_lab_default.json`) reproduces the "no limit" column exactly, IDs 712/712 correct.
+
 Tracker on the four sequences, median / p95 / max px against the corrected truth
 (`python scripts/evaluate.py --tag lab_4m --labelled`, `... --tag lab_nolimit --labelled --set label_max_depth_m=100`):
 
@@ -20,8 +24,7 @@ Tracker on the four sequences, median / p95 / max px against the corrected truth
 - IDs correct on every frame in every run. detector_eval with defaults: identical to fix 1 except timings.
 - ROI time, descent100_full median / max: 2.1 / 8.2 ms -> 2.7 / 8.7 ms with labelling.
 - Methods used (no limit, descent100_full): pair 394, inner 204, none 3.
-- The 4 m limit was the approved conservative default, chosen when the far-range numbers were still
-  measured against the magnified truth. Without it every sequence and band is better; recommend
-  `label_max_depth_m` = 100 (or removing the limit) after a look at real footage.
+- The 4 m limit was the first default, chosen when the far-range numbers were still measured against the
+  magnified truth. Without it every sequence and band is better, so it was lifted.
 - Open: above ~4 m usually only inner edges are labelled ("inner"), keeping their ~0.1 px bias; the
   1.9-2.5 m max (0.302 px) is one frame.
