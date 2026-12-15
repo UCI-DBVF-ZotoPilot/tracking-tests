@@ -1,0 +1,116 @@
+{
+ "name": "descent_noisy_light_s1",
+ "kind": "descent_noisy",
+ "frames": 601,
+ "fps": 100.0,
+ "seed": 1,
+ "wind": "light",
+ "mount": "hard",
+ "nav": "gnss",
+ "w20_ms": 7.71666,
+ "wind_to_azimuth_deg": 251.65243707726086,
+ "level_scale": 1.0,
+ "t_end_s": 6.0,
+ "image_motion": {
+  "step_px_median": 1.3280786543549046,
+  "step_px_p95": 2.8994300493664076,
+  "step_px_max": 4.317501066584758,
+  "step_px_max_frame": 15,
+  "centre_offset_px_max": 201.47773629569554,
+  "edge_clearance_centre_px_min": 201.4129194102615,
+  "edge_clearance_outer_ring_px_min": 177.24214839051615,
+  "edge_clearance_min_frame": 296,
+  "frames_out_of_view": 0,
+  "steps_over_half_gate": 0,
+  "gate_px_range": [
+   11.923343519893718,
+   75.33419503241953
+  ]
+ },
+ "attitude": {
+  "cam_roll_deg": {
+   "mean": 5.992387941014219,
+   "std": 1.9566346378468185,
+   "absmax": 10.58241023499157
+  },
+  "cam_pitch_deg": {
+   "mean": -5.071270724845714,
+   "std": 1.7612987743524267,
+   "absmax": 8.10310359008091
+  },
+  "drone_roll_deg": {
+   "mean": 5.99378197221939,
+   "std": 1.9564019898132272,
+   "absmax": 10.550304342537357
+  },
+  "drone_pitch_deg": {
+   "mean": -5.07304181203634,
+   "std": 1.7617480132290795,
+   "absmax": 8.085668978649716
+  }
+ },
+ "position_error_vs_nominal_m": {
+  "dx": 0.038170032892524304,
+  "dy": 0.13830898995084415,
+  "h": 0.06998441981921799
+ },
+ "params": {
+  "FT": 0.3048,
+  "KT": 0.514444,
+  "G": 9.80665,
+  "W20_KT": {
+   "calm": 0.0,
+   "light": 15.0,
+   "moderate": 30.0,
+   "severe": 45.0
+  },
+  "Z0_FT": 0.15,
+  "H_MIN_TURB_FT": 10.0,
+  "V_TAYLOR_MIN": 0.5,
+  "DRAG_XY": 0.1996,
+  "DRAG_Z": 0.5,
+  "OMEGA_ATT": 20.0,
+  "OMEGA_POS": 1.5,
+  "ZETA_POS": 0.7,
+  "KI_RATIO": 0.2,
+  "OMEGA_Z": 2.0,
+  "ZETA_Z": 0.8,
+  "SIGMA_ATT_LIGHT_DEG": 2.17,
+  "RATE_RMS_DEG_S": 5.15,
+  "OMEGA_ATT_DIST": 2.3732718894009217,
+  "ZETA_ATT_DIST": 0.5,
+  "SIGMA_YAW_LIGHT_DEG": 1.0,
+  "OMEGA_YAW_DIST": 1.5,
+  "ZETA_YAW_DIST": 0.7,
+  "LEVEL_SCALE": {
+   "calm": 0.25,
+   "light": 1.0,
+   "moderate": 2.0,
+   "severe": 3.0
+  },
+  "SIGMA_VIB_RP_DEG": 0.05,
+  "SIGMA_VIB_YAW_DEG": 0.02,
+  "F_1P_HZ": 95.0,
+  "F_1P_WANDER_HZ": 3.0,
+  "VIB_TONE_FRACTION": 0.6,
+  "SIGMA_GIMBAL_DEG": 0.005,
+  "OMEGA_GIMBAL": 188.49555921538757,
+  "GNSS_CEP_M": 1.5,
+  "RTK_CEP_M": 0.01,
+  "CEP_TO_SIGMA": 1.1774,
+  "GNSS_TAU_S": 100.0,
+  "RTK_TAU_S": 10.0,
+  "BARO_SIGMA_MBAR": 0.012,
+  "M_PER_MBAR": 8.32413063352685,
+  "BARO_DRIFT_SIGMA_M": 0.3,
+  "BARO_DRIFT_TAU_S": 30.0,
+  "EST_ATT_SIGMA_DEG": 0.2,
+  "EST_ATT_TAU_S": 10.0,
+  "EST_YAW_SIGMA_DEG": 2.0,
+  "EST_YAW_TAU_S": 60.0,
+  "DT": 0.001,
+  "FPS": 100.0,
+  "BURN_IN_S": 60.0
+ },
+ "sources": "trajectories/noise_sources.md"
+}

@@ -1,6 +1,21 @@
 """Write a camera trajectory for s2r.renderPayloadPoses: a precision-landing descent over the payload.
 
     <sim2real>/.venv/Scripts/python.exe frame_following/make_trajectory.py descent [--frames 40]
+    <sim2real>/.venv/Scripts/python.exe frame_following/make_trajectory.py descent_noisy --wind moderate \
+        --mount hard --seed 1                       # 601 frames at 100 FPS, literature flight noise
+    <sim2real>/.venv/Scripts/python.exe frame_following/make_trajectory.py defaults   # prompt 06 set
+
+Noisy trajectories (flight_noise.py; parameters and sources in trajectories/noise_sources.md):
+
+* ``descent_noisy``: the descent's nominal path without the sine wobble (10 -> 2 m in 6 s, start
+  offset (1.2, -0.8) m converging exponentially, heading 0 -> 25 deg), flown through Dryden wind,
+  a closed-loop multirotor, attitude disturbance and camera vibration. Adds ``cam_roll_deg`` and
+  ``cam_pitch_deg`` (camera attitude, the convention in flight_noise.camera_look) plus the drone's
+  own roll/pitch; writes the navigation estimate to ``<name>_estimate.csv`` and the settings and
+  image-motion statistics to ``<name>_meta.json``.
+* ``ascent_noisy``: a go-around after an aborted landing: from the descent's end point at 2 m,
+  holding position over the payload (still on the ground) while climbing to 10 m in 6 s on a
+  minimum-jerk profile (peak 2.5 m/s), heading held at 25 deg.
 
 Trajectories (camera position relative to the payload, metres; heading in degrees):
 
@@ -49,12 +64,129 @@ def hover(n: int):
     return t, dx, dy, h, yaw
 
 
+OUTER_RING_M = 0.148     # outermost ring's outer radius (layout used for descent100_full, @k7)
+GATE_RING_M = 0.125      # the tracker's ROI gate is 0.5 x this ring's radius (as printed for the smooth paths)
+W_IMG, H_IMG = 1280, 800
+
+
+def descent_nominal(t):
+    """The descent without its sine 'wind wobble': the noise model supplies the wind."""
+    t = np.asarray(t, float)
+    decay = np.exp(-t / 2.0)
+    return 1.2 * decay, -0.8 * decay, 10.0 - 8.0 * t / 6.0, 25.0 * t / 6.0
+
+
+def ascent_nominal(t):
+    """Go-around: from the descent's end point, climb 2 -> 10 m in 6 s (minimum jerk), holding position."""
+    t = np.asarray(t, float)
+    x0, y0, _, yaw0 = (float(v) for v in descent_nominal(6.0))
+    s = np.clip(t / 6.0, 0.0, 1.0)
+    mj = 10 * s ** 3 - 15 * s ** 4 + 6 * s ** 5
+    return np.full_like(t, x0), np.full_like(t, y0), 2.0 + 8.0 * mj, np.full_like(t, yaw0)
+
+
+NOISY = {"descent_noisy": descent_nominal, "ascent_noisy": ascent_nominal}
+
+
+def image_track(dx, dy, h, yaw, roll=None, pitch=None):
+    """Payload ring centre per frame (distorted px, sim2real's projection via truth.py, camera attitude
+    by flight_noise.camera_look), the outer ring's radius in px, and the in-frame flag."""
+    from flight_noise import camera_look
+    from truth import K, ring_centre_px
+    n = len(dx)
+    roll = np.zeros(n) if roll is None else roll
+    pitch = np.zeros(n) if pitch is None else pitch
+    uv = np.empty((n, 2))
+    ok = np.empty(n, bool)
+    for i in range(n):
+        frm = np.array([dx[i], dy[i], h[i]])
+        to, up, _ = camera_look(frm, yaw[i], pitch[i], roll[i])
+        uv[i], ok[i] = ring_centre_px(frm, up, (0.0, 0.0), RING_Z, to)
+    z = np.asarray(h) - RING_Z
+    return uv, OUTER_RING_M * K[0, 0] / z, GATE_RING_M * K[0, 0] / z, ok
+
+
+def motion_stats(uv, r_px, gate_px, ok):
+    """px/frame motion of the payload and its closest approach to the frame edge."""
+    step = np.linalg.norm(np.diff(uv, axis=0), axis=1)
+    edge_c = np.minimum.reduce([uv[:, 0], W_IMG - uv[:, 0], uv[:, 1], H_IMG - uv[:, 1]])
+    edge_r = edge_c - r_px
+    i = int(np.argmin(edge_r))
+    over = step > 0.5 * gate_px[1:]
+    return {"step_px_median": float(np.median(step)), "step_px_p95": float(np.percentile(step, 95)),
+            "step_px_max": float(step.max()), "step_px_max_frame": int(np.argmax(step) + 1),
+            "centre_offset_px_max": float(np.linalg.norm(uv - [640.0, 400.0], axis=1).max()),
+            "edge_clearance_centre_px_min": float(edge_c.min()),
+            "edge_clearance_outer_ring_px_min": float(edge_r[i]), "edge_clearance_min_frame": i,
+            "frames_out_of_view": int((~ok).sum()),
+            "steps_over_half_gate": int(over.sum()), "gate_px_range": [float(gate_px.min()), float(gate_px.max())]}
+
+
+def write_noisy(kind, wind, mount, seed, nav, frames, out_dir, quiet=False):
+    import flight_noise as fn
+    fl = fn.simulate(NOISY[kind], frames, wind=wind, mount=mount, seed=seed, nav=nav)
+    name = f"{kind}_{wind}_s{seed}" + ("_gimbal" if mount == "gimbal" else "") + ("" if nav == "gnss" else f"_{nav}")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    csv_path = out_dir / f"{name}.csv"
+    tr, cam, est = fl.true, fl.camera, fl.estimate
+    with csv_path.open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["frame", "t_s", "cam_dx_m", "cam_dy_m", "height_m", "cam_yaw_deg", "cam_roll_deg",
+                    "cam_pitch_deg", "drone_roll_deg", "drone_pitch_deg"])
+        for i in range(frames):
+            w.writerow([i, f"{fl.t[i]:.4f}", f"{tr['dx'][i]:.5f}", f"{tr['dy'][i]:.5f}", f"{tr['h'][i]:.5f}",
+                        f"{cam['yaw'][i]:.4f}", f"{cam['roll'][i]:.4f}", f"{cam['pitch'][i]:.4f}",
+                        f"{tr['drone_roll'][i]:.4f}", f"{tr['drone_pitch'][i]:.4f}"])
+    with (out_dir / f"{name}_estimate.csv").open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["frame", "t_s", "est_dx_m", "est_dy_m", "est_height_m", "est_yaw_deg", "est_roll_deg",
+                    "est_pitch_deg"])
+        for i in range(frames):
+            w.writerow([i, f"{fl.t[i]:.4f}", f"{est['dx'][i]:.5f}", f"{est['dy'][i]:.5f}", f"{est['h'][i]:.5f}",
+                        f"{est['yaw'][i]:.4f}", f"{est['roll'][i]:.4f}", f"{est['pitch'][i]:.4f}"])
+    # read the CSV back so the statistics describe exactly what will be rendered
+    T = np.genfromtxt(csv_path, delimiter=",", names=True)
+    uv, r_px, gate, ok = image_track(T["cam_dx_m"], T["cam_dy_m"], T["height_m"], T["cam_yaw_deg"],
+                                     T["cam_roll_deg"], T["cam_pitch_deg"])
+    stats = motion_stats(uv, r_px, gate, ok)
+    params = {k: v for k, v in vars(fn).items() if k.isupper() and isinstance(v, (int, float, dict))}
+    meta = {"name": name, "kind": kind, "frames": frames, "fps": fn.FPS, **fl.info, "image_motion": stats,
+            "attitude": {k: {"mean": float(np.mean(v)), "std": float(np.std(v)), "absmax": float(np.abs(v).max())}
+                         for k, v in (("cam_roll_deg", cam["roll"]), ("cam_pitch_deg", cam["pitch"]),
+                                      ("drone_roll_deg", tr["drone_roll"]), ("drone_pitch_deg", tr["drone_pitch"]))},
+            "position_error_vs_nominal_m": {k: float(np.std(tr[k] - fl.nominal[k])) for k in ("dx", "dy", "h")},
+            "params": params, "sources": "trajectories/noise_sources.md"}
+    (out_dir / f"{name}_meta.json").write_text(json.dumps(meta, indent=1))
+    if not quiet:
+        print(f"wrote {csv_path.name} (+ _estimate.csv, _meta.json): wind {wind} (to {fl.info['wind_to_azimuth_deg']:.0f} deg), "
+              f"{mount} mount; payload px/frame median {stats['step_px_median']:.2f}, p95 {stats['step_px_p95']:.2f}, "
+              f"max {stats['step_px_max']:.2f}; outer ring nearest the edge {stats['edge_clearance_outer_ring_px_min']:.0f} px "
+              f"(frame {stats['edge_clearance_min_frame']}); out of view {stats['frames_out_of_view']} frames")
+    return csv_path, fl, uv, stats
+
+
+DEFAULTS = [("descent_noisy", "light", "hard"), ("descent_noisy", "moderate", "hard"),
+            ("ascent_noisy", "light", "hard"), ("ascent_noisy", "moderate", "hard"),
+            ("descent_noisy", "moderate", "gimbal")]
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("name", choices=["descent", "hover"])
-    ap.add_argument("--frames", type=int, default=40)
+    ap.add_argument("name", choices=["descent", "hover", "descent_noisy", "ascent_noisy", "defaults"])
+    ap.add_argument("--frames", type=int, default=None, help="default 40 (descent, hover), 601 (noisy)")
     ap.add_argument("--out", type=Path, default=None, help="CSV path (default trajectories/<name>.csv)")
+    ap.add_argument("--wind", choices=["calm", "light", "moderate", "severe"], default="light")
+    ap.add_argument("--mount", choices=["hard", "gimbal"], default="hard")
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--nav", choices=["gnss", "rtk"], default="gnss", help="navigation-estimate source")
     a = ap.parse_args()
+    if a.name in NOISY or a.name == "defaults":
+        out_dir = a.out or HERE / "trajectories"
+        jobs = DEFAULTS if a.name == "defaults" else [(a.name, a.wind, a.mount)]
+        for kind, wind, mount in jobs:
+            write_noisy(kind, wind, mount, a.seed, a.nav, a.frames or 601, out_dir)
+        return
+    a.frames = a.frames or 40
     t, dx, dy, h, yaw = {"descent": descent, "hover": hover}[a.name](a.frames)
     out = a.out or HERE / "trajectories" / f"{a.name}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
