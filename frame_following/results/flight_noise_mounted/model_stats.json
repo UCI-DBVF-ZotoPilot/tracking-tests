@@ -1,0 +1,413 @@
+{
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "method": "hard mount, descent, 601 frames at 100 FPS -> every 4th frame -> motion_lib.segment_stats (same as the video)",
+ "video": {
+  "descent_upper": {
+   "image_angle_jitter_hp0p5_rms_deg": 0.9486087917478134,
+   "image_angle_rate_rms_deg_s": 12.725781609467255,
+   "jitter_to_mean_motion_ratio": 1.4358179431236382,
+   "intermittency_image_rate.kurtosis": 4.365909891877262,
+   "intermittency_image_rate.top10pct_window_var_share": 0.21608575756193904,
+   "yaw_rate_rms_about_mean_deg_s": 3.147182486636071,
+   "yaw_wander_detrended_std_deg": 1.5616053109060817,
+   "image_rate_psd_slope_0p5_5hz": -1.1183462965819233,
+   "image_rate_psd_broken_fit.corner_hz": 3.363473836951943,
+   "image_rate_psd_broken_fit.slope_below": -0.2827247300606256,
+   "image_rate_psd_broken_fit.slope_above": -6.32342629589406,
+   "yaw_rate_psd_slope_0p5_5hz": -1.224069395989561,
+   "descent.tau_slope": -0.29785975541321325,
+   "descent.speed_cv_about_tau_trend": 0.15839407123238833,
+   "descent.speed_cv_hp0p3hz": 0.12743770656158654,
+   "descent.speed_ratio_psd_peak_hz": 0.21551724137931036
+  },
+  "descent_final": {
+   "image_angle_jitter_hp0p5_rms_deg": 1.0408546466745112,
+   "image_angle_rate_rms_deg_s": 22.723387026911535,
+   "jitter_to_mean_motion_ratio": 1.1601786258026323,
+   "intermittency_image_rate.kurtosis": 9.523671595631685,
+   "intermittency_image_rate.top10pct_window_var_share": 0.20326173455364777,
+   "yaw_rate_rms_about_mean_deg_s": 2.73779002635812,
+   "yaw_wander_detrended_std_deg": 1.3143853156626726,
+   "image_rate_psd_slope_0p5_5hz": -1.0133254367956506,
+   "image_rate_psd_broken_fit.corner_hz": 3.055437712322679,
+   "image_rate_psd_broken_fit.slope_below": -0.18262412850068865,
+   "image_rate_psd_broken_fit.slope_above": -5.088931500369575,
+   "yaw_rate_psd_slope_0p5_5hz": -1.0859653009092882,
+   "descent.tau_slope": -0.6913339222848977,
+   "descent.speed_cv_about_tau_trend": 0.18892450825131143,
+   "descent.speed_cv_hp0p3hz": 0.1158486171651568,
+   "descent.speed_ratio_psd_peak_hz": 0.390625
+  },
+  "hover_slow_climb": {
+   "image_angle_jitter_hp0p5_rms_deg": 2.381546662021005,
+   "image_angle_rate_rms_deg_s": 25.60978533985169,
+   "jitter_to_mean_motion_ratio": 2.1417088311775645,
+   "intermittency_image_rate.kurtosis": 11.421901431901746,
+   "intermittency_image_rate.top10pct_window_var_share": 0.5112099405459966,
+   "yaw_rate_rms_about_mean_deg_s": 3.0089337989583083,
+   "yaw_wander_detrended_std_deg": 0.5092972346510741,
+   "image_rate_psd_slope_0p5_5hz": -1.5852685369586714,
+   "image_rate_psd_broken_fit.corner_hz": 3.0889454125535143,
+   "image_rate_psd_broken_fit.slope_below": -0.14905532653103548,
+   "image_rate_psd_broken_fit.slope_above": -7.192156909692871,
+   "yaw_rate_psd_slope_0p5_5hz": 0.5585540537796174
+  }
+ },
+ "models": {
+  "06_light": {
+   "image_angle_jitter_hp0p5_rms_deg": {
+    "mean": 0.8023317540734994,
+    "min": 0.601181533380983,
+    "max": 0.992537055133372
+   },
+   "image_angle_rate_rms_deg_s": {
+    "mean": 7.532709505145268,
+    "min": 6.351063280412624,
+    "max": 8.864717849944235
+   },
+   "jitter_to_mean_motion_ratio": {
+    "mean": 1.0211336991760602,
+    "min": 0.617055045503702,
+    "max": 1.3823232692130132
+   },
+   "intermittency_image_rate.kurtosis": {
+    "mean": 3.156072791141897,
+    "min": 2.512806657257535,
+    "max": 5.321408712168344
+   },
+   "intermittency_image_rate.top10pct_window_var_share": {
+    "mean": 0.25683041353013847,
+    "min": 0.22471193290498148,
+    "max": 0.30251577240575084
+   },
+   "yaw_rate_rms_about_mean_deg_s": {
+    "mean": 1.5844477936047268,
+    "min": 1.0155188575674048,
+    "max": 2.055255600025112
+   },
+   "yaw_wander_detrended_std_deg": {
+    "mean": 0.8070980340789955,
+    "min": 0.39483651710553924,
+    "max": 1.238877888998725
+   },
+   "image_rate_psd_slope_0p5_5hz": {
+    "mean": -1.978067365286397,
+    "min": -2.599419917890835,
+    "max": -1.4437727682733952
+   },
+   "image_rate_psd_broken_fit.corner_hz": {
+    "mean": 3.102033227456724,
+    "min": 1.372236060452756,
+    "max": 4.4921875
+   },
+   "image_rate_psd_broken_fit.slope_below": {
+    "mean": -2.1124441357883383,
+    "min": -3.1401484737298215,
+    "max": -0.9400128681312545
+   },
+   "image_rate_psd_broken_fit.slope_above": {
+    "mean": -2.783529851333297,
+    "min": -21.3992285638989,
+    "max": 9.057393500155843
+   },
+   "yaw_rate_psd_slope_0p5_5hz": {
+    "mean": -1.2643099572700423,
+    "min": -2.365044801040005,
+    "max": -0.42208692881654947
+   },
+   "descent.tau_slope": {
+    "mean": -0.9567175348979691,
+    "min": -1.1139919800758757,
+    "max": -0.8668040651146454
+   },
+   "descent.speed_cv_about_tau_trend": {
+    "mean": 0.06049260438315777,
+    "min": 0.03490194468028867,
+    "max": 0.09345149266026023
+   },
+   "descent.speed_cv_hp0p3hz": {
+    "mean": 0.038069719717931376,
+    "min": 0.028998758682771134,
+    "max": 0.06218336797039983
+   },
+   "descent.speed_ratio_psd_peak_hz": {
+    "mean": 0.2685546875,
+    "min": 0.1953125,
+    "max": 0.390625
+   }
+  },
+  "06_moderate": {
+   "image_angle_jitter_hp0p5_rms_deg": {
+    "mean": 1.6257006067726831,
+    "min": 1.2064481441613313,
+    "max": 2.037460309264145
+   },
+   "image_angle_rate_rms_deg_s": {
+    "mean": 15.175225459710543,
+    "min": 12.385689072924468,
+    "max": 17.436112504847998
+   },
+   "jitter_to_mean_motion_ratio": {
+    "mean": 0.9709398639464595,
+    "min": 0.5776022548421302,
+    "max": 1.2845103288987503
+   },
+   "intermittency_image_rate.kurtosis": {
+    "mean": 3.178387765046418,
+    "min": 2.2958054156008894,
+    "max": 5.733235997309085
+   },
+   "intermittency_image_rate.top10pct_window_var_share": {
+    "mean": 0.26821803619620566,
+    "min": 0.2377430387426592,
+    "max": 0.3171342285901718
+   },
+   "yaw_rate_rms_about_mean_deg_s": {
+    "mean": 3.628078867912092,
+    "min": 1.8845168075435645,
+    "max": 4.782253781522457
+   },
+   "yaw_wander_detrended_std_deg": {
+    "mean": 1.8081350972297825,
+    "min": 0.7532902570821904,
+    "max": 3.0225583034620858
+   },
+   "image_rate_psd_slope_0p5_5hz": {
+    "mean": -2.107390384765569,
+    "min": -2.635827802204727,
+    "max": -1.583793971265373
+   },
+   "image_rate_psd_broken_fit.corner_hz": {
+    "mean": 2.225713423546268,
+    "min": 0.78125,
+    "max": 4.360960458341801
+   },
+   "image_rate_psd_broken_fit.slope_below": {
+    "mean": -1.7778961202837067,
+    "min": -3.088005061176528,
+    "max": -0.9402571336465939
+   },
+   "image_rate_psd_broken_fit.slope_above": {
+    "mean": -5.279242567745242,
+    "min": -21.231536717733555,
+    "max": -1.3339998000943936
+   },
+   "yaw_rate_psd_slope_0p5_5hz": {
+    "mean": -1.5377249024938084,
+    "min": -2.3938873510799397,
+    "max": -0.5321235100677126
+   },
+   "descent.tau_slope": {
+    "mean": -1.037871220784958,
+    "min": -1.4271916949857697,
+    "max": -0.762079592436979
+   },
+   "descent.speed_cv_about_tau_trend": {
+    "mean": 0.14669589436347646,
+    "min": 0.10116773385776827,
+    "max": 0.19957821146132293
+   },
+   "descent.speed_cv_hp0p3hz": {
+    "mean": 0.09743348319864852,
+    "min": 0.08133348605837348,
+    "max": 0.1477870181515947
+   },
+   "descent.speed_ratio_psd_peak_hz": {
+    "mean": 0.3662109375,
+    "min": 0.1953125,
+    "max": 0.78125
+   }
+  },
+  "mounted_realistic_light": {
+   "image_angle_jitter_hp0p5_rms_deg": {
+    "mean": 0.6546780339624894,
+    "min": 0.38356029356728827,
+    "max": 1.1880400036067988
+   },
+   "image_angle_rate_rms_deg_s": {
+    "mean": 6.76324526206921,
+    "min": 4.292757200492085,
+    "max": 9.56265817336568
+   },
+   "jitter_to_mean_motion_ratio": {
+    "mean": 1.1520178642335481,
+    "min": 0.5469214996361681,
+    "max": 2.0849519452711207
+   },
+   "intermittency_image_rate.kurtosis": {
+    "mean": 4.433324093197903,
+    "min": 3.1425023907670884,
+    "max": 5.907759230460078
+   },
+   "intermittency_image_rate.top10pct_window_var_share": {
+    "mean": 0.32891550154755855,
+    "min": 0.23387166562359135,
+    "max": 0.3890203847006086
+   },
+   "yaw_rate_rms_about_mean_deg_s": {
+    "mean": 1.9832566950573574,
+    "min": 1.440226360090028,
+    "max": 2.4860447526087412
+   },
+   "yaw_wander_detrended_std_deg": {
+    "mean": 1.0099444774644954,
+    "min": 0.6515251857620161,
+    "max": 1.2806254341051568
+   },
+   "image_rate_psd_slope_0p5_5hz": {
+    "mean": -1.5207388562048254,
+    "min": -2.0710678863278016,
+    "max": -1.180322206916174
+   },
+   "image_rate_psd_broken_fit.corner_hz": {
+    "mean": 2.967245416958114,
+    "min": 0.78125,
+    "max": 4.4921875
+   },
+   "image_rate_psd_broken_fit.slope_below": {
+    "mean": -1.3979896253579387,
+    "min": -3.3274674338508925,
+    "max": 0.537193895837941
+   },
+   "image_rate_psd_broken_fit.slope_above": {
+    "mean": -5.558532993736529,
+    "min": -20.012037868221185,
+    "max": 1.2485152400791946
+   },
+   "yaw_rate_psd_slope_0p5_5hz": {
+    "mean": -1.6629282550342321,
+    "min": -2.2785676732971067,
+    "max": -1.3034210496583656
+   },
+   "descent.tau_slope": {
+    "mean": -0.6032525036540102,
+    "min": -0.7049715593598536,
+    "max": -0.49988353481647263
+   },
+   "descent.speed_cv_about_tau_trend": {
+    "mean": 0.09960546506761196,
+    "min": 0.06818138087799042,
+    "max": 0.12743593427252398
+   },
+   "descent.speed_cv_hp0p3hz": {
+    "mean": 0.05893263887747934,
+    "min": 0.03402299229391784,
+    "max": 0.07632547230280931
+   },
+   "descent.speed_ratio_psd_peak_hz": {
+    "mean": 0.3662109375,
+    "min": 0.1953125,
+    "max": 0.5859375
+   }
+  },
+  "mounted_realistic_moderate": {
+   "image_angle_jitter_hp0p5_rms_deg": {
+    "mean": 1.333088311569207,
+    "min": 0.7694761476172756,
+    "max": 2.3514866856140557
+   },
+   "image_angle_rate_rms_deg_s": {
+    "mean": 13.670831657267431,
+    "min": 8.534572207195406,
+    "max": 19.220844241901208
+   },
+   "jitter_to_mean_motion_ratio": {
+    "mean": 1.0684593998137257,
+    "min": 0.49910351640969464,
+    "max": 1.8478260227629375
+   },
+   "intermittency_image_rate.kurtosis": {
+    "mean": 4.34309843045674,
+    "min": 3.1575727489357037,
+    "max": 5.459125182228215
+   },
+   "intermittency_image_rate.top10pct_window_var_share": {
+    "mean": 0.33452642052644393,
+    "min": 0.2639968078799538,
+    "max": 0.38667668053616033
+   },
+   "yaw_rate_rms_about_mean_deg_s": {
+    "mean": 3.8565349483853835,
+    "min": 2.1398849958003296,
+    "max": 5.1028264040240385
+   },
+   "yaw_wander_detrended_std_deg": {
+    "mean": 1.9218989073994164,
+    "min": 1.0400764137928917,
+    "max": 2.9573000999956567
+   },
+   "image_rate_psd_slope_0p5_5hz": {
+    "mean": -1.669487457071782,
+    "min": -2.339206521714714,
+    "max": -1.1652157925157458
+   },
+   "image_rate_psd_broken_fit.corner_hz": {
+    "mean": 2.4431325191798603,
+    "min": 0.78125,
+    "max": 4.4921875
+   },
+   "image_rate_psd_broken_fit.slope_below": {
+    "mean": -1.5313748221679928,
+    "min": -3.2770399960819736,
+    "max": 0.4721442317272486
+   },
+   "image_rate_psd_broken_fit.slope_above": {
+    "mean": -4.798083597229019,
+    "min": -14.949485979380793,
+    "max": -0.91311510324803
+   },
+   "yaw_rate_psd_slope_0p5_5hz": {
+    "mean": -1.4969247806537884,
+    "min": -2.406348009680197,
+    "max": -0.32388973977631824
+   },
+   "descent.tau_slope": {
+    "mean": -0.6759641724836343,
+    "min": -0.9792728300509675,
+    "max": -0.4770303603432861
+   },
+   "descent.speed_cv_about_tau_trend": {
+    "mean": 0.15504724276262438,
+    "min": 0.11431319516092472,
+    "max": 0.19978431459841248
+   },
+   "descent.speed_cv_hp0p3hz": {
+    "mean": 0.10177552306159526,
+    "min": 0.07075438306693409,
+    "max": 0.1374904454460665
+   },
+   "descent.speed_ratio_psd_peak_hz": {
+    "mean": 0.2685546875,
+    "min": 0.1953125,
+    "max": 0.390625
+   }
+  }
+ },
+ "labels": {
+  "image_angle_jitter_hp0p5_rms_deg": "image angle jitter > 0.5 Hz, RMS per axis (deg)",
+  "image_angle_rate_rms_deg_s": "image angular rate RMS (deg/s)",
+  "jitter_to_mean_motion_ratio": "jitter / mean image motion (FOV-free)",
+  "intermittency_image_rate.kurtosis": "kurtosis of the image rate (3 = Gaussian)",
+  "intermittency_image_rate.top10pct_window_var_share": "variance share of the top 10 % of 1 s windows (0.1 = steady)",
+  "yaw_rate_rms_about_mean_deg_s": "yaw rate RMS about its mean (deg/s)",
+  "yaw_wander_detrended_std_deg": "yaw wander, detrended std (deg)",
+  "image_rate_psd_slope_0p5_5hz": "image-rate PSD log-log slope 0.5-5 Hz",
+  "image_rate_psd_broken_fit.corner_hz": "image-rate PSD corner (Hz)",
+  "image_rate_psd_broken_fit.slope_below": "image-rate PSD slope below the corner",
+  "image_rate_psd_broken_fit.slope_above": "image-rate PSD slope above the corner (to 5 Hz)",
+  "yaw_rate_psd_slope_0p5_5hz": "yaw-rate PSD slope 0.5-5 Hz",
+  "descent.tau_slope": "time-to-contact slope (-1 constant speed, 0 exponential)",
+  "descent.speed_cv_about_tau_trend": "descent speed CV about the trend",
+  "descent.speed_cv_hp0p3hz": "descent speed CV above 0.3 Hz",
+  "descent.speed_ratio_psd_peak_hz": "descent speed variation, PSD peak (Hz)"
+ }
+}

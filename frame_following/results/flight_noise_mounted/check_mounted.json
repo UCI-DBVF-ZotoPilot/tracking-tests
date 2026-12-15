@@ -1,0 +1,190 @@
+{
+ "grass_region_m": [
+  -35.0,
+  95.0,
+  -20.0,
+  20.0
+ ],
+ "payload_at_m": [
+  30.48,
+  0.0
+ ],
+ "trajectories": {
+  "descent_mounted_light_s1": {
+   "image_motion": {
+    "step_px_median": 1.373684876870034,
+    "step_px_p95": 2.9542150826114093,
+    "step_px_max": 4.626412191783903,
+    "step_px_max_frame": 15,
+    "centre_offset_px_max": 202.03161624072916,
+    "edge_clearance_centre_px_min": 201.0347538557114,
+    "edge_clearance_outer_ring_px_min": 175.10551686240254,
+    "edge_clearance_min_frame": 283,
+    "frames_out_of_view": 0,
+    "steps_over_half_gate": 0,
+    "gate_px_range": [
+     11.895706146258593,
+     75.42413948654436
+    ]
+   },
+   "frames_out_of_view": [],
+   "outer_ring_cut_frames": [],
+   "footprint": {
+    "x_min_m": 20.66854656269719,
+    "x_max_m": 36.31328261970846,
+    "abs_y_max_m": 6.275239447519818,
+    "max_corner_angle_from_nadir_deg": 51.677760573263,
+    "inside_grass": true,
+    "margin_to_grass_edge_m": 13.724760552480182
+   },
+   "height_start_end_m": [
+    10.04706,
+    1.95099
+   ],
+   "descent_rate_max_ms": 1.7060000000000173,
+   "attitude_abs_max_deg": 11.90436560006454,
+   "frame_to_frame_attitude_rate_max_deg_s": 28.422244809303876,
+   "smear_within_exposure_from_that_rate_px": 0.02495715753995079,
+   "profile": "mounted_realistic"
+  },
+  "descent_mounted_moderate_s1": {
+   "image_motion": {
+    "step_px_median": 2.4671421859177376,
+    "step_px_p95": 5.474076502431023,
+    "step_px_max": 8.076949564010755,
+    "step_px_max_frame": 3,
+    "centre_offset_px_max": 455.5000096739568,
+    "edge_clearance_centre_px_min": -45.198773506293946,
+    "edge_clearance_outer_ring_px_min": -71.42913938827664,
+    "edge_clearance_min_frame": 283,
+    "frames_out_of_view": 79,
+    "steps_over_half_gate": 8,
+    "gate_px_range": [
+     11.869551803983539,
+     75.41617994275394
+    ]
+   },
+   "frames_out_of_view": [
+    [
+     248,
+     326
+    ]
+   ],
+   "outer_ring_cut_frames": [
+    [
+     242,
+     344
+    ]
+   ],
+   "footprint": {
+    "x_min_m": 13.910055283450777,
+    "x_max_m": 34.913777634420796,
+    "abs_y_max_m": 9.333515948940322,
+    "max_corner_angle_from_nadir_deg": 63.91690581899958,
+    "inside_grass": true,
+    "margin_to_grass_edge_m": 10.666484051059678
+   },
+   "height_start_end_m": [
+    10.06824,
+    1.95115
+   ],
+   "descent_rate_max_ms": 1.7444999999999595,
+   "attitude_abs_max_deg": 24.185591733302704,
+   "frame_to_frame_attitude_rate_max_deg_s": 45.38096957976987,
+   "smear_within_exposure_from_that_rate_px": 0.03984836576832547,
+   "profile": "mounted_realistic"
+  },
+  "descent_noisy_light_s1": {
+   "image_motion": {
+    "step_px_median": 1.3280786543549046,
+    "step_px_p95": 2.8994300493664076,
+    "step_px_max": 4.317501066584758,
+    "step_px_max_frame": 15,
+    "centre_offset_px_max": 201.47773629569554,
+    "edge_clearance_centre_px_min": 201.4129194102615,
+    "edge_clearance_outer_ring_px_min": 177.24214839051615,
+    "edge_clearance_min_frame": 296,
+    "frames_out_of_view": 0,
+    "steps_over_half_gate": 0,
+    "gate_px_range": [
+     11.923343519893718,
+     75.33419503241953
+    ]
+   },
+   "frames_out_of_view": [],
+   "outer_ring_cut_frames": [],
+   "footprint": {
+    "x_min_m": 21.016198928663854,
+    "x_max_m": 36.582340608327314,
+    "abs_y_max_m": 6.526398251347448,
+    "max_corner_angle_from_nadir_deg": 51.12213524999409,
+    "inside_grass": true,
+    "margin_to_grass_edge_m": 13.473601748652552
+   },
+   "height_start_end_m": [
+    10.02478,
+    1.9528
+   ],
+   "descent_rate_max_ms": 1.4920000000000186,
+   "attitude_abs_max_deg": 11.348198683932177,
+   "frame_to_frame_attitude_rate_max_deg_s": 26.284567715676822,
+   "smear_within_exposure_from_that_rate_px": 0.023080094543936815,
+   "profile": "06"
+  },
+  "descent_noisy_moderate_s1": {
+   "image_motion": {
+    "step_px_median": 2.3336312281506544,
+    "step_px_p95": 5.192838155271374,
+    "step_px_max": 7.421654779509636,
+    "step_px_max_frame": 1,
+    "centre_offset_px_max": 452.64167648338525,
+    "edge_clearance_centre_px_min": -43.429623523509974,
+    "edge_clearance_outer_ring_px_min": -67.83865402875469,
+    "edge_clearance_min_frame": 296,
+    "frames_out_of_view": 96,
+    "steps_over_half_gate": 3,
+    "gate_px_range": [
+     11.888186408204328,
+     75.24793109770482
+    ]
+   },
+   "frames_out_of_view": [
+    [
+     258,
+     353
+    ]
+   ],
+   "outer_ring_cut_frames": [
+    [
+     246,
+     360
+    ]
+   ],
+   "footprint": {
+    "x_min_m": 14.92179529905053,
+    "x_max_m": 35.069336844185116,
+    "abs_y_max_m": 9.502047283424421,
+    "max_corner_angle_from_nadir_deg": 62.81331491664301,
+    "inside_grass": true,
+    "margin_to_grass_edge_m": 10.497952716575579
+   },
+   "height_start_end_m": [
+    10.05314,
+    1.95454
+   ],
+   "descent_rate_max_ms": 1.6304999999999836,
+   "attitude_abs_max_deg": 23.072900698655122,
+   "frame_to_frame_attitude_rate_max_deg_s": 41.45453413077992,
+   "smear_within_exposure_from_that_rate_px": 0.03640062021802284,
+   "profile": "06"
+  }
+ },
+ "vibration_smear_bound": {
+  "tone_amplitude_deg": 0.05477225575051661,
+  "peak_rate_deg_s": 35.791000187563775,
+  "exposure_s": 5.5e-05,
+  "smear_px": 0.031427553882057875,
+  "note": "global shutter: the whole frame integrates over the same ~0.055 ms; the tone moves the pose between frames (aliased to |F_1P - 100| Hz) and smears < 0.05 px within one"
+ },
+ "rolling_shutter": "none: one pose per frame row in the CSV (renderPayloadPoses renders a global-shutter pinhole + distortion); the video's shear/jello terms were excluded in part 1"
+}

@@ -1,0 +1,19 @@
+{
+ "setup": "hover at 6 m, light wind, hard mount, 600 s x seeds 3 and 4, 100 FPS camera attitude",
+ "06": {
+  "hp0p5_roll_std_deg": 0.7067041610878397,
+  "hp0p5_pitch_std_deg": 0.7060968925713785,
+  "hp0p5_roll_6s_window_std_median_deg": 0.6681610914095476,
+  "hp0p5_roll_6s_window_std_p95_deg": 0.9737221957172066,
+  "roll_std_deg": 2.530685089064053,
+  "roll_frame_rate_std_deg_s": 7.209046340784697
+ },
+ "mounted_realistic": {
+  "hp0p5_roll_std_deg": 0.7072314880655368,
+  "hp0p5_pitch_std_deg": 0.7117547299692382,
+  "hp0p5_roll_6s_window_std_median_deg": 0.6091793645764101,
+  "hp0p5_roll_6s_window_std_p95_deg": 1.1139780864375917,
+  "roll_std_deg": 2.5081792028640235,
+  "roll_frame_rate_std_deg_s": 7.520633578858666
+ }
+}
