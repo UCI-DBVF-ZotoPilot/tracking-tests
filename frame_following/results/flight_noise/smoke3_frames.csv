@@ -1,0 +1,7 @@
+run,frame,height_m,roll,pitch,centre_in_view,outer_ring_in_view,truth_x,truth_y,found,mode,ms,err_px,err_centre_px,method,k
+off,0,10.053,17.9967,-6.8373,True,True,815.61,241.05,True,full,195.9,0.212,0.212,,7
+off,28,9.701,21.0084,-9.5397,True,True,883.65,190.51,True,full,171.5,0.456,0.456,,7
+off,600,1.955,8.9545,-12.8578,True,True,733.29,233.21,True,full,168.0,0.995,0.995,,7
+on,0,10.053,17.9967,-6.8373,True,True,815.61,241.05,True,full,168.7,0.732,0.212,inner,7
+on,28,9.701,21.0084,-9.5397,True,True,883.65,190.51,True,full,172.1,0.884,0.456,inner,7
+on,600,1.955,8.9545,-12.8578,True,True,733.29,233.21,True,full,170.6,0.995,0.995,none,7

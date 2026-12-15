@@ -1,0 +1,245 @@
+{
+ "sequence": "descent_noisy_moderate_s1_smoke3",
+ "frames": 3,
+ "frame_numbers": [
+  0,
+  28,
+  600
+ ],
+ "centre_in_view": 3,
+ "outer_ring_in_view": 3,
+ "view_segments": [
+  [
+   0,
+   600,
+   true
+  ]
+ ],
+ "runs": {
+  "off": {
+   "found": 3,
+   "wrong": 0,
+   "err": {
+    "n": 3,
+    "med": 0.456,
+    "p95": 0.941,
+    "max": 0.995
+   },
+   "modes": {
+    "full": 3
+   },
+   "methods": {},
+   "ms_median": 171.48,
+   "ms_max": 195.91,
+   "id_accepted": 3,
+   "id_wrong": 0,
+   "found_segments": [
+    [
+     0,
+     600,
+     true
+    ]
+   ],
+   "losses": [],
+   "reacquisitions": [],
+   "before_window": {
+    "frames": 2,
+    "found": 2,
+    "wrong": 0,
+    "err": {
+     "n": 2,
+     "med": 0.334,
+     "p95": 0.444,
+     "max": 0.456
+    },
+    "err_centre": {
+     "n": 2,
+     "med": 0.334,
+     "p95": 0.444,
+     "max": 0.456
+    }
+   },
+   "window": {
+    "frames": 0,
+    "found": 0,
+    "wrong": 0,
+    "err": {
+     "n": 0
+    },
+    "err_centre": {
+     "n": 0
+    }
+   },
+   "after_window": {
+    "frames": 1,
+    "found": 1,
+    "wrong": 0,
+    "err": {
+     "n": 1,
+     "med": 0.995,
+     "p95": 0.995,
+     "max": 0.995
+    },
+    "err_centre": {
+     "n": 1,
+     "med": 0.995,
+     "p95": 0.995,
+     "max": 0.995
+    }
+   },
+   "ring_fully_in_view": {
+    "frames": 3,
+    "found": 3,
+    "wrong": 0,
+    "err": {
+     "n": 3,
+     "med": 0.456,
+     "p95": 0.941,
+     "max": 0.995
+    },
+    "err_centre": {
+     "n": 3,
+     "med": 0.456,
+     "p95": 0.941,
+     "max": 0.995
+    }
+   },
+   "ring_cut": {
+    "frames": 0,
+    "found": 0,
+    "wrong": 0,
+    "err": {
+     "n": 0
+    },
+    "err_centre": {
+     "n": 0
+    }
+   },
+   "centre_out_of_view": {
+    "frames": 0,
+    "found": 0,
+    "wrong": 0,
+    "err": {
+     "n": 0
+    },
+    "err_centre": {
+     "n": 0
+    }
+   }
+  },
+  "on": {
+   "found": 3,
+   "wrong": 0,
+   "err": {
+    "n": 3,
+    "med": 0.884,
+    "p95": 0.984,
+    "max": 0.995
+   },
+   "modes": {
+    "full": 3
+   },
+   "methods": {
+    "inner": 2,
+    "none": 1
+   },
+   "ms_median": 170.59,
+   "ms_max": 172.08,
+   "id_accepted": 3,
+   "id_wrong": 0,
+   "found_segments": [
+    [
+     0,
+     600,
+     true
+    ]
+   ],
+   "losses": [],
+   "reacquisitions": [],
+   "before_window": {
+    "frames": 2,
+    "found": 2,
+    "wrong": 0,
+    "err": {
+     "n": 2,
+     "med": 0.808,
+     "p95": 0.877,
+     "max": 0.884
+    },
+    "err_centre": {
+     "n": 2,
+     "med": 0.334,
+     "p95": 0.444,
+     "max": 0.456
+    }
+   },
+   "window": {
+    "frames": 0,
+    "found": 0,
+    "wrong": 0,
+    "err": {
+     "n": 0
+    },
+    "err_centre": {
+     "n": 0
+    }
+   },
+   "after_window": {
+    "frames": 1,
+    "found": 1,
+    "wrong": 0,
+    "err": {
+     "n": 1,
+     "med": 0.995,
+     "p95": 0.995,
+     "max": 0.995
+    },
+    "err_centre": {
+     "n": 1,
+     "med": 0.995,
+     "p95": 0.995,
+     "max": 0.995
+    }
+   },
+   "ring_fully_in_view": {
+    "frames": 3,
+    "found": 3,
+    "wrong": 0,
+    "err": {
+     "n": 3,
+     "med": 0.884,
+     "p95": 0.984,
+     "max": 0.995
+    },
+    "err_centre": {
+     "n": 3,
+     "med": 0.456,
+     "p95": 0.941,
+     "max": 0.995
+    }
+   },
+   "ring_cut": {
+    "frames": 0,
+    "found": 0,
+    "wrong": 0,
+    "err": {
+     "n": 0
+    },
+    "err_centre": {
+     "n": 0
+    }
+   },
+   "centre_out_of_view": {
+    "frames": 0,
+    "found": 0,
+    "wrong": 0,
+    "err": {
+     "n": 0
+    },
+    "err_centre": {
+     "n": 0
+    }
+   }
+  }
+ }
+}

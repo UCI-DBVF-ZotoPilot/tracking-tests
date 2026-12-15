@@ -50,7 +50,13 @@ If the user decides test days are light wind, swap #1 and #4 and consider droppi
 Before each launch: no other pbrt running, the System log vetted since boot (crash-vetting), and
 free commit checked against the 10.3 GiB above. Logs get a new timestamped name per run.
 
+**Correction (2026-12-14, after the smoke):** the command must set `PBRT_MAX_SAMPLES=327680` as
+descent100_full did (282240 queue slots, the 4.76 GiB estimate above); without it the cap defaults to
+1048576 (8.50 GiB) and the host gate refuses. Measured: 20.1 s per frame at tilt, 3 h 21 min per
+sequence, GPU peak 3.5 GiB (`render_result.md`).
+
 ```powershell
+$env:PBRT_MAX_SAMPLES = '327680'
 $tt = '%USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following'
 $seq = 'descent_noisy_moderate_s1_smoke3'
 $log = "$tt\renders_${seq}_$(Get-Date -Format yyyyMMdd_HHmmss).log"
