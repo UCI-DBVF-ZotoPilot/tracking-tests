@@ -1,0 +1,160 @@
+{
+ "smooth_descent_100fps": {
+  "step_px_median": 1.5882300802205376,
+  "step_px_p95": 4.114468151499404,
+  "step_px_max": 6.964834140832969,
+  "step_px_max_frame": 599,
+  "centre_offset_px_max": 160.10125332150358,
+  "edge_clearance_centre_px_min": 307.4422969096382,
+  "edge_clearance_outer_ring_px_min": 231.36328246125487,
+  "edge_clearance_min_frame": 587,
+  "frames_out_of_view": 0,
+  "steps_over_half_gate": 0,
+  "gate_px_range": [
+   11.95423326923224,
+   73.0621349649881
+  ]
+ },
+ "descent_noisy_light_s1": {
+  "step_px_median": 1.3280786543549046,
+  "step_px_p95": 2.8994300493664076,
+  "step_px_max": 4.317501066584758,
+  "step_px_max_frame": 15,
+  "centre_offset_px_max": 201.47773629569554,
+  "edge_clearance_centre_px_min": 201.4129194102615,
+  "edge_clearance_outer_ring_px_min": 177.24214839051615,
+  "edge_clearance_min_frame": 296,
+  "frames_out_of_view": 0,
+  "steps_over_half_gate": 0,
+  "gate_px_range": [
+   11.923343519893718,
+   75.33419503241953
+  ]
+ },
+ "descent_noisy_moderate_s1": {
+  "step_px_median": 2.3336312281506544,
+  "step_px_p95": 5.192838155271374,
+  "step_px_max": 7.421654779509636,
+  "step_px_max_frame": 1,
+  "centre_offset_px_max": 452.64167648338525,
+  "edge_clearance_centre_px_min": -43.429623523509974,
+  "edge_clearance_outer_ring_px_min": -67.83865402875469,
+  "edge_clearance_min_frame": 296,
+  "frames_out_of_view": 96,
+  "steps_over_half_gate": 3,
+  "gate_px_range": [
+   11.888186408204328,
+   75.24793109770482
+  ]
+ },
+ "descent_noisy_moderate_s1_gimbal": {
+  "step_px_median": 0.6050421450594796,
+  "step_px_p95": 1.434351695047987,
+  "step_px_max": 1.9853224059693144,
+  "step_px_max_frame": 443,
+  "centre_offset_px_max": 153.66022887672406,
+  "edge_clearance_centre_px_min": 261.53565548017326,
+  "edge_clearance_outer_ring_px_min": 235.48749762313707,
+  "edge_clearance_min_frame": 321,
+  "frames_out_of_view": 0,
+  "steps_over_half_gate": 0,
+  "gate_px_range": [
+   11.888186408204328,
+   75.24793109770482
+  ]
+ },
+ "ascent_noisy_light_s1": {
+  "step_px_median": 1.4058510816848968,
+  "step_px_p95": 3.1061159943846675,
+  "step_px_max": 5.96998820346005,
+  "step_px_max_frame": 3,
+  "centre_offset_px_max": 225.7892203117783,
+  "edge_clearance_centre_px_min": 182.51290204593937,
+  "edge_clearance_outer_ring_px_min": 156.976265792038,
+  "edge_clearance_min_frame": 288,
+  "frames_out_of_view": 0,
+  "steps_over_half_gate": 0,
+  "gate_px_range": [
+   11.985333737959492,
+   71.8749355503073
+  ]
+ },
+ "ascent_noisy_moderate_s1": {
+  "step_px_median": 2.477286359729921,
+  "step_px_p95": 5.669543662083602,
+  "step_px_max": 10.862464282570995,
+  "step_px_max_frame": 1,
+  "centre_offset_px_max": 486.6032049211449,
+  "edge_clearance_centre_px_min": -67.29746147934151,
+  "edge_clearance_outer_ring_px_min": -93.41770334789723,
+  "edge_clearance_min_frame": 288,
+  "frames_out_of_view": 117,
+  "steps_over_half_gate": 0,
+  "gate_px_range": [
+   11.99248635429964,
+   71.19469581906316
+  ]
+ },
+ "validation_hover_5m_300s": {
+  "light": {
+   "gust_sigma_m_s": {
+    "u": 1.4494124165857571,
+    "v": 1.3870669185751947,
+    "w": 0.7732624514432405
+   },
+   "mil_sigma_m_s": {
+    "u": 1.4978584544237477,
+    "v": 1.4978584544237477,
+    "w": 0.7716660000000001
+   },
+   "mil_L_m": {
+    "u": 36.567412699548406,
+    "v": 36.567412699548406,
+    "w": 5.0
+   },
+   "mean_wind_5m_m_s": 7.40408103334269,
+   "hover_pos_sigma_m": {
+    "x": 0.16894210642573956,
+    "y": 0.156049119784576,
+    "h": 0.06360764422959642
+   },
+   "roll_mean_deg": 5.456234615909192,
+   "pitch_mean_deg": 6.726855022303329,
+   "roll_sigma_deg": 2.6528549372390335,
+   "pitch_sigma_deg": 2.376634718898957,
+   "roll_rate_rms_0p3_30_deg_s": 5.472861214640079
+  },
+  "moderate": {
+   "gust_sigma_m_s": {
+    "u": 2.957731449953721,
+    "v": 2.8207552706767705,
+    "w": 1.528794305612552
+   },
+   "mil_sigma_m_s": {
+    "u": 2.9957169088474953,
+    "v": 2.9957169088474953,
+    "w": 1.5433320000000001
+   },
+   "mil_L_m": {
+    "u": 36.567412699548406,
+    "v": 36.567412699548406,
+    "w": 5.0
+   },
+   "mean_wind_5m_m_s": 14.80816206668538,
+   "hover_pos_sigma_m": {
+    "x": 0.37358531028692965,
+    "y": 0.3450363165415858,
+    "h": 0.0927747424629361
+   },
+   "roll_mean_deg": 10.503464398461254,
+   "pitch_mean_deg": 13.13986783189265,
+   "roll_sigma_deg": 5.261384879782516,
+   "pitch_sigma_deg": 4.792282818173046,
+   "roll_rate_rms_0p3_30_deg_s": 11.29257347178568
+  },
+  "moderate_gimbal_cam_sigma_deg": {
+   "roll": 0.06208120591275474,
+   "pitch": 0.055538807845382704
+  }
+ }
+}
