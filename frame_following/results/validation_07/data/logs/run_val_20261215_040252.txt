@@ -1,0 +1,6 @@
+﻿[run_val] 2026-12-15T04:02:52 job main (cap327680,cap524288,cap1048576), PBRT_MAX_SAMPLES=327680, log %USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following\results\validation_07\data\logs\render_speed_main_20261215_040252.log
+[run_val] 2026-12-15T04:06:23 job main exit 0
+[run_val] 2026-12-15T04:06:23 job main (spp64), PBRT_MAX_SAMPLES=327680, log %USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following\results\validation_07\data\logs\render_speed_main_20261215_040252.log
+[run_val] 2026-12-15T04:09:20 job main exit 0
+[run_val] 2026-12-15T04:09:20 job main (cap1179648), PBRT_MAX_SAMPLES=327680, log %USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following\results\validation_07\data\logs\render_speed_main_20261215_040252.log
+[run_val] 2026-12-15T04:10:34 job main exit 0

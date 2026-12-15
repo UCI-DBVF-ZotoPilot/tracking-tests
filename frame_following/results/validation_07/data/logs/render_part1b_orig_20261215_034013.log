@@ -1,0 +1,72 @@
+﻿sim2real at %USERPROFILE%\projects\dbvf_studies\sim2real_orig_e76f256
+  ISETCam  ok
+  ISET3d   ok
+  pbrt     ok
+  python   ok
+Studies: help renderField, payloadGrassSweep, payloadIdExtremes, nirAblation, ... (experiments/)
+[lint] paint_base_whiteref.pbrt: 0 errors, 0 warnings; film 64x40 @ 64 spp; 0.00 M unique tris, 0 instances, textures 0 MiB; 2560 queue slots; est. GPU memory 0.04 GiB (budget 12.9; safe PBRT_MAX_SAMPLES <= 917504), est. time 0 s
+[host] OK 12.5 11.3
+[preflight] OK 0 16303
+[render] cd /d "%USERPROFILE%\projects\iset3d\local\paint_base_whiteref" && set PBRT_MAX_SAMPLES=327680&& "%USERPROFILE%\projects\pbrt-v4-cu129\build_nir_s2r\pbrt.exe" --gpu --outfile "%USERPROFILE%\projects\iset3d\local\paint_base_whiteref\renderings\paint_base_whiteref.exr" "paint_base_whiteref.pbrt"
+[render] pbrt finished in 2.4 s (status 0)
+[render] [sim2real] wavefront: 1 passes x 40 scanlines, 2560 queue slots, 61 spectral samples
+[render] GPU memory: peak 1294 MiB in use (lint estimate 0.04 GiB for pbrt)
+[timing] lint 0.3 s | host 0.5 s | gpucheck 0.9 s | pbrt 2.4 s | sampler 0.6 s
+[sequence] f0000 done, skipping
+
+[sequence] 2/6 f0001: t 1.50 s, height 8.00 m, camera - payload [0.42 -0.22] m, heading 6 deg
+[lint] payload_grass.pbrt: 0 errors, 0 warnings; film 1344x840 @ 128 spp; 1.42 M unique tris, 83200 instances, textures 84 MiB; 282240 queue slots; est. GPU memory 4.76 GiB (budget 12.9; safe PBRT_MAX_SAMPLES <= 851968), est. time 69 s
+[host] OK 12.4 11.3
+[preflight] OK 0 16303
+[render] cd /d "%USERPROFILE%\projects\iset3d\local\payload_grass" && set PBRT_MAX_SAMPLES=327680&& "%USERPROFILE%\projects\pbrt-v4-cu129\build_nir_s2r\pbrt.exe" --gpu --outfile "%USERPROFILE%\projects\iset3d\local\payload_grass\renderings\payload_grass.exr" "payload_grass.pbrt"
+[render] pbrt finished in 40.7 s (status 0)
+[render] [sim2real] wavefront: 4 passes x 210 scanlines, 282240 queue slots, 61 spectral samples
+[render] GPU memory: peak 6162 MiB in use (lint estimate 4.76 GiB for pbrt)
+[timing] lint 2.5 s | host 0.5 s | gpucheck 1.0 s | pbrt 40.7 s | sampler 0.5 s
+[twin] distance 7.56 m: blur sigma 0.61 px; scene mean 2110 cd/m2; exposure 0.055 ms; DN mean 125.6 [22 243]
+
+[sequence] 3/6 f0002: t 3.00 s, height 6.00 m, camera - payload [0.03 -0.01] m, heading 12 deg
+[lint] payload_grass.pbrt: 0 errors, 0 warnings; film 1344x840 @ 128 spp; 1.42 M unique tris, 83200 instances, textures 84 MiB; 282240 queue slots; est. GPU memory 4.76 GiB (budget 12.9; safe PBRT_MAX_SAMPLES <= 851968), est. time 69 s
+[host] OK 11.7 10.7
+[preflight] OK 0 16303
+[render] cd /d "%USERPROFILE%\projects\iset3d\local\payload_grass" && set PBRT_MAX_SAMPLES=327680&& "%USERPROFILE%\projects\pbrt-v4-cu129\build_nir_s2r\pbrt.exe" --gpu --outfile "%USERPROFILE%\projects\iset3d\local\payload_grass\renderings\payload_grass.exr" "payload_grass.pbrt"
+[render] pbrt finished in 40.6 s (status 0)
+[render] [sim2real] wavefront: 4 passes x 210 scanlines, 282240 queue slots, 61 spectral samples
+[render] GPU memory: peak 6166 MiB in use (lint estimate 4.76 GiB for pbrt)
+[timing] lint 2.5 s | host 0.5 s | gpucheck 0.9 s | pbrt 40.6 s | sampler 0.6 s
+[twin] distance 5.56 m: blur sigma 0.60 px; scene mean 2144 cd/m2; exposure 0.055 ms; DN mean 125.4 [19 243]
+
+[sequence] 4/6 f0003: t 4.50 s, height 4.00 m, camera - payload [-0.11 -0.01] m, heading 19 deg
+[lint] payload_grass.pbrt: 0 errors, 0 warnings; film 1344x840 @ 128 spp; 1.42 M unique tris, 83200 instances, textures 84 MiB; 282240 queue slots; est. GPU memory 4.76 GiB (budget 12.9; safe PBRT_MAX_SAMPLES <= 851968), est. time 69 s
+[host] OK 11.7 10.6
+[preflight] OK 0 16303
+[render] cd /d "%USERPROFILE%\projects\iset3d\local\payload_grass" && set PBRT_MAX_SAMPLES=327680&& "%USERPROFILE%\projects\pbrt-v4-cu129\build_nir_s2r\pbrt.exe" --gpu --outfile "%USERPROFILE%\projects\iset3d\local\payload_grass\renderings\payload_grass.exr" "payload_grass.pbrt"
+[render] pbrt finished in 40.2 s (status 0)
+[render] [sim2real] wavefront: 4 passes x 210 scanlines, 282240 queue slots, 61 spectral samples
+[render] GPU memory: peak 6164 MiB in use (lint estimate 4.76 GiB for pbrt)
+[timing] lint 2.5 s | host 0.5 s | gpucheck 0.9 s | pbrt 40.2 s | sampler 0.5 s
+[twin] distance 3.56 m: blur sigma 0.57 px; scene mean 2180 cd/m2; exposure 0.055 ms; DN mean 124.7 [19 243]
+
+[sequence] 5/6 f0004: t 5.30 s, height 2.93 m, camera - payload [0.31 -0.13] m, heading 22 deg
+[lint] payload_grass.pbrt: 0 errors, 0 warnings; film 1344x840 @ 128 spp; 1.42 M unique tris, 83200 instances, textures 84 MiB; 282240 queue slots; est. GPU memory 4.76 GiB (budget 12.9; safe PBRT_MAX_SAMPLES <= 851968), est. time 69 s
+[host] OK 11.6 10.5
+[preflight] OK 0 16303
+[render] cd /d "%USERPROFILE%\projects\iset3d\local\payload_grass" && set PBRT_MAX_SAMPLES=327680&& "%USERPROFILE%\projects\pbrt-v4-cu129\build_nir_s2r\pbrt.exe" --gpu --outfile "%USERPROFILE%\projects\iset3d\local\payload_grass\renderings\payload_grass.exr" "payload_grass.pbrt"
+[render] pbrt finished in 39.9 s (status 0)
+[render] [sim2real] wavefront: 4 passes x 210 scanlines, 282240 queue slots, 61 spectral samples
+[render] GPU memory: peak 6164 MiB in use (lint estimate 4.76 GiB for pbrt)
+[timing] lint 2.5 s | host 0.5 s | gpucheck 0.9 s | pbrt 39.9 s | sampler 0.5 s
+[twin] distance 2.50 m: blur sigma 0.55 px; scene mean 2205 cd/m2; exposure 0.056 ms; DN mean 123.8 [19 243]
+
+[sequence] 6/6 f0005: t 6.00 s, height 2.00 m, camera - payload [-0.09 -0.11] m, heading 25 deg
+[lint] payload_grass.pbrt: 0 errors, 0 warnings; film 1344x840 @ 128 spp; 1.42 M unique tris, 83200 instances, textures 84 MiB; 282240 queue slots; est. GPU memory 4.76 GiB (budget 12.9; safe PBRT_MAX_SAMPLES <= 851968), est. time 69 s
+[host] OK 11.5 10.4
+[preflight] OK 0 16303
+[render] cd /d "%USERPROFILE%\projects\iset3d\local\payload_grass" && set PBRT_MAX_SAMPLES=327680&& "%USERPROFILE%\projects\pbrt-v4-cu129\build_nir_s2r\pbrt.exe" --gpu --outfile "%USERPROFILE%\projects\iset3d\local\payload_grass\renderings\payload_grass.exr" "payload_grass.pbrt"
+[render] pbrt finished in 39.6 s (status 0)
+[render] [sim2real] wavefront: 4 passes x 210 scanlines, 282240 queue slots, 61 spectral samples
+[render] GPU memory: peak 6162 MiB in use (lint estimate 4.76 GiB for pbrt)
+[timing] lint 2.4 s | host 0.5 s | gpucheck 0.9 s | pbrt 39.6 s | sampler 0.5 s
+[twin] distance 1.56 m: blur sigma 0.51 px; scene mean 2350 cd/m2; exposure 0.055 ms; DN mean 121.6 [18 243]
+[sequence] wrote %USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following\renders\validation_07\a_orig_e76f256
+[val] set a done in 283.6 s

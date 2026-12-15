@@ -1,0 +1,33 @@
+﻿sim2real at %USERPROFILE%\projects\dbvf_studies\sim2real_orig_e76f256
+  ISETCam  ok
+  ISET3d   ok
+  pbrt     ok
+  python   ok
+Studies: help renderField, payloadGrassSweep, payloadIdExtremes, nirAblation, ... (experiments/)
+[lint] paint_base_whiteref.pbrt: 0 errors, 0 warnings; film 64x40 @ 64 spp; 0.00 M unique tris, 0 instances, textures 0 MiB; 2560 queue slots; est. GPU memory 0.04 GiB (budget 12.9; safe PBRT_MAX_SAMPLES <= 917504), est. time 0 s
+[host] OK 13.3 12.9
+[preflight] OK 0 16303
+[render] cd /d "%USERPROFILE%\projects\iset3d\local\paint_base_whiteref" && set PBRT_MAX_SAMPLES=327680&& "%USERPROFILE%\projects\pbrt-v4-cu129\build_nir_s2r\pbrt.exe" --gpu --outfile "%USERPROFILE%\projects\iset3d\local\paint_base_whiteref\renderings\paint_base_whiteref.exr" "paint_base_whiteref.pbrt"
+[render] pbrt finished in 39.5 s (status 0)
+[render] [sim2real] wavefront: 1 passes x 40 scanlines, 2560 queue slots, 61 spectral samples
+[render] GPU memory: peak 1294 MiB in use (lint estimate 0.04 GiB for pbrt)
+{Error using fprintf
+Invalid file identifier. Use fopen to generate a valid file identifier.
+System.Management.Automation.RemoteException
+Error in s2r.renderLocal (line 138)
+        if newf, fprintf(fid, 'time,scene,bands,max_samples,est_gib,peak_mib,baseline_mib,seconds\n'); end
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in s2r.whiteReferenceScale (line 17)
+refScene = s2r.readRadianceEXR(s2r.renderLocal(R), R);
+                               ^^^^^^^^^^^^^^^^^^
+Error in s2r.renderPayloadPoses (line 59)
+radianceScale = s2r.whiteReferenceScale(sceneDir, meta, lights);
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in val_render_orig (line 13)
+s2r.renderPayloadPoses(fullfile(tt, 'results', 'validation_07', 'data', csv), ...
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+ERROR: MATLAB error Exit Status: 0x00000001

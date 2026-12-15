@@ -1,0 +1,1929 @@
+{
+ "frames": {
+  "f0000": {
+   "a_orig_e76f256": {
+    "height_m": 10,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.055081241527967326,
+    "optics_image_scale": 1.002956675552647,
+    "found": true,
+    "centre": [
+     540.2703857421875,
+     331.7593688964844
+    ],
+    "err": 0.5399016222181868,
+    "err_cam": 0.1854657589600723,
+    "rings": 3,
+    "n_sizes": 3,
+    "id": 7,
+    "id_margin": 9.276,
+    "err_lab": 0.22647141167624948,
+    "lab_method": "inner",
+    "err_lab_cam": 0.13279224921344712,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": -4.4470422483011696e-05,
+      "rel_rms": 0.038338565656315264,
+      "render_noise_dn": 3.9872108282567873,
+      "sensor_noise_dn": 1.8161497735594385,
+      "ratio_to_sensor": 2.1954196103784582
+     },
+     "payload": {
+      "n": 632,
+      "bias": -0.0004885034084417539,
+      "rel_rms": 0.018962917132245898,
+      "render_noise_dn": 5.047835043090669,
+      "sensor_noise_dn": 2.6235302618721725,
+      "ratio_to_sensor": 1.9240620611284631
+     },
+     "bands": {
+      "n": 579,
+      "bias": -0.00065504911044445,
+      "rel_rms": 0.018269223161377305,
+      "render_noise_dn": 5.3072971260517035,
+      "sensor_noise_dn": 2.7239963670132306,
+      "ratio_to_sensor": 1.9483495610792516
+     }
+    }
+   },
+   "b_current": {
+    "height_m": 10,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.05507547055468759,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     540.39306640625,
+     331.8314514160156
+    ],
+    "err": 0.3274923441585683,
+    "err_cam": 0.3274923441585683,
+    "rings": 3,
+    "n_sizes": 3,
+    "id": 7,
+    "id_margin": 9.217,
+    "err_lab": 0.03589492737050774,
+    "lab_method": "inner",
+    "err_lab_cam": 0.03589492737050774,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": -4.2057843972265196e-05,
+      "rel_rms": 0.03832715717542115,
+      "render_noise_dn": 3.9860243462438,
+      "sensor_noise_dn": 1.8161497735594385,
+      "ratio_to_sensor": 2.1947663151325147
+     },
+     "payload": {
+      "n": 632,
+      "bias": 0.00044039762807779326,
+      "rel_rms": 0.018417450154751908,
+      "render_noise_dn": 4.9026344231311585,
+      "sensor_noise_dn": 2.6235302618721725,
+      "ratio_to_sensor": 1.8687165512749218
+     },
+     "bands": {
+      "n": 579,
+      "bias": 0.0002654280130345299,
+      "rel_rms": 0.017860425297975272,
+      "render_noise_dn": 5.188539382145194,
+      "sensor_noise_dn": 2.7239963670132306,
+      "ratio_to_sensor": 1.9047526806484882
+     }
+    }
+   },
+   "c_ref1024": {
+    "height_m": 10,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.05500213201206172,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     540.4393920898438,
+     331.8398132324219
+    ],
+    "err": 0.37263891833110135,
+    "err_cam": 0.37263891833110135,
+    "rings": 3,
+    "n_sizes": 3,
+    "id": 7,
+    "id_margin": 9.314,
+    "err_lab": 0.07624921856181194,
+    "lab_method": "inner",
+    "err_lab_cam": 0.07624921856181194
+   }
+  },
+  "f0001": {
+   "a_orig_e76f256": {
+    "height_m": 8,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.05500217989030292,
+    "optics_image_scale": 1.002956675552647,
+    "found": true,
+    "centre": [
+     601.771728515625,
+     387.5724182128906
+    ],
+    "err": 0.33704062002881907,
+    "err_cam": 0.22310073496347702,
+    "rings": 3,
+    "n_sizes": 3,
+    "id": 7,
+    "id_margin": 8.886,
+    "err_lab": 0.2448362898046067,
+    "lab_method": "inner",
+    "err_lab_cam": 0.1367927510481369,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": -2.929005442398047e-05,
+      "rel_rms": 0.03707181470264456,
+      "render_noise_dn": 3.8554687290750342,
+      "sensor_noise_dn": 1.8161497735594385,
+      "ratio_to_sensor": 2.1228803842090467
+     },
+     "payload": {
+      "n": 1007,
+      "bias": -0.00018269436510309767,
+      "rel_rms": 0.016495944672758882,
+      "render_noise_dn": 4.37628177249246,
+      "sensor_noise_dn": 2.619734008949347,
+      "ratio_to_sensor": 1.6705061496863884
+     },
+     "bands": {
+      "n": 919,
+      "bias": -9.765346499235328e-05,
+      "rel_rms": 0.015874378513341114,
+      "render_noise_dn": 4.625125076583406,
+      "sensor_noise_dn": 2.7274546520113674,
+      "ratio_to_sensor": 1.6957660774204246
+     }
+    }
+   },
+   "b_current": {
+    "height_m": 8,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.05499364676694266,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     601.83251953125,
+     387.5323181152344
+    ],
+    "err": 0.2585237240382929,
+    "err_cam": 0.2585237240382929,
+    "rings": 3,
+    "n_sizes": 3,
+    "id": 7,
+    "id_margin": 8.931,
+    "err_lab": 0.2585237240382929,
+    "lab_method": "none",
+    "err_lab_cam": 0.2585237240382929,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": -7.1266012351411945e-06,
+      "rel_rms": 0.03706152429231324,
+      "render_noise_dn": 3.854398526400577,
+      "sensor_noise_dn": 1.8161497735594385,
+      "ratio_to_sensor": 2.1222911141554213
+     },
+     "payload": {
+      "n": 1007,
+      "bias": -0.0004836680457369624,
+      "rel_rms": 0.016711204179889916,
+      "render_noise_dn": 4.433388914647763,
+      "sensor_noise_dn": 2.619734008949347,
+      "ratio_to_sensor": 1.6923049819190568
+     },
+     "bands": {
+      "n": 919,
+      "bias": -0.00037100801626588353,
+      "rel_rms": 0.016122970879901104,
+      "render_noise_dn": 4.697554418460163,
+      "sensor_noise_dn": 2.7274546520113674,
+      "ratio_to_sensor": 1.7223217313607546
+     }
+    }
+   },
+   "c_ref1024": {
+    "height_m": 8,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.05493341920323178,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     601.8286743164062,
+     387.57489013671875
+    ],
+    "err": 0.2727249570872713,
+    "err_cam": 0.2727249570872713,
+    "rings": 3,
+    "n_sizes": 3,
+    "id": 7,
+    "id_margin": 8.91,
+    "err_lab": 0.2727249570872713,
+    "lab_method": "none",
+    "err_lab_cam": 0.2727249570872713
+   }
+  },
+  "f0002": {
+   "a_orig_e76f256": {
+    "height_m": 6,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.054724238585696014,
+    "optics_image_scale": 1.002956675552647,
+    "found": true,
+    "centre": [
+     649.95166015625,
+     407.9306640625
+    ],
+    "err": 0.11320967227995032,
+    "err_cam": 0.15124244725617317,
+    "rings": 5,
+    "n_sizes": 5,
+    "id": 7,
+    "id_margin": 7.975,
+    "err_lab": 0.01787765298927594,
+    "lab_method": "pair",
+    "err_lab_cam": 0.04819911729267605,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": -0.00010634402602727189,
+      "rel_rms": 0.035634810316070895,
+      "render_noise_dn": 3.706020272871373,
+      "sensor_noise_dn": 1.8161497735594387,
+      "ratio_to_sensor": 2.04059176551723
+     },
+     "payload": {
+      "n": 1856,
+      "bias": -0.0005038917874551352,
+      "rel_rms": 0.015995980442985596,
+      "render_noise_dn": 4.231427728762259,
+      "sensor_noise_dn": 2.616510697132881,
+      "ratio_to_sensor": 1.6172025336640017
+     },
+     "bands": {
+      "n": 1698,
+      "bias": -0.000508106333016789,
+      "rel_rms": 0.015269152290804573,
+      "render_noise_dn": 4.449916677599118,
+      "sensor_noise_dn": 2.7277542015550122,
+      "ratio_to_sensor": 1.6313481159931316
+     }
+    }
+   },
+   "b_current": {
+    "height_m": 6,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.054714782215295917,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     649.9962768554688,
+     407.9471740722656
+    ],
+    "err": 0.19859646069622156,
+    "err_cam": 0.19859646069622156,
+    "rings": 5,
+    "n_sizes": 5,
+    "id": 7,
+    "id_margin": 7.906,
+    "err_lab": 0.0419032648325372,
+    "lab_method": "pair",
+    "err_lab_cam": 0.0419032648325372,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": -8.49712028568872e-05,
+      "rel_rms": 0.03564618382127513,
+      "render_noise_dn": 3.7072031174126137,
+      "sensor_noise_dn": 1.8161497735594387,
+      "ratio_to_sensor": 2.0412430579152807
+     },
+     "payload": {
+      "n": 1856,
+      "bias": 0.0001961178247411599,
+      "rel_rms": 0.016081211736643335,
+      "render_noise_dn": 4.253974021602956,
+      "sensor_noise_dn": 2.616510697132881,
+      "ratio_to_sensor": 1.6258194649325814
+     },
+     "bands": {
+      "n": 1698,
+      "bias": 0.00018364568499729117,
+      "rel_rms": 0.015336775500623713,
+      "render_noise_dn": 4.469624231983011,
+      "sensor_noise_dn": 2.7277542015550122,
+      "ratio_to_sensor": 1.6385729437920067
+     }
+    }
+   },
+   "c_ref1024": {
+    "height_m": 6,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.054673438675367336,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     649.9291381835938,
+     407.9396667480469
+    ],
+    "err": 0.13635268374216727,
+    "err_cam": 0.13635268374216727,
+    "rings": 5,
+    "n_sizes": 5,
+    "id": 7,
+    "id_margin": 7.98,
+    "err_lab": 0.019770744775655172,
+    "lab_method": "pair",
+    "err_lab_cam": 0.019770744775655172
+   }
+  },
+  "f0003": {
+   "a_orig_e76f256": {
+    "height_m": 4,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.05518447643066535,
+    "optics_image_scale": 1.002956675552647,
+    "found": true,
+    "centre": [
+     681.2568969726562,
+     396.5457763671875
+    ],
+    "err": 0.035133640615286635,
+    "err_cam": 0.12557257990299941,
+    "rings": 7,
+    "n_sizes": 7,
+    "id": 7,
+    "id_margin": 6.462,
+    "err_lab": 0.009224937231467209,
+    "lab_method": "pair",
+    "err_lab_cam": 0.11814426750077824,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": 6.911428666267483e-05,
+      "rel_rms": 0.033659247033893384,
+      "render_noise_dn": 3.500561691524912,
+      "sensor_noise_dn": 1.8161497735594385,
+      "ratio_to_sensor": 1.9274631104152966
+     },
+     "payload": {
+      "n": 4531,
+      "bias": 4.951129393138132e-06,
+      "rel_rms": 0.015606363620077534,
+      "render_noise_dn": 4.151031679316603,
+      "sensor_noise_dn": 2.6226380495586947,
+      "ratio_to_sensor": 1.5827695628892013
+     },
+     "bands": {
+      "n": 4134,
+      "bias": 2.158530604279285e-05,
+      "rel_rms": 0.01500936399890408,
+      "render_noise_dn": 4.412803222125341,
+      "sensor_noise_dn": 2.738151552541239,
+      "ratio_to_sensor": 1.6115993353362348
+     }
+    }
+   },
+   "b_current": {
+    "height_m": 4,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.055177800397708414,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     681.1311645507812,
+     396.539794921875
+    ],
+    "err": 0.020550982004365986,
+    "err_cam": 0.020550982004365986,
+    "rings": 7,
+    "n_sizes": 7,
+    "id": 7,
+    "id_margin": 6.14,
+    "err_lab": 0.049770667417209626,
+    "lab_method": "pair",
+    "err_lab_cam": 0.049770667417209626,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": 7.39406295968692e-05,
+      "rel_rms": 0.03366360471467651,
+      "render_noise_dn": 3.5010148903263576,
+      "sensor_noise_dn": 1.8161497735594385,
+      "ratio_to_sensor": 1.9277126486461427
+     },
+     "payload": {
+      "n": 4531,
+      "bias": -0.00021308455348123534,
+      "rel_rms": 0.015114425103322848,
+      "render_noise_dn": 4.0201842623887005,
+      "sensor_noise_dn": 2.6226380495586947,
+      "ratio_to_sensor": 1.5328780359398688
+     },
+     "bands": {
+      "n": 4134,
+      "bias": -0.00016516680057143684,
+      "rel_rms": 0.014502546053945853,
+      "render_noise_dn": 4.2637970509973755,
+      "sensor_noise_dn": 2.738151552541239,
+      "ratio_to_sensor": 1.5571808094552715
+     }
+    }
+   },
+   "c_ref1024": {
+    "height_m": 4,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.055170820620812244,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     681.11767578125,
+     396.5644836425781
+    ],
+    "err": 0.04793364553454216,
+    "err_cam": 0.04793364553454216,
+    "rings": 7,
+    "n_sizes": 7,
+    "id": 7,
+    "id_margin": 6.085,
+    "err_lab": 0.040449048623794774,
+    "lab_method": "pair",
+    "err_lab_cam": 0.040449048623794774
+   }
+  },
+  "f0004": {
+   "a_orig_e76f256": {
+    "height_m": 2.9333,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.05560807491578757,
+    "optics_image_scale": 1.002956675552647,
+    "found": true,
+    "centre": [
+     530.7024536132812,
+     405.513916015625
+    ],
+    "err": 0.1561496433745955,
+    "err_cam": 0.1731614222944479,
+    "rings": 7,
+    "n_sizes": 7,
+    "id": 7,
+    "id_margin": 9.213,
+    "err_lab": 0.03262141896519268,
+    "lab_method": "pair",
+    "err_lab_cam": 0.30612123073952063,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": 2.7947537817762935e-05,
+      "rel_rms": 0.03238963614504552,
+      "render_noise_dn": 3.3685221590847334,
+      "sensor_noise_dn": 1.8161497735594385,
+      "ratio_to_sensor": 1.854760112918897
+     },
+     "payload": {
+      "n": 9222,
+      "bias": 4.8697658906027286e-05,
+      "rel_rms": 0.015014040124172113,
+      "render_noise_dn": 4.0578369238948,
+      "sensor_noise_dn": 2.640635466181835,
+      "ratio_to_sensor": 1.5366895491115
+     },
+     "bands": {
+      "n": 8418,
+      "bias": 4.0297507105213626e-05,
+      "rel_rms": 0.014302670913125653,
+      "render_noise_dn": 4.269535464302077,
+      "sensor_noise_dn": 2.756291130338777,
+      "ratio_to_sensor": 1.549014694894478
+     }
+    }
+   },
+   "b_current": {
+    "height_m": 2.9333,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.055605144508372235,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     530.8429870605469,
+     405.5071563720703
+    ],
+    "err": 0.046273266016286514,
+    "err_cam": 0.046273266016286514,
+    "rings": 8,
+    "n_sizes": 8,
+    "id": 7,
+    "id_margin": 9.207,
+    "err_lab": 0.033045331718388596,
+    "lab_method": "pair",
+    "err_lab_cam": 0.033045331718388596,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": 2.336399723956717e-05,
+      "rel_rms": 0.03239898239877342,
+      "render_noise_dn": 3.3694941694724356,
+      "sensor_noise_dn": 1.8161497735594385,
+      "ratio_to_sensor": 1.8552953167891137
+     },
+     "payload": {
+      "n": 9222,
+      "bias": 0.00024111798631887282,
+      "rel_rms": 0.014780707647437755,
+      "render_noise_dn": 3.994774275080365,
+      "sensor_noise_dn": 2.640635466181835,
+      "ratio_to_sensor": 1.5128079306063837
+     },
+     "bands": {
+      "n": 8418,
+      "bias": 0.00024601570183491184,
+      "rel_rms": 0.014057531216765921,
+      "render_noise_dn": 4.196358039353034,
+      "sensor_noise_dn": 2.756291130338777,
+      "ratio_to_sensor": 1.5224654584427941
+     }
+    }
+   },
+   "c_ref1024": {
+    "height_m": 2.9333,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.05560810871520686,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     530.8535766601562,
+     405.48785400390625
+    ],
+    "err": 0.024539869534717925,
+    "err_cam": 0.024539869534717925,
+    "rings": 8,
+    "n_sizes": 8,
+    "id": 7,
+    "id_margin": 9.187,
+    "err_lab": 0.016113383176451713,
+    "lab_method": "pair",
+    "err_lab_cam": 0.016113383176451713
+   }
+  },
+  "f0005": {
+   "a_orig_e76f256": {
+    "height_m": 2,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.05454396807529853,
+    "optics_image_scale": 1.002956675552647,
+    "found": true,
+    "centre": [
+     674.1007995605469,
+     328.74652099609375
+    ],
+    "err": 0.261495685407669,
+    "err_cam": 0.03106543479052877,
+    "rings": 10,
+    "n_sizes": 10,
+    "id": 7,
+    "id_margin": 6.269,
+    "err_lab": 0.05207116923725014,
+    "lab_method": "pair",
+    "err_lab_cam": 0.18808418926270531,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": -9.640163672819391e-05,
+      "rel_rms": 0.031095686674044765,
+      "render_noise_dn": 3.2339514141006553,
+      "sensor_noise_dn": 1.8161497735594385,
+      "ratio_to_sensor": 1.7806633908625793
+     },
+     "payload": {
+      "n": 23495,
+      "bias": 0.00011446563689365696,
+      "rel_rms": 0.014278548391023107,
+      "render_noise_dn": 3.7903589204507036,
+      "sensor_noise_dn": 2.6204251610455165,
+      "ratio_to_sensor": 1.4464671522763117
+     },
+     "bands": {
+      "n": 21463,
+      "bias": 0.00011297084534289681,
+      "rel_rms": 0.01355473944380466,
+      "render_noise_dn": 3.9962955231816695,
+      "sensor_noise_dn": 2.74147118149222,
+      "ratio_to_sensor": 1.4577193260906107
+     }
+    }
+   },
+   "b_current": {
+    "height_m": 2,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.05454441980389317,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     674.0313720703125,
+     328.9513702392578
+    ],
+    "err": 0.24318086338326997,
+    "err_cam": 0.24318086338326997,
+    "rings": 10,
+    "n_sizes": 10,
+    "id": 7,
+    "id_margin": 6.229,
+    "err_lab": 0.01228841973365687,
+    "lab_method": "pair",
+    "err_lab_cam": 0.01228841973365687,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": -8.191973783755468e-05,
+      "rel_rms": 0.031106642509905028,
+      "render_noise_dn": 3.235090821030123,
+      "sensor_noise_dn": 1.8161497735594385,
+      "ratio_to_sensor": 1.7812907658434625
+     },
+     "payload": {
+      "n": 23495,
+      "bias": 0.00011415661691094314,
+      "rel_rms": 0.014162700584789918,
+      "render_noise_dn": 3.7596061608741986,
+      "sensor_noise_dn": 2.6204251610455165,
+      "ratio_to_sensor": 1.434731362209239
+     },
+     "bands": {
+      "n": 21463,
+      "bias": 9.907138380804703e-05,
+      "rel_rms": 0.013420637036076974,
+      "render_noise_dn": 3.956758588231955,
+      "sensor_noise_dn": 2.74147118149222,
+      "ratio_to_sensor": 1.4432975312467948
+     }
+    }
+   },
+   "c_ref1024": {
+    "height_m": 2,
+    "roll": 0,
+    "pitch": 0,
+    "exposure_ms": 0.05454617845448113,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     674.0106201171875,
+     328.9662780761719
+    ],
+    "err": 0.26526138397076876,
+    "err_cam": 0.26526138397076876,
+    "rings": 10,
+    "n_sizes": 10,
+    "id": 7,
+    "id_margin": 6.231,
+    "err_lab": 0.019858122025397714,
+    "lab_method": "pair",
+    "err_lab_cam": 0.019858122025397714
+   }
+  },
+  "f0006": {
+   "a1_origsettings_tilt": {
+    "height_m": 10.05314,
+    "roll": 17.9967,
+    "pitch": -6.8373,
+    "exposure_ms": 0.05326008820663108,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     815.7681274414062,
+     240.96481323242188
+    ],
+    "err": 0.17467616624376048,
+    "err_cam": 0.17467616624376048,
+    "rings": 3,
+    "n_sizes": 3,
+    "id": 7,
+    "id_margin": 9.291,
+    "err_lab": 0.0287392382843113,
+    "lab_method": "inner",
+    "err_lab_cam": 0.0287392382843113,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": -0.000103799666585358,
+      "rel_rms": 0.03795307677970031,
+      "render_noise_dn": 3.947119985088832,
+      "sensor_noise_dn": 1.8161497735594385,
+      "ratio_to_sensor": 2.1733449754823604
+     },
+     "payload": {
+      "n": 659,
+      "bias": 0.001889836030084302,
+      "rel_rms": 0.016545334250891726,
+      "render_noise_dn": 4.282445107936616,
+      "sensor_noise_dn": 2.592328045831487,
+      "ratio_to_sensor": 1.6519688219331925
+     },
+     "bands": {
+      "n": 601,
+      "bias": 0.0016142538316448185,
+      "rel_rms": 0.0160564482126536,
+      "render_noise_dn": 4.538263962876404,
+      "sensor_noise_dn": 2.691921168399128,
+      "ratio_to_sensor": 1.6858829360056211
+     }
+    }
+   },
+   "b_current": {
+    "height_m": 10.05314,
+    "roll": 17.9967,
+    "pitch": -6.8373,
+    "exposure_ms": 0.0532568209473842,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     815.94189453125,
+     241.1923370361328
+    ],
+    "err": 0.35970042913331873,
+    "err_cam": 0.35970042913331873,
+    "rings": 3,
+    "n_sizes": 3,
+    "id": 7,
+    "id_margin": 9.028,
+    "err_lab": 0.1626551363896266,
+    "lab_method": "inner",
+    "err_lab_cam": 0.1626551363896266,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": -9.59940222724498e-05,
+      "rel_rms": 0.03795470508948586,
+      "render_noise_dn": 3.94728932930653,
+      "sensor_noise_dn": 1.8161497735594385,
+      "ratio_to_sensor": 2.1734382190133528
+     },
+     "payload": {
+      "n": 659,
+      "bias": 0.0014004575313644185,
+      "rel_rms": 0.016862651342153936,
+      "render_noise_dn": 4.364576602201671,
+      "sensor_noise_dn": 2.592328045831487,
+      "ratio_to_sensor": 1.6836513454460342
+     },
+     "bands": {
+      "n": 601,
+      "bias": 0.0012159655642809408,
+      "rel_rms": 0.016406374915492763,
+      "render_noise_dn": 4.637168759510795,
+      "sensor_noise_dn": 2.691921168399128,
+      "ratio_to_sensor": 1.722624278135342
+     }
+    }
+   },
+   "c_ref1024": {
+    "height_m": 10.05314,
+    "roll": 17.9967,
+    "pitch": -6.8373,
+    "exposure_ms": 0.053177567493257784,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     815.7718505859375,
+     241.04156494140625
+    ],
+    "err": 0.158528647294215,
+    "err_cam": 0.158528647294215,
+    "rings": 3,
+    "n_sizes": 3,
+    "id": 7,
+    "id_margin": 9.245,
+    "err_lab": 0.02862259800553607,
+    "lab_method": "inner",
+    "err_lab_cam": 0.02862259800553607
+   }
+  },
+  "f0007": {
+   "a1_origsettings_tilt": {
+    "height_m": 3.99441,
+    "roll": 14.4102,
+    "pitch": -9.1651,
+    "exposure_ms": 0.05331069499227986,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     789.81884765625,
+     218.66537475585938
+    ],
+    "err": 0.20956336237840661,
+    "err_cam": 0.20956336237840661,
+    "rings": 7,
+    "n_sizes": 7,
+    "id": 7,
+    "id_margin": 5.945,
+    "err_lab": 0.05355930725726828,
+    "lab_method": "pair",
+    "err_lab_cam": 0.05355930725726828,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": 1.822078646562808e-05,
+      "rel_rms": 0.03329028151200435,
+      "render_noise_dn": 3.462189277248452,
+      "sensor_noise_dn": 1.8161497735594387,
+      "ratio_to_sensor": 1.9063346688984635
+     },
+     "payload": {
+      "n": 4892,
+      "bias": 6.822480014068155e-05,
+      "rel_rms": 0.0151145174315655,
+      "render_noise_dn": 3.910904562264042,
+      "sensor_noise_dn": 2.5919893689015923,
+      "ratio_to_sensor": 1.5088428252008481
+     },
+     "bands": {
+      "n": 4471,
+      "bias": -2.4228589187158533e-06,
+      "rel_rms": 0.01439874527092317,
+      "render_noise_dn": 4.112381127805556,
+      "sensor_noise_dn": 2.7040548598467917,
+      "ratio_to_sensor": 1.5208201537888024
+     }
+    }
+   },
+   "b_current": {
+    "height_m": 3.99441,
+    "roll": 14.4102,
+    "pitch": -9.1651,
+    "exposure_ms": 0.05330555340278226,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     789.8327026367188,
+     218.7095947265625
+    ],
+    "err": 0.2042290392341671,
+    "err_cam": 0.2042290392341671,
+    "rings": 7,
+    "n_sizes": 7,
+    "id": 7,
+    "id_margin": 6.456,
+    "err_lab": 0.04758513204987862,
+    "lab_method": "pair",
+    "err_lab_cam": 0.04758513204987862,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": 2.000380073163832e-05,
+      "rel_rms": 0.03332441988287142,
+      "render_noise_dn": 3.465739667818627,
+      "sensor_noise_dn": 1.8161497735594387,
+      "ratio_to_sensor": 1.9082895685558947
+     },
+     "payload": {
+      "n": 4892,
+      "bias": 4.646154445486772e-05,
+      "rel_rms": 0.015195402144861618,
+      "render_noise_dn": 3.9318336058593446,
+      "sensor_noise_dn": 2.5919893689015923,
+      "ratio_to_sensor": 1.5169173350142011
+     },
+     "bands": {
+      "n": 4471,
+      "bias": -1.0362715838541092e-05,
+      "rel_rms": 0.014508779698269077,
+      "render_noise_dn": 4.1438077204642925,
+      "sensor_noise_dn": 2.7040548598467917,
+      "ratio_to_sensor": 1.5324421785951026
+     }
+    }
+   },
+   "c_ref1024": {
+    "height_m": 3.99441,
+    "roll": 14.4102,
+    "pitch": -9.1651,
+    "exposure_ms": 0.05328873378806894,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     789.7947998046875,
+     218.70152282714844
+    ],
+    "err": 0.1716047854031631,
+    "err_cam": 0.1716047854031631,
+    "rings": 7,
+    "n_sizes": 7,
+    "id": 7,
+    "id_margin": 6.024,
+    "err_lab": 0.028336230155084775,
+    "lab_method": "pair",
+    "err_lab_cam": 0.028336230155084775
+   }
+  },
+  "f0008": {
+   "a1_origsettings_tilt": {
+    "height_m": 2.99817,
+    "roll": 8.1303,
+    "pitch": -12.1188,
+    "exposure_ms": 0.05485309876739696,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     678.9952392578125,
+     221.95518493652344
+    ],
+    "err": 0.3201648398931151,
+    "err_cam": 0.3201648398931151,
+    "rings": 7,
+    "n_sizes": 7,
+    "id": 7,
+    "id_margin": 5.374,
+    "err_lab": 0.015338689460253963,
+    "lab_method": "pair",
+    "err_lab_cam": 0.015338689460253963,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": -5.58680558885305e-05,
+      "rel_rms": 0.0326616331249633,
+      "render_noise_dn": 3.396809844996183,
+      "sensor_noise_dn": 1.8161497735594387,
+      "ratio_to_sensor": 1.870335747882091
+     },
+     "payload": {
+      "n": 9134,
+      "bias": -0.00025076427487458197,
+      "rel_rms": 0.01521847219817242,
+      "render_noise_dn": 4.0455325241529945,
+      "sensor_noise_dn": 2.621993859605569,
+      "ratio_to_sensor": 1.5429221961494488
+     },
+     "bands": {
+      "n": 8345,
+      "bias": -0.00020742585693334092,
+      "rel_rms": 0.014486270369952894,
+      "render_noise_dn": 4.257751428002822,
+      "sensor_noise_dn": 2.737800376462452,
+      "ratio_to_sensor": 1.5551723436842826
+     }
+    }
+   },
+   "b_current": {
+    "height_m": 2.99817,
+    "roll": 8.1303,
+    "pitch": -12.1188,
+    "exposure_ms": 0.05485025247754712,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     679.00146484375,
+     221.9470977783203
+    ],
+    "err": 0.33033551702230585,
+    "err_cam": 0.33033551702230585,
+    "rings": 7,
+    "n_sizes": 7,
+    "id": 7,
+    "id_margin": 8.987,
+    "err_lab": 0.021279660935485275,
+    "lab_method": "pair",
+    "err_lab_cam": 0.021279660935485275,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": -5.304751592405399e-05,
+      "rel_rms": 0.032668528199116635,
+      "render_noise_dn": 3.39752693270813,
+      "sensor_noise_dn": 1.8161497735594387,
+      "ratio_to_sensor": 1.8707305874060038
+     },
+     "payload": {
+      "n": 9134,
+      "bias": -0.00022682604700863251,
+      "rel_rms": 0.014751655434981338,
+      "render_noise_dn": 3.9214384381161485,
+      "sensor_noise_dn": 2.621993859605569,
+      "ratio_to_sensor": 1.4955940586016692
+     },
+     "bands": {
+      "n": 8345,
+      "bias": -0.00018926706827349093,
+      "rel_rms": 0.014055637318601608,
+      "render_noise_dn": 4.131181341810091,
+      "sensor_noise_dn": 2.737800376462452,
+      "ratio_to_sensor": 1.508941768482056
+     }
+    }
+   },
+   "c_ref1024": {
+    "height_m": 2.99817,
+    "roll": 8.1303,
+    "pitch": -12.1188,
+    "exposure_ms": 0.05484560257367559,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     678.97412109375,
+     221.94546508789062
+    ],
+    "err": 0.3138750242608969,
+    "err_cam": 0.3138750242608969,
+    "rings": 7,
+    "n_sizes": 7,
+    "id": 7,
+    "id_margin": 5.379,
+    "err_lab": 0.030114172499963534,
+    "lab_method": "pair",
+    "err_lab_cam": 0.030114172499963534
+   }
+  },
+  "f0009": {
+   "a1_origsettings_tilt": {
+    "height_m": 1.95454,
+    "roll": 8.9545,
+    "pitch": -12.8578,
+    "exposure_ms": 0.05412276292178994,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     733.80859375,
+     232.3683319091797
+    ],
+    "err": 0.9870339830383346,
+    "err_cam": 0.9870339830383346,
+    "rings": 10,
+    "n_sizes": 10,
+    "id": 7,
+    "id_margin": 6.082,
+    "err_lab": 0.012343764531566383,
+    "lab_method": "pair",
+    "err_lab_cam": 0.012343764531566383,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": 7.377847928746739e-05,
+      "rel_rms": 0.030948396170739002,
+      "render_noise_dn": 3.218633201756856,
+      "sensor_noise_dn": 1.8161497735594385,
+      "ratio_to_sensor": 1.7722289475326234
+     },
+     "payload": {
+      "n": 26357,
+      "bias": 0.0002587898931569743,
+      "rel_rms": 0.014260596121884326,
+      "render_noise_dn": 3.7510676360377717,
+      "sensor_noise_dn": 2.6101959084904833,
+      "ratio_to_sensor": 1.437082796672941
+     },
+     "bands": {
+      "n": 24076,
+      "bias": 0.0002487999745528491,
+      "rel_rms": 0.013525828312649282,
+      "render_noise_dn": 3.9538973531149035,
+      "sensor_noise_dn": 2.7313579912384127,
+      "ratio_to_sensor": 1.4475939682012113
+     }
+    }
+   },
+   "b_current": {
+    "height_m": 1.95454,
+    "roll": 8.9545,
+    "pitch": -12.8578,
+    "exposure_ms": 0.0541234750220991,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     733.81982421875,
+     232.3697967529297
+    ],
+    "err": 0.9917915761026874,
+    "err_cam": 0.9917915761026874,
+    "rings": 10,
+    "n_sizes": 10,
+    "id": 7,
+    "id_margin": 6.091,
+    "err_lab": 0.008494740075479634,
+    "lab_method": "pair",
+    "err_lab_cam": 0.008494740075479634,
+    "pixels_vs_c": {
+     "frame": {
+      "n": 1094272,
+      "bias": 6.418623747794783e-05,
+      "rel_rms": 0.030960592014941835,
+      "render_noise_dn": 3.219901569553951,
+      "sensor_noise_dn": 1.8161497735594385,
+      "ratio_to_sensor": 1.772927330350803
+     },
+     "payload": {
+      "n": 26357,
+      "bias": 0.00010481708928211653,
+      "rel_rms": 0.014164876890309156,
+      "render_noise_dn": 3.7258899149495885,
+      "sensor_noise_dn": 2.6101959084904833,
+      "ratio_to_sensor": 1.4274368842698586
+     },
+     "bands": {
+      "n": 24076,
+      "bias": 8.436415352441884e-05,
+      "rel_rms": 0.013430401715013607,
+      "render_noise_dn": 3.926002058047791,
+      "sensor_noise_dn": 2.7313579912384127,
+      "ratio_to_sensor": 1.437380991668441
+     }
+    }
+   },
+   "c_ref1024": {
+    "height_m": 1.95454,
+    "roll": 8.9545,
+    "pitch": -12.8578,
+    "exposure_ms": 0.054134270072497936,
+    "optics_image_scale": 1.0,
+    "found": true,
+    "centre": [
+     733.8169860839844,
+     232.37085723876953
+    ],
+    "err": 0.9893717581711485,
+    "err_cam": 0.9893717581711485,
+    "rings": 10,
+    "n_sizes": 10,
+    "id": 7,
+    "id_margin": 6.098,
+    "err_lab": 0.02501939391327587,
+    "lab_method": "pair",
+    "err_lab_cam": 0.02501939391327587
+   }
+  }
+ },
+ "logs": {
+  "render_part1_main_20261215_033659.log": [
+   {
+    "frame": "f0000",
+    "lint": 3.6,
+    "host": 0.6,
+    "gpucheck": 1.1,
+    "pbrt": 13.7,
+    "sampler": 0.7,
+    "vram_peak_mib": 3498,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 4.76,
+    "gpu_flag": true,
+    "host_avail_gib": 12.0,
+    "host_commit_free_gib": 11.3
+   },
+   {
+    "frame": "f0001",
+    "lint": 0.0,
+    "host": 0.8,
+    "gpucheck": 1.2,
+    "pbrt": 15.6,
+    "sampler": 0.7,
+    "vram_peak_mib": 3486,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 4.76,
+    "gpu_flag": true,
+    "host_avail_gib": 11.0,
+    "host_commit_free_gib": 9.8
+   },
+   {
+    "frame": "f0002",
+    "lint": 3.0,
+    "host": 0.7,
+    "gpucheck": 1.2,
+    "pbrt": 13.9,
+    "sampler": 0.8,
+    "vram_peak_mib": 3498,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 4.76,
+    "gpu_flag": true,
+    "host_avail_gib": 10.9,
+    "host_commit_free_gib": 9.7
+   },
+   {
+    "frame": "f0003",
+    "lint": 0.0,
+    "host": 0.8,
+    "gpucheck": 1.2,
+    "pbrt": 15.2,
+    "sampler": 0.8,
+    "vram_peak_mib": 3494,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 4.76,
+    "gpu_flag": true,
+    "host_avail_gib": 10.8,
+    "host_commit_free_gib": 8.8
+   },
+   {
+    "frame": "f0004",
+    "vram_peak_mib": null,
+    "lint_est_gib": 4.76,
+    "gpu_flag": false
+   }
+  ],
+  "render_part1_orig_20261215_033659.log": [
+   {
+    "frame": "f0001",
+    "vram_peak_mib": null,
+    "lint_est_gib": 4.76,
+    "gpu_flag": false
+   }
+  ],
+  "render_part1b_main_20261215_034013.log": [
+   {
+    "frame": "f0004",
+    "lint": 3.5,
+    "host": 0.6,
+    "gpucheck": 1.1,
+    "pbrt": 12.9,
+    "sampler": 0.7,
+    "vram_peak_mib": 3500,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.6,
+    "host_commit_free_gib": 10.9
+   },
+   {
+    "frame": "f0005",
+    "lint": 0.0,
+    "host": 0.6,
+    "gpucheck": 1.1,
+    "pbrt": 14.6,
+    "sampler": 0.7,
+    "vram_peak_mib": 3488,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.3,
+    "host_commit_free_gib": 10.8
+   },
+   {
+    "frame": "f0006",
+    "lint": 0.0,
+    "host": 0.8,
+    "gpucheck": 1.1,
+    "pbrt": 15.4,
+    "sampler": 0.8,
+    "vram_peak_mib": 3490,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.0,
+    "host_commit_free_gib": 10.5
+   },
+   {
+    "frame": "f0007",
+    "lint": 0.0,
+    "host": 0.7,
+    "gpucheck": 1.1,
+    "pbrt": 15.1,
+    "sampler": 0.6,
+    "vram_peak_mib": 3490,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.2,
+    "host_commit_free_gib": 10.8
+   },
+   {
+    "frame": "f0008",
+    "lint": 0.0,
+    "host": 0.6,
+    "gpucheck": 1.1,
+    "pbrt": 14.9,
+    "sampler": 0.6,
+    "vram_peak_mib": 3488,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.0,
+    "host_commit_free_gib": 10.6
+   },
+   {
+    "frame": "f0009",
+    "lint": 0.0,
+    "host": 0.7,
+    "gpucheck": 1.1,
+    "pbrt": 14.8,
+    "sampler": 0.6,
+    "vram_peak_mib": 3492,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.0,
+    "host_commit_free_gib": 9.8
+   },
+   {
+    "frame": "f0000",
+    "lint": 2.9,
+    "host": 0.6,
+    "gpucheck": 1.2,
+    "pbrt": 65.5,
+    "sampler": 0.5,
+    "vram_peak_mib": 3498,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.1,
+    "host_commit_free_gib": 9.8
+   },
+   {
+    "frame": "f0001",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 0.8,
+    "pbrt": 65.6,
+    "sampler": 0.9,
+    "vram_peak_mib": 3484,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.6,
+    "host_commit_free_gib": 11.2
+   },
+   {
+    "frame": "f0002",
+    "lint": 2.8,
+    "host": 0.5,
+    "gpucheck": 1.1,
+    "pbrt": 63.0,
+    "sampler": 0.6,
+    "vram_peak_mib": 3500,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.1,
+    "host_commit_free_gib": 9.9
+   },
+   {
+    "frame": "f0003",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 1.0,
+    "pbrt": 63.2,
+    "sampler": 0.5,
+    "vram_peak_mib": 3494,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.6,
+    "host_commit_free_gib": 10.5
+   },
+   {
+    "frame": "f0004",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 0.9,
+    "pbrt": 62.1,
+    "sampler": 0.5,
+    "vram_peak_mib": 3490,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.2,
+    "host_commit_free_gib": 10.0
+   },
+   {
+    "frame": "f0005",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 0.8,
+    "pbrt": 61.5,
+    "sampler": 0.5,
+    "vram_peak_mib": 3492,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.9,
+    "host_commit_free_gib": 11.6
+   },
+   {
+    "frame": "f0006",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 1.0,
+    "pbrt": 65.9,
+    "sampler": 0.5,
+    "vram_peak_mib": 3490,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.2,
+    "host_commit_free_gib": 10.2
+   },
+   {
+    "frame": "f0007",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 1.0,
+    "pbrt": 62.8,
+    "sampler": 0.5,
+    "vram_peak_mib": 3490,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.7,
+    "host_commit_free_gib": 10.7
+   },
+   {
+    "frame": "f0008",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 1.0,
+    "pbrt": 62.6,
+    "sampler": 0.5,
+    "vram_peak_mib": 3484,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.7,
+    "host_commit_free_gib": 10.6
+   },
+   {
+    "frame": "f0009",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 0.9,
+    "pbrt": 61.2,
+    "sampler": 0.5,
+    "vram_peak_mib": 3496,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.6,
+    "host_commit_free_gib": 10.6
+   },
+   {
+    "frame": "f0006",
+    "lint": 2.5,
+    "host": 0.5,
+    "gpucheck": 0.9,
+    "pbrt": 40.7,
+    "sampler": 0.5,
+    "vram_peak_mib": 6160,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 61,
+    "lint_est_gib": 4.76,
+    "gpu_flag": true,
+    "host_avail_gib": 12.1,
+    "host_commit_free_gib": 11.1
+   },
+   {
+    "frame": "f0007",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 1.0,
+    "pbrt": 42.2,
+    "sampler": 0.5,
+    "vram_peak_mib": 6156,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 61,
+    "lint_est_gib": 4.76,
+    "gpu_flag": true,
+    "host_avail_gib": 11.8,
+    "host_commit_free_gib": 10.6
+   },
+   {
+    "frame": "f0008",
+    "lint": 2.5,
+    "host": 0.5,
+    "gpucheck": 0.9,
+    "pbrt": 39.9,
+    "sampler": 0.5,
+    "vram_peak_mib": 6164,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 61,
+    "lint_est_gib": 4.76,
+    "gpu_flag": true,
+    "host_avail_gib": 11.8,
+    "host_commit_free_gib": 10.6
+   },
+   {
+    "frame": "f0009",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 0.9,
+    "pbrt": 41.5,
+    "sampler": 0.5,
+    "vram_peak_mib": 6156,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 61,
+    "lint_est_gib": 4.76,
+    "gpu_flag": true,
+    "host_avail_gib": 11.7,
+    "host_commit_free_gib": 10.6
+   }
+  ],
+  "render_part1b_orig_20261215_034013.log": [
+   {
+    "frame": "f0001",
+    "lint": 2.5,
+    "host": 0.5,
+    "gpucheck": 1.0,
+    "pbrt": 40.7,
+    "sampler": 0.5,
+    "vram_peak_mib": 6162,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 61,
+    "lint_est_gib": 4.76,
+    "gpu_flag": true,
+    "host_avail_gib": 12.4,
+    "host_commit_free_gib": 11.3
+   },
+   {
+    "frame": "f0002",
+    "lint": 2.5,
+    "host": 0.5,
+    "gpucheck": 0.9,
+    "pbrt": 40.6,
+    "sampler": 0.6,
+    "vram_peak_mib": 6166,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 61,
+    "lint_est_gib": 4.76,
+    "gpu_flag": true,
+    "host_avail_gib": 11.7,
+    "host_commit_free_gib": 10.7
+   },
+   {
+    "frame": "f0003",
+    "lint": 2.5,
+    "host": 0.5,
+    "gpucheck": 0.9,
+    "pbrt": 40.2,
+    "sampler": 0.5,
+    "vram_peak_mib": 6164,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 61,
+    "lint_est_gib": 4.76,
+    "gpu_flag": true,
+    "host_avail_gib": 11.7,
+    "host_commit_free_gib": 10.6
+   },
+   {
+    "frame": "f0004",
+    "lint": 2.5,
+    "host": 0.5,
+    "gpucheck": 0.9,
+    "pbrt": 39.9,
+    "sampler": 0.5,
+    "vram_peak_mib": 6164,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 61,
+    "lint_est_gib": 4.76,
+    "gpu_flag": true,
+    "host_avail_gib": 11.6,
+    "host_commit_free_gib": 10.5
+   },
+   {
+    "frame": "f0005",
+    "lint": 2.4,
+    "host": 0.5,
+    "gpucheck": 0.9,
+    "pbrt": 39.6,
+    "sampler": 0.5,
+    "vram_peak_mib": 6162,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 61,
+    "lint_est_gib": 4.76,
+    "gpu_flag": true,
+    "host_avail_gib": 11.5,
+    "host_commit_free_gib": 10.4
+   }
+  ],
+  "render_smoke2_orig_20261215_033359.log": [],
+  "render_smoke3_orig_20261215_033425.log": [],
+  "render_smoke4_orig_20261215_033533.log": [
+   {
+    "frame": "f0000",
+    "lint": 2.8,
+    "host": 0.6,
+    "gpucheck": 1.1,
+    "pbrt": 41.4,
+    "sampler": 0.7,
+    "vram_peak_mib": 6162,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 61,
+    "lint_est_gib": 4.76,
+    "gpu_flag": true,
+    "host_avail_gib": 11.9,
+    "host_commit_free_gib": 11.5
+   }
+  ],
+  "render_smoke_orig_20261215_033309.log": [],
+  "render_speed_main_20261215_040252.log": [
+   {
+    "frame": "f0000",
+    "lint": 3.1,
+    "host": 0.5,
+    "gpucheck": 1.0,
+    "pbrt": 13.3,
+    "sampler": 0.6,
+    "vram_peak_mib": 7222,
+    "passes": 1,
+    "slots": 1128960,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 6.3,
+    "gpu_flag": true,
+    "host_avail_gib": 11.8,
+    "host_commit_free_gib": 10.7
+   },
+   {
+    "frame": "f0003",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 0.9,
+    "pbrt": 14.3,
+    "sampler": 0.6,
+    "vram_peak_mib": 7218,
+    "passes": 1,
+    "slots": 1128960,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 6.3,
+    "gpu_flag": true,
+    "host_avail_gib": 12.1,
+    "host_commit_free_gib": 11.0
+   },
+   {
+    "frame": "f0005",
+    "lint": 2.5,
+    "host": 0.5,
+    "gpucheck": 0.9,
+    "pbrt": 12.3,
+    "sampler": 0.5,
+    "vram_peak_mib": 7224,
+    "passes": 1,
+    "slots": 1128960,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 6.3,
+    "gpu_flag": true,
+    "host_avail_gib": 12.1,
+    "host_commit_free_gib": 11.1
+   }
+  ],
+  "render_speed_main_spp64_snapshot.log": [
+   {
+    "frame": "f0000",
+    "lint": 3.2,
+    "host": 0.5,
+    "gpucheck": 1.0,
+    "pbrt": 9.3,
+    "sampler": 0.6,
+    "vram_peak_mib": 3496,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 12.0,
+    "host_commit_free_gib": 10.8
+   },
+   {
+    "frame": "f0001",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 1.0,
+    "pbrt": 11.1,
+    "sampler": 0.6,
+    "vram_peak_mib": 3490,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.8,
+    "host_commit_free_gib": 10.7
+   },
+   {
+    "frame": "f0002",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 0.9,
+    "pbrt": 11.0,
+    "sampler": 0.5,
+    "vram_peak_mib": 3492,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.7,
+    "host_commit_free_gib": 10.7
+   },
+   {
+    "frame": "f0003",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 0.9,
+    "pbrt": 10.9,
+    "sampler": 0.5,
+    "vram_peak_mib": 3494,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.7,
+    "host_commit_free_gib": 10.7
+   },
+   {
+    "frame": "f0004",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 0.9,
+    "pbrt": 10.9,
+    "sampler": 0.5,
+    "vram_peak_mib": 3492,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.7,
+    "host_commit_free_gib": 10.7
+   },
+   {
+    "frame": "f0005",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 1.0,
+    "pbrt": 10.8,
+    "sampler": 0.5,
+    "vram_peak_mib": 3494,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.6,
+    "host_commit_free_gib": 10.5
+   },
+   {
+    "frame": "f0006",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 1.0,
+    "pbrt": 11.2,
+    "sampler": 0.5,
+    "vram_peak_mib": 3484,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 12.0,
+    "host_commit_free_gib": 11.0
+   },
+   {
+    "frame": "f0007",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 1.0,
+    "pbrt": 10.8,
+    "sampler": 0.5,
+    "vram_peak_mib": 3488,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.9,
+    "host_commit_free_gib": 10.9
+   },
+   {
+    "frame": "f0008",
+    "lint": 0.0,
+    "host": 0.5,
+    "gpucheck": 1.0,
+    "pbrt": 10.9,
+    "sampler": 0.5,
+    "vram_peak_mib": 3488,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.8,
+    "host_commit_free_gib": 10.7
+   },
+   {
+    "frame": "f0009",
+    "lint": 2.6,
+    "host": 0.5,
+    "gpucheck": 1.0,
+    "pbrt": 9.1,
+    "sampler": 0.5,
+    "vram_peak_mib": 3500,
+    "passes": 4,
+    "slots": 282240,
+    "lambda_per_ray": 16,
+    "lint_est_gib": 3.54,
+    "gpu_flag": true,
+    "host_avail_gib": 11.7,
+    "host_commit_free_gib": 10.6
+   }
+  ]
+ },
+ "wall": {
+  "a_orig_e76f256": {
+   "f0001": 1342.68,
+   "f0002": 54.77,
+   "f0003": 54.14,
+   "f0004": 54.08,
+   "f0005": 53.48
+  },
+  "a1_origsettings_tilt": {
+   "f0007": 54.03,
+   "f0008": 53.89,
+   "f0009": 52.93
+  },
+  "b_current": {
+   "f0001": 21.87,
+   "f0002": 23.22,
+   "f0003": 21.61,
+   "f0004": 124.54,
+   "f0005": 20.69,
+   "f0006": 21.56,
+   "f0007": 21.03,
+   "f0008": 20.94,
+   "f0009": 20.71
+  },
+  "c_ref1024": {
+   "f0001": 70.56,
+   "f0002": 70.83,
+   "f0003": 68.06,
+   "f0004": 66.81,
+   "f0005": 66.21,
+   "f0006": 70.55,
+   "f0007": 67.55,
+   "f0008": 67.42,
+   "f0009": 65.94
+  }
+ }
+}

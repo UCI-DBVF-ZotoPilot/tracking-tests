@@ -1,0 +1,22 @@
+{
+ "a_orig_e76f256": {
+  "k_with_scale": -0.012423876663074433,
+  "edges": 20,
+  "k_without_scale": -0.009506585192425527
+ },
+ "a1_origsettings_tilt": {
+  "k_with_scale": 0.0007257721773645385,
+  "edges": 21,
+  "k_without_scale": 0.0007257721773645385
+ },
+ "b_current": {
+  "k_with_scale": 0.00021698608203593033,
+  "edges": 41,
+  "k_without_scale": 0.00021698608203593033
+ },
+ "c_ref1024": {
+  "k_with_scale": -5.722215230934622e-05,
+  "edges": 35,
+  "k_without_scale": -5.722215230934622e-05
+ }
+}

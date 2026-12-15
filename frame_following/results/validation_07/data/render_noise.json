@@ -1,0 +1,6 @@
+{
+ "dplus_px": 0.031,
+ "label": "Monte Carlo noise at 128 spp: largest per-frame increase of the mean centre error (labelling off or on) vs 1024 spp, same exposure and sensor-noise seeds",
+ "frames": 10,
+ "source": "data/noise_scores.json"
+}

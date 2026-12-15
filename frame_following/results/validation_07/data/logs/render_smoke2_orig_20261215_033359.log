@@ -1,0 +1,23 @@
+﻿sim2real at %USERPROFILE%\projects\dbvf_studies\sim2real_orig_e76f256
+  ISETCam  ok
+  ISET3d   ok
+  pbrt     ok
+  python   ok
+Studies: help renderField, payloadGrassSweep, payloadIdExtremes, nirAblation, ... (experiments/)
+{Error using piRead (line 122)
+The value of 'fname' is invalid. It must satisfy the function: @(x)(exist(fname,'file')).
+System.Management.Automation.RemoteException
+Error in s2r.whiteReferenceScale (line 13)
+R = piRead(wref, 'exporter', 'Copy');
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in s2r.renderPayloadPoses (line 59)
+radianceScale = s2r.whiteReferenceScale(sceneDir, meta, lights);
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in val_render_orig (line 13)
+s2r.renderPayloadPoses(fullfile(tt, 'results', 'validation_07', 'data', csv), ...
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+ERROR: MATLAB error Exit Status: 0x00000001

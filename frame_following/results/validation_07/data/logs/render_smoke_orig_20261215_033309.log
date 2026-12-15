@@ -1,0 +1,6 @@
+﻿sim2real at %USERPROFILE%\projects\dbvf_studies\sim2real_orig_e76f256
+  ISETCam  ok
+  ISET3d   ok
+  pbrt     ok
+  python   ok
+Studies: help renderField, payloadGrassSweep, payloadIdExtremes, nirAblation, ... (experiments/)

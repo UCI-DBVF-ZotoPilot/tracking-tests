@@ -1,0 +1,57 @@
+[
+ {
+  "setting": "cap 327680 (4 passes)",
+  "runs": 3,
+  "pbrt_s_mean": 13.366666666666667,
+  "pbrt_s_min": 12.6,
+  "pbrt_s_max": 14.2,
+  "vram_peak_mib": 3500,
+  "lint_est_gib": 3.54,
+  "host_pbrt_peak_gib": 5.028,
+  "min_commit_free_gib": 5.7
+ },
+ {
+  "setting": "cap 524288 (3 passes)",
+  "runs": 3,
+  "pbrt_s_mean": 13.1,
+  "pbrt_s_min": 12.2,
+  "pbrt_s_max": 14.1,
+  "vram_peak_mib": 3776,
+  "lint_est_gib": 3.85,
+  "host_pbrt_peak_gib": 5.265,
+  "min_commit_free_gib": 5.61
+ },
+ {
+  "setting": "cap 1048576 (2 passes)",
+  "runs": 3,
+  "pbrt_s_mean": 13.033333333333333,
+  "pbrt_s_min": 12.1,
+  "pbrt_s_max": 14.1,
+  "vram_peak_mib": 4978,
+  "lint_est_gib": 4.46,
+  "host_pbrt_peak_gib": 6.433,
+  "min_commit_free_gib": 4.33
+ },
+ {
+  "setting": "64 spp, cap 327680 (10 poses)",
+  "runs": 10,
+  "pbrt_s_mean": 10.6,
+  "pbrt_s_min": 9.1,
+  "pbrt_s_max": 11.2,
+  "vram_peak_mib": 3500,
+  "lint_est_gib": 3.54,
+  "host_pbrt_peak_gib": 5.004,
+  "min_commit_free_gib": 5.37
+ },
+ {
+  "setting": "cap 1179648 (1 pass)",
+  "runs": 3,
+  "pbrt_s_mean": 13.3,
+  "pbrt_s_min": 12.3,
+  "pbrt_s_max": 14.3,
+  "vram_peak_mib": 7224,
+  "lint_est_gib": 6.3,
+  "host_pbrt_peak_gib": 8.042,
+  "min_commit_free_gib": 2.88
+ }
+]

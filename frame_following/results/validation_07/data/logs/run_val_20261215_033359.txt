@@ -1,0 +1,2 @@
+﻿[run_val] 2026-12-15T03:33:59 job orig (val_nadir1.csv), PBRT_MAX_SAMPLES=327680, log %USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following\results\validation_07\data\logs\render_smoke2_orig_20261215_033359.log
+[run_val] 2026-12-15T03:34:08 job orig exit 1

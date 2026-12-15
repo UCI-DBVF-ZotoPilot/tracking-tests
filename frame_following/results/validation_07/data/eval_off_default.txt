@@ -1,0 +1,20 @@
+off_default descent100_full            all {'n': 601, 'found': 601, 'med': 0.127, 'p95': 0.514, 'max': 0.601, 'ms_med': 2.17, 'ms_max': 7.7} ID 601 wrong 0 
+      4-10     {'n': 451, 'found': 451, 'med': 0.143, 'p95': 0.518, 'max': 0.601, 'ms_med': 1.94, 'ms_max': 3.36}
+      3-4      {'n': 75, 'found': 75, 'med': 0.075, 'p95': 0.122, 'max': 0.144, 'ms_med': 3.44, 'ms_max': 4.13}
+      2.5-3    {'n': 37, 'found': 37, 'med': 0.235, 'p95': 0.333, 'max': 0.352, 'ms_med': 4.38, 'ms_max': 4.89}
+      1.9-2.5  {'n': 38, 'found': 38, 'med': 0.285, 'p95': 0.559, 'max': 0.563, 'ms_med': 6.08, 'ms_max': 7.7}
+off_default descent_A7                 all {'n': 40, 'found': 40, 'med': 0.134, 'p95': 0.471, 'max': 0.589, 'ms_med': 1.7, 'ms_max': 2.06} ID 40 wrong 0 
+      4-10     {'n': 30, 'found': 30, 'med': 0.134, 'p95': 0.507, 'max': 0.589, 'ms_med': 1.7, 'ms_max': 2.06}
+      3-4      {'n': 5, 'found': 5, 'med': 0.07, 'p95': 0.106, 'max': 0.114, 'ms_med': 147.81, 'ms_max': 154.45}
+      2.5-3    {'n': 2, 'found': 2, 'med': 0.233, 'p95': 0.275, 'max': 0.28, 'ms_med': 145.38, 'ms_max': 146.45}
+      1.9-2.5  {'n': 3, 'found': 3, 'med': 0.292, 'p95': 0.326, 'max': 0.33, 'ms_med': 151.5, 'ms_max': 153.8}
+off_default hover_A7                   all {'n': 20, 'found': 20, 'med': 0.054, 'p95': 0.093, 'max': 0.106, 'ms_med': 2.83, 'ms_max': 3.69} ID 20 wrong 0 
+      4-10     {'n': 20, 'found': 20, 'med': 0.054, 'p95': 0.093, 'max': 0.106, 'ms_med': 2.83, 'ms_max': 3.69}
+off_default descent100_A7_0p5s         all {'n': 51, 'found': 51, 'med': 0.467, 'p95': 0.59, 'max': 0.608, 'ms_med': 1.53, 'ms_max': 2.19} ID 51 wrong 0 
+      4-10     {'n': 51, 'found': 51, 'med': 0.467, 'p95': 0.59, 'max': 0.608, 'ms_med': 1.53, 'ms_max': 2.19}
+off_default descent_noisy_moderate_s1  all {'n': 601, 'found': 494, 'med': 0.279, 'p95': 0.662, 'max': 0.987, 'ms_med': 2.91, 'ms_max': 14.7} ID 490 wrong 0 
+      4-10     {'n': 440, 'found': 333, 'med': 0.256, 'p95': 0.44, 'max': 0.622, 'ms_med': 1.84, 'ms_max': 8.29}
+      3-4      {'n': 80, 'found': 80, 'med': 0.21, 'p95': 0.312, 'max': 0.326, 'ms_med': 4.72, 'ms_max': 6.07}
+      2.5-3    {'n': 38, 'found': 38, 'med': 0.4, 'p95': 0.513, 'max': 0.598, 'ms_med': 5.14, 'ms_max': 8.36}
+      1.9-2.5  {'n': 43, 'found': 43, 'med': 0.676, 'p95': 0.896, 'max': 0.987, 'ms_med': 8.82, 'ms_max': 14.7}
+-> %USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following\results\validation_07\data\eval_off_default.json

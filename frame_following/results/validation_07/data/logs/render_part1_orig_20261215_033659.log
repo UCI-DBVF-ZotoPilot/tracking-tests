@@ -1,0 +1,36 @@
+﻿sim2real at %USERPROFILE%\projects\dbvf_studies\sim2real_orig_e76f256
+  ISETCam  ok
+  ISET3d   ok
+  pbrt     ok
+  python   ok
+Studies: help renderField, payloadGrassSweep, payloadIdExtremes, nirAblation, ... (experiments/)
+[lint] paint_base_whiteref.pbrt: 0 errors, 0 warnings; film 64x40 @ 64 spp; 0.00 M unique tris, 0 instances, textures 0 MiB; 2560 queue slots; est. GPU memory 0.04 GiB (budget 12.9; safe PBRT_MAX_SAMPLES <= 917504), est. time 0 s
+[host] OK 10.9 7.4
+[preflight] OK 0 16303
+[render] cd /d "%USERPROFILE%\projects\iset3d\local\paint_base_whiteref" && set PBRT_MAX_SAMPLES=327680&& "%USERPROFILE%\projects\pbrt-v4-cu129\build_nir_s2r\pbrt.exe" --gpu --outfile "%USERPROFILE%\projects\iset3d\local\paint_base_whiteref\renderings\paint_base_whiteref.exr" "paint_base_whiteref.pbrt"
+[render] pbrt finished in 2.5 s (status 0)
+[render] [sim2real] wavefront: 1 passes x 40 scanlines, 2560 queue slots, 61 spectral samples
+[render] GPU memory: peak 1294 MiB in use (lint estimate 0.04 GiB for pbrt)
+[timing] lint 0.3 s | host 0.7 s | gpucheck 1.3 s | pbrt 2.5 s | sampler 0.9 s
+[sequence] f0000 done, skipping
+
+[sequence] 2/6 f0001: t 1.50 s, height 8.00 m, camera - payload [0.42 -0.22] m, heading 6 deg
+[lint] payload_grass.pbrt: 0 errors, 0 warnings; film 1344x840 @ 128 spp; 1.42 M unique tris, 83200 instances, textures 84 MiB; 282240 queue slots; est. GPU memory 4.76 GiB (budget 12.9; safe PBRT_MAX_SAMPLES <= 851968), est. time 69 s
+[host] FAIL commit charge: 7.1 GiB free, need 8.8 GiB
+{Error using s2r.renderLocal (line 76)
+s2r.renderLocal: host preflight failed: FAIL commit charge: 7.1 GiB free, need 8.8 GiB
+System.Management.Automation.RemoteException
+Error in s2r.twinRender (line 56)
+    exr = s2r.renderLocal(thisR);
+          ^^^^^^^^^^^^^^^^^^^^^^
+Error in s2r.renderPayloadPoses (line 79)
+    R = s2r.twinRender(thisR, fDir, 'W', W, 'H', H, 'spp', opts.Spp, 'distance_m', h - zRing, ...
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in val_render_orig (line 13)
+s2r.renderPayloadPoses(fullfile(tt, 'results', 'validation_07', 'data', csv), ...
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in run (line 100)
+evalin('caller', strcat(scriptStem, ';'));
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+ERROR: MATLAB error Exit Status: 0x00000001

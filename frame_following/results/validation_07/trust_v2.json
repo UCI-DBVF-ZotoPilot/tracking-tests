@@ -1,0 +1,495 @@
+{
+ "sequence": "descent100_full",
+ "definition": "failure at a level  = tracker loses a frame, per-frame detection misses, any wrong ID, accepted IDs\n                        < 90 % of decoded frames, or the centre-error p95 over the sequence > E_FAIL px.\n  d+_g(b), d-_g(b)    = largest increase / decrease of the tracker's centre-error p95 in height band b\n                        over the levels inside gap g's plausible range, vs g's own identity level.\n  bound(b)            = [p95_sim(b) - RSS_g d-_g(b),  p95_sim(b) + sqrt(sum_g d+_g(b)^2 + CAL^2)]\n                        (RSS: the gaps are treated as independent; the linear sum is reported too)\n  margin_g            = severity(first failing level) / severity(plausible extreme); > 1 is safe.\n                        severity: |log level| for multiplicative gaps, |level - nominal| otherwise.\n  u_g                 = c_g * s_g,  c_g = how unverified the input is (status weight),\n                        s_g = min(1, max_b d+_g(b) / E_TOL + 1[failure inside the plausible range]\n                              + 0.5 * 1[a failure was seen at margin_g < 2]).  Untestable gaps get\n                              s_g = 0.5 (unknown). margin \"at least x\" = no failure up to the largest\n                              level tested.\n  T                   = 1 - mean_g u_g   (1: every input measured and the detector insensitive to it;\n                        0: every input unverified and each one could break the result).",
+ "constants": {
+  "E_TOL_px": 0.5,
+  "E_FAIL_px": 1.0,
+  "CAL_RMS_px": 0.086,
+  "status_weights": {
+   "MEASURED": 0.1,
+   "CITED": 0.3,
+   "APPROXIMATE": 0.6,
+   "MISSING/extrapolated": 1.0,
+   "MISSING": 1.0,
+   "PLACEHOLDER": 1.0,
+   "not modelled": 1.0
+  }
+ },
+ "trust_score": 0.725,
+ "bounds_by_height_m": {
+  "4-10": {
+   "sim_p95_px": 0.518,
+   "sim_median_px": 0.143,
+   "real_p95_px": [
+    0.466,
+    0.855
+   ],
+   "real_p95_px_linear_sum": 1.127,
+   "mm_per_px_at_band_mid": 7.18,
+   "real_p95_mm": [
+    3.34,
+    6.14
+   ]
+  },
+  "3-4": {
+   "sim_p95_px": 0.122,
+   "sim_median_px": 0.075,
+   "real_p95_px": [
+    0.113,
+    0.396
+   ],
+   "real_p95_px_linear_sum": 0.826,
+   "mm_per_px_at_band_mid": 3.35,
+   "real_p95_mm": [
+    0.38,
+    1.33
+   ]
+  },
+  "2.5-3": {
+   "sim_p95_px": 0.333,
+   "sim_median_px": 0.235,
+   "real_p95_px": [
+    0.05,
+    0.502
+   ],
+   "real_p95_px_linear_sum": 0.592,
+   "mm_per_px_at_band_mid": 2.53,
+   "real_p95_mm": [
+    0.13,
+    1.27
+   ]
+  },
+  "1.9-2.5": {
+   "sim_p95_px": 0.559,
+   "sim_median_px": 0.285,
+   "real_p95_px": [
+    0.0,
+    0.652
+   ],
+   "real_p95_px_linear_sum": 0.694,
+   "mm_per_px_at_band_mid": 1.93,
+   "real_p95_mm": [
+    0.0,
+    1.26
+   ]
+  }
+ },
+ "gaps": {
+  "psf": {
+   "audit_row": "2,3",
+   "status": "MISSING/extrapolated",
+   "status_weight": 1.0,
+   "label": "blur sigma x k (NIR focus shift, PSF beyond 0.8 m); approximation: extra Gaussian on s",
+   "plausible": [
+    1.0,
+    2.0
+   ],
+   "p95_increase_px": {
+    "4-10": 0.3080960880058963,
+    "3-4": 0.09277442331454991,
+    "2.5-3": 0.0,
+    "1.9-2.5": 0.0
+   },
+   "p95_decrease_px": {
+    "4-10": 0.0,
+    "3-4": 0.0,
+    "2.5-3": 0.10449110724255573,
+    "1.9-2.5": 0.1985250673591139
+   },
+   "failure_inside_plausible": [],
+   "margin": {
+    "+": {
+     "first_fail": 1.58,
+     "at_least": null
+    }
+   },
+   "margin_min": 1.58,
+   "sensitivity": 1.0,
+   "u": 1.0,
+   "method": "image-space approximation"
+  },
+  "contrast": {
+   "audit_row": "4,5",
+   "status": "APPROXIMATE",
+   "status_weight": 0.6,
+   "label": "payload black raised toward white by beta (beta 0.2 ~ black 22% vs 5%); approximation",
+   "plausible": [
+    0.0,
+    0.2
+   ],
+   "p95_increase_px": {
+    "4-10": 0.06690775112025704,
+    "3-4": 0.07380753008436838,
+    "2.5-3": 0.0,
+    "1.9-2.5": 0.0
+   },
+   "p95_decrease_px": {
+    "4-10": 0.047744484365169315,
+    "3-4": 0.0,
+    "2.5-3": 0.08405009397980076,
+    "1.9-2.5": 0.2880060293672018
+   },
+   "failure_inside_plausible": [],
+   "margin": {
+    "+": {
+     "first_fail": 2.0,
+     "at_least": null
+    }
+   },
+   "margin_min": 2.0,
+   "sensitivity": 0.148,
+   "u": 0.089,
+   "method": "image-space approximation"
+  },
+  "exposure": {
+   "audit_row": "1,9",
+   "status": "MISSING",
+   "status_weight": 1.0,
+   "label": "linear signal x g (outdoor AE level / min exposure); approximation (clips at 243)",
+   "plausible": [
+    0.7,
+    1.5
+   ],
+   "p95_increase_px": {
+    "4-10": 0.04093492306474422,
+    "3-4": 0.08944327385690881,
+    "2.5-3": 0.0,
+    "1.9-2.5": 0.0
+   },
+   "p95_decrease_px": {
+    "4-10": 0.015118417473348744,
+    "3-4": 0.0,
+    "2.5-3": 0.14257476236233313,
+    "1.9-2.5": 0.300490907355831
+   },
+   "failure_inside_plausible": [],
+   "margin": {
+    "+": {
+     "first_fail": null,
+     "at_least": 2.71
+    },
+    "-": {
+     "first_fail": null,
+     "at_least": 3.89
+    }
+   },
+   "margin_min": 1.3745834801948054,
+   "sensitivity": 0.679,
+   "u": 0.679,
+   "method": "image-space approximation",
+   "margin_physical": {
+    "first_fail": "ae_220",
+    "ratio": 1.37
+   }
+  },
+  "fullwell": {
+   "audit_row": "6",
+   "status": "PLACEHOLDER",
+   "status_weight": 1.0,
+   "label": "full well / conversion gain k x smaller -> extra shot noise; approximation",
+   "plausible": [
+    1,
+    4
+   ],
+   "p95_increase_px": {
+    "4-10": 0.001997843913869035,
+    "3-4": 0.0,
+    "2.5-3": 0.0,
+    "1.9-2.5": 0.0
+   },
+   "p95_decrease_px": {
+    "4-10": 0.0033630639451178723,
+    "3-4": 0.008602583602825079,
+    "2.5-3": 0.016582724619326417,
+    "1.9-2.5": 0.013801238553134199
+   },
+   "failure_inside_plausible": [],
+   "margin": {
+    "+": {
+     "first_fail": null,
+     "at_least": 2.5
+    }
+   },
+   "margin_min": 2.5,
+   "sensitivity": 0.004,
+   "u": 0.004,
+   "method": "image-space approximation"
+  },
+  "vignette": {
+   "audit_row": "11",
+   "status": "MISSING",
+   "status_weight": 1.0,
+   "label": "radial falloff 1 - c r^2 (corner), AE-renormalised; approximation",
+   "plausible": [
+    0.0,
+    0.4
+   ],
+   "p95_increase_px": {
+    "4-10": 0.0,
+    "3-4": 0.02970403752326456,
+    "2.5-3": 0.0,
+    "1.9-2.5": 0.0
+   },
+   "p95_decrease_px": {
+    "4-10": 0.013729494531178776,
+    "3-4": 0.0006660216491607279,
+    "2.5-3": 0.03888389509079715,
+    "1.9-2.5": 0.013100491631912625
+   },
+   "failure_inside_plausible": [],
+   "margin": {
+    "+": {
+     "first_fail": null,
+     "at_least": 1.5
+    }
+   },
+   "margin_min": 1.5,
+   "sensitivity": 0.059,
+   "u": 0.059,
+   "method": "image-space approximation"
+  },
+  "mjpeg": {
+   "audit_row": "-",
+   "status": "MEASURED",
+   "status_weight": 0.1,
+   "label": "MJPEG quality: measured table (None), no compression, IJG q90/50/30/15",
+   "plausible": [
+    null,
+    50
+   ],
+   "p95_increase_px": {
+    "4-10": 0.0,
+    "3-4": 0.005546810442986508,
+    "2.5-3": 0.0,
+    "1.9-2.5": 0.018447605535743872
+   },
+   "p95_decrease_px": {
+    "4-10": 0.004458372481042527,
+    "3-4": 0.0004772100684194841,
+    "2.5-3": 0.021130267130258285,
+    "1.9-2.5": 0.2104920895832068
+   },
+   "failure_inside_plausible": [],
+   "margin": {
+    "+": {
+     "first_fail": null,
+     "at_least": 1.67
+    }
+   },
+   "margin_min": 1.67,
+   "sensitivity": 0.037,
+   "u": 0.004,
+   "method": "image-space approximation"
+  },
+  "shadow": {
+   "audit_row": "7",
+   "status": "APPROXIMATE",
+   "status_weight": 0.6,
+   "label": "payload-disc signal below its median x f (darker sky fill); crude approximation",
+   "plausible": [
+    0.5,
+    1.0
+   ],
+   "p95_increase_px": {
+    "4-10": 0.06249519118577784,
+    "3-4": 0.14101457434916656,
+    "2.5-3": 0.0,
+    "1.9-2.5": 0.0
+   },
+   "p95_decrease_px": {
+    "4-10": 0.0,
+    "3-4": 0.0,
+    "2.5-3": 0.19883190035753473,
+    "1.9-2.5": 0.31011531213866794
+   },
+   "failure_inside_plausible": [],
+   "margin": {
+    "-": {
+     "first_fail": null,
+     "at_least": 1.74
+    }
+   },
+   "margin_min": 1.74,
+   "sensitivity": 0.282,
+   "u": 0.169,
+   "method": "image-space approximation"
+  },
+  "tilt": {
+   "audit_row": "8",
+   "status": "APPROXIMATE",
+   "status_weight": 0.6,
+   "label": "camera rotation deg about the image diagonal: exact homography (resampled)",
+   "plausible": [
+    0.0,
+    10.0
+   ],
+   "p95_increase_px": {
+    "4-10": 0.01145280278111438,
+    "3-4": 0.15489209066569318,
+    "2.5-3": 0.14170240089031055,
+    "1.9-2.5": 0.0
+   },
+   "p95_decrease_px": {
+    "4-10": 0.004393272694428463,
+    "3-4": 0.0,
+    "2.5-3": 0.0,
+    "1.9-2.5": 0.042260332790553856
+   },
+   "failure_inside_plausible": [],
+   "margin": {
+    "+": {
+     "first_fail": null,
+     "at_least": 1.5
+    }
+   },
+   "margin_min": 1.5,
+   "sensitivity": 0.31,
+   "u": 0.186,
+   "method": "exact homography"
+  },
+  "render_noise": {
+   "audit_row": "10",
+   "status": "MEASURED",
+   "status_weight": 0.1,
+   "label": "Monte Carlo noise at 128 spp: largest per-frame increase of the mean centre error (labelling off or on) vs 1024 spp, same exposure and sensor-noise seeds",
+   "p95_increase_px": {
+    "4-10": 0.031,
+    "3-4": 0.031,
+    "2.5-3": 0.031,
+    "1.9-2.5": 0.031
+   },
+   "p95_decrease_px": {},
+   "sensitivity": 0.062,
+   "u": 0.006,
+   "method": "Part 1 renders: 128 spp vs 1024 spp, sensor noise separated"
+  },
+  "sky_distribution": {
+   "audit_row": "7",
+   "status": "APPROXIMATE",
+   "status_weight": 0.6,
+   "label": "shadow darkness approximated only crudely in image space",
+   "sensitivity": 0.5,
+   "u": 0.3,
+   "method": "not testable without a render or capture"
+  },
+  "drone_shadow": {
+   "audit_row": "13",
+   "status": "PLACEHOLDER",
+   "status_weight": 1.0,
+   "label": "known misses at 7-10 m with the shadow on the payload; not in this sequence",
+   "sensitivity": 0.5,
+   "u": 0.5,
+   "method": "not testable without a render or capture"
+  },
+  "qe_spectrum": {
+   "audit_row": "-",
+   "status": "APPROXIMATE",
+   "status_weight": 0.6,
+   "label": "QE shape sets the NIR/visible mix -> contrast; partly covered by `contrast`",
+   "sensitivity": 0.5,
+   "u": 0.3,
+   "method": "not testable without a render or capture"
+  }
+ },
+ "physical_camera_extremes": {
+  "ae_050": {
+   "n": 6,
+   "found": 6,
+   "id_ok": 6,
+   "err_max": 0.217,
+   "err_med": 0.098
+  },
+  "ae_080": {
+   "n": 6,
+   "found": 6,
+   "id_ok": 6,
+   "err_max": 0.147,
+   "err_med": 0.088
+  },
+  "ae_180": {
+   "n": 6,
+   "found": 6,
+   "id_ok": 6,
+   "err_max": 0.312,
+   "err_med": 0.185
+  },
+  "ae_220": {
+   "n": 6,
+   "found": 6,
+   "id_ok": 5,
+   "err_max": 0.431,
+   "err_med": 0.248
+  },
+  "ae_240": {
+   "n": 6,
+   "found": 3,
+   "id_ok": 1,
+   "err_max": 0.614,
+   "err_med": 0.603
+  },
+  "base": {
+   "n": 6,
+   "found": 6,
+   "id_ok": 6,
+   "err_max": 0.112,
+   "err_med": 0.083
+  },
+  "gain_x10": {
+   "n": 6,
+   "found": 6,
+   "id_ok": 6,
+   "err_max": 0.386,
+   "err_med": 0.153
+  },
+  "gain_x10_ae_050": {
+   "n": 6,
+   "found": 5,
+   "id_ok": 5,
+   "err_max": 1.59,
+   "err_med": 0.122
+  },
+  "gain_x10_g500": {
+   "n": 6,
+   "found": 6,
+   "id_ok": 6,
+   "err_max": 0.331,
+   "err_med": 0.139
+  },
+  "gain_x30": {
+   "n": 6,
+   "found": 6,
+   "id_ok": 6,
+   "err_max": 0.528,
+   "err_med": 0.29
+  },
+  "gain_x4": {
+   "n": 6,
+   "found": 6,
+   "id_ok": 6,
+   "err_max": 0.165,
+   "err_med": 0.092
+  },
+  "gamma_072": {
+   "n": 6,
+   "found": 6,
+   "id_ok": 6,
+   "err_max": 0.209,
+   "err_med": 0.122
+  },
+  "gamma_500": {
+   "n": 6,
+   "found": 6,
+   "id_ok": 6,
+   "err_max": 0.304,
+   "err_med": 0.176
+  },
+  "linear": {
+   "n": 6,
+   "found": 6,
+   "id_ok": 6,
+   "err_max": 0.295,
+   "err_med": 0.189
+  }
+ },
+ "scope": "robustness and internal consistency of the twin; NOT validated against real footage"
+}

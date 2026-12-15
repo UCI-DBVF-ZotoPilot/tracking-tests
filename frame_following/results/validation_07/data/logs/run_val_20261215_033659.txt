@@ -1,0 +1,4 @@
+﻿[run_val] 2026-12-15T03:36:59 job main (b,c,a1), PBRT_MAX_SAMPLES=327680, log %USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following\results\validation_07\data\logs\render_part1_main_20261215_033659.log
+[run_val] 2026-12-15T03:38:50 job main exit 1
+[run_val] 2026-12-15T03:38:50 job orig (val_nadir6.csv), PBRT_MAX_SAMPLES=327680, log %USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following\results\validation_07\data\logs\render_part1_orig_20261215_033659.log
+[run_val] 2026-12-15T03:39:13 job orig exit 1

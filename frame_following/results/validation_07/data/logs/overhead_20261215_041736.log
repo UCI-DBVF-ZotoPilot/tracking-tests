@@ -1,0 +1,13 @@
+﻿sim2real at %USERPROFILE%\projects\dbvf_studies\sim2real
+  ISETCam  ok
+  ISET3d   ok
+  pbrt     ok
+  python   ok
+Studies: help renderField, payloadGrassSweep, payloadIdExtremes, nirAblation, ... (experiments/)
+[twin] distance 3.56 m: blur sigma 0.57 px; scene mean 10814 cd/m2; exposure 0.055 ms; DN mean 124.3 [19 243]
+[twin] distance 3.56 m: blur sigma 0.57 px; scene mean 10814 cd/m2; exposure 0.055 ms; DN mean 124.3 [19 243]
+[twin] distance 3.56 m: blur sigma 0.57 px; scene mean 10814 cd/m2; exposure 0.055 ms; DN mean 124.3 [19 243]
+[overhead] piRead: [0.186 0.0259 0.0189] s
+[overhead] piWrite: [0.674 0.423 0.429] s
+[overhead] camera: [1.32 0.632 0.591] s
+[overhead] mjpeg: [0.372 0.358 0.372] s
