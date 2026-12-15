@@ -45,15 +45,20 @@ def read(fdir: Path, kind: str = "3_mjpeg.png") -> np.ndarray:
     return cv2.imread(str(fdir / kind), cv2.IMREAD_GRAYSCALE)
 
 
+RENDER_SCALE = True     # apply truth.to_render_px (the legacy renders' 0.3 % optics magnification)
+
+
 def cam(pose):
     frm = np.asarray(pose["camera_from_m"], float)
-    return camera_pose(frm, [frm[0], frm[1], 0.0], pose["camera_up"])
+    to = pose.get("camera_to_m", [frm[0], frm[1], 0.0])
+    return camera_pose(frm, to, pose["camera_up"])
 
 
 def project_w(pts_w, pose):
     R, t = cam(pose)
     uv, _ = cv2.projectPoints(np.asarray(pts_w, float).reshape(-1, 3), cv2.Rodrigues(R)[0], t, K, DIST)
-    return uv.reshape(-1, 2)
+    uv = uv.reshape(-1, 2)
+    return truth.to_render_px(uv, pose) if RENDER_SCALE else uv
 
 
 def axis_px(pose, z):

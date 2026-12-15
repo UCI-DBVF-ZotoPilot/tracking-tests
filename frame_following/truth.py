@@ -33,9 +33,40 @@ def ring_centre_px(camera_from, camera_up, payload_at, ring_z, camera_to=None):
     return uv[0], bool(ok[0])
 
 
-def from_pose_json(pose: dict):
+# The twin's optics stage magnified renders made before sim2real 62205bc (2026-12-14) about the image
+# centre: ISETCam sized the optical image at the image distance f d/(d - f) for the central scene depth d
+# (1 m on the mono camera stage) with f = 914.7 px, against the render's focal length 914.513 px.
+LEGACY_F_OPTICS_PX = 914.7
+RENDER_F_PX = 914.5130167122192           # Krender of sim2real's 1280x800 distortion map
+PIXEL_M = 3e-6
+
+
+def render_image_scale(pose: dict) -> float:
+    """Magnification of the rendered image about its centre relative to the calibrated camera model:
+    pose.json's optics_image_scale (written since the fix: 1), 1 for DryRun poses (planned for the
+    fixed renderer), else the legacy value: 1.002957 on the mono camera stage."""
+    if "optics_image_scale" in pose:
+        return float(pose["optics_image_scale"])
+    if pose.get("dry_run"):
+        return 1.0
+    f = LEGACY_F_OPTICS_PX * PIXEL_M
+    # mono_camera_stage was not written before 2026-12-12 but was already renderPayloadPoses' default:
+    # descent_A7 (no field) shows the same +3.0e-3 scale as the mono-flagged descent100_full
+    d = 1.0 if pose.get("mono_camera_stage", True) else pose["height_m"] - pose["ring_z_m"] - pose["lift_m"]
+    return LEGACY_F_OPTICS_PX / RENDER_F_PX / (1.0 - f / d)   # non-mono: depth map ~ the ring plane
+
+
+def to_render_px(uv, pose: dict):
+    """Model pixel coordinates (distorted) -> where the render shows them (scaled about the centre)."""
+    c0 = np.array([(W - 1) / 2, (H - 1) / 2])
+    return c0 + render_image_scale(pose) * (np.asarray(uv, float) - c0)
+
+
+def from_pose_json(pose: dict, render_scale: bool = True):
     """Truth for a frame written by s2r.renderPayloadPoses (pose.json). Uses camera_to_m, so a tilted
     camera (cam_roll_deg / cam_pitch_deg) is scored correctly; for the nadir poses written before
-    tilt support camera_to_m is the point straight below, the same as the old default."""
-    return ring_centre_px(pose["camera_from_m"], pose["camera_up"], pose["payload_at_m"],
-                          pose["ring_z_m"] + pose["lift_m"], pose.get("camera_to_m"))
+    tilt support camera_to_m is the point straight below, the same as the old default.
+    render_scale (default): where the render shows it (to_render_px); False: the camera model alone."""
+    uv, ok = ring_centre_px(pose["camera_from_m"], pose["camera_up"], pose["payload_at_m"],
+                            pose["ring_z_m"] + pose["lift_m"], pose.get("camera_to_m"))
+    return (to_render_px(uv, pose) if render_scale else uv), ok

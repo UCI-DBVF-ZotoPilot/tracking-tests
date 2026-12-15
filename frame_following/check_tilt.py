@@ -49,8 +49,8 @@ def check_zero_tilt_truth():
     assert len(files) == 601, len(files)
     for f in files:
         p = json.loads(f.read_text())
-        a, b = from_pose_json(p), old_truth(p)
-        assert a[1] == b[1] and np.array_equal(a[0], b[0]), f
+        a, b = from_pose_json(p, render_scale=False), old_truth(p)     # geometry; the render's 0.3 %
+        assert a[1] == b[1] and np.array_equal(a[0], b[0]), f            # magnification is truth.py's
     print(f"[1] zero tilt: truth identical (bitwise) to the nadir formula on {len(files)} rendered poses")
 
 

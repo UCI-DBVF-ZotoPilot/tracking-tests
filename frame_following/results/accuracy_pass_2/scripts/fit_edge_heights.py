@@ -5,7 +5,7 @@ D the depth of the truth plane:   c_e - t = (t - pp) * dz_e / D + b_e
 dz_e (edge height above the truth plane, m) and b_e (a constant localisation bias, px) are fitted by
 least squares over all frames. Compared with the mesh table in common.EDGES.
 
-    python fit_edge_heights.py descent100_full
+    python fit_edge_heights.py descent100_full [f1|f1s]
 """
 from __future__ import annotations
 
@@ -21,7 +21,8 @@ from proto_parallax import CAM, PP, Z_REF
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     seq = sys.argv[1] if len(sys.argv) > 1 else "descent100_full"
-    rows = json.loads((C.HERE.parent / "data" / f"diag_{seq}_f1.json").read_text())
+    SUFFIX = sys.argv[2] if len(sys.argv) > 2 else "f1"   # f1s: truth with the render scale (truth.py)
+    rows = json.loads((C.HERE.parent / "data" / f"diag_{seq}_{SUFFIX}.json").read_text())
     acc = {}
     for r in rows:
         t = CAM.undistort_points(np.array([r["truth"]]))[0]
