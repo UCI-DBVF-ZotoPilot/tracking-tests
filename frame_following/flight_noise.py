@@ -25,7 +25,8 @@ same air, and changing the navigation source does not change the flight.
 
 Attitude convention (shared with s2r.renderPayloadPoses; ``camera_look``): world x east, y north,
 z up; heading psi from +y towards +x; aerospace Z-Y-X order: yaw psi, then pitch theta about the drone's
-right axis (+ = nose up), then roll phi about its forward axis (+ = right side down). The camera looks
+right axis (+ = nose up, which turns the belly and the camera forward), then roll phi about its
+forward axis (+ = right side down: the camera turns left). The camera looks
 along the drone's down axis with image-up = the drone's forward axis (OpenCV camera: x right, y down,
 z forward), so zero roll and pitch is the old nadir camera exactly.
 """
