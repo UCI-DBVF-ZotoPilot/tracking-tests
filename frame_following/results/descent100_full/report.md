@@ -4,29 +4,29 @@
 
 | run | found / frames | wrong | centre error median / max px | modes | ms median (ROI) | ID frames accepted (wrong) | vote final | vote right from frame | longest gap |
 |---|---|---|---|---|---|---|---|---|---|
-| tracker | 601 / 601 | 0 | 0.3 / 1.81 | {'full': 1, 'roi': 600} | 1.6 (1.6) | 601 (0) | 7 | 0 | 0 |
-| tracker_cv | 601 / 601 | 0 | 0.3 / 1.9 | {'full': 1, 'roi': 600} | 1.6 (1.6) | 601 (0) | 7 | 0 | 0 |
-| per_frame | 601 / 601 | 0 | 0.25 / 0.56 | {'full': 601} | 130.2 (None) | 601 (0) | 7 | 0 | 0 |
+| tracker | 601 / 601 | 0 | 0.25 / 0.56 | {'full': 1, 'roi': 600} | 2.0 (2.0) | 601 (0) | 7 | 0 | 0 |
+| tracker_cv | 601 / 601 | 0 | 0.24 / 0.56 | {'full': 1, 'roi': 600} | 1.8 (1.8) | 601 (0) | 7 | 0 | 0 |
+| per_frame | 601 / 601 | 0 | 0.25 / 0.56 | {'full': 601} | 158.8 (None) | 601 (0) | 7 | 0 | 0 |
 
 
 Rendered: every frame a full pbrt render (no keyframe reprojection; sim2real speed-up steps 1-3 only),
-194.9 min for 601 frames (19.5 s/frame, RTX 5080 Laptop, PBRT_MAX_SAMPLES 327680). The 72 MB
-601-frame sheet from `run_tracking.py` stays local in `renders/descent100_full/contact_sheet_all601.png`.
+194.9 min for 601 frames (19.5 s/frame, RTX 5080 Laptop, PBRT_MAX_SAMPLES 327680). The 601-frame
+sheet from `run_tracking.py` (72 MB) stays local in `renders/descent100_full/contact_sheet_all601.png`.
 
-Centre error by height (median / 95th percentile, px):
+Tracker fix (payload_vision 614edcf). The first run, with the shipped tracker, drifted from the
+full-frame answer below ~3.6 m (13 frames over 1 px, worst 1.81 px at 2.49 m), where the ROI starts
+being downscaled. Two causes: the downscaled crop was not a multiple of the factor, so the map back to
+frame pixels was off by w / (w // s) (a bug), and downscaling 40-80 px rings costs precision. With the
+fix the tracker equals per-frame detection on every height band:
 
-| height m | frames | tracker | per_frame |
-|---|---|---|---|
-| 10 - 7 | 225 | 0.32 / 0.45 | 0.32 / 0.45 |
-| 7 - 4 | 225 | 0.22 / 0.39 | 0.22 / 0.39 |
-| 4 - 3 | 75 | 0.29 / 0.62 | 0.20 / 0.27 |
-| 3 - 2.5 | 38 | 0.34 / 1.55 | 0.21 / 0.30 |
-| 2.5 - 2 | 38 | 0.83 / 1.67 | 0.11 / 0.31 |
+| height m | frames | tracker before (median / 95%) | tracker now | per_frame | tracker ms now (median / max) |
+|---|---|---|---|---|---|
+| 10 - 4 | 450 | 0.29 / 0.44 | 0.29 / 0.44 | 0.29 / 0.44 | 1.0 / 2.6 |
+| 4 - 3 | 75 | 0.29 / 0.60 | 0.20 / 0.27 | 0.20 / 0.27 | 2.6 / 3.1 |
+| 3 - 2.5 | 38 | 0.34 / 0.72 | 0.21 / 0.28 | 0.21 / 0.28 | 3.4 / 3.6 |
+| 2.5 - 2 | 38 | 0.83 / 1.66 | 0.13 / 0.30 | 0.11 / 0.31 | 5.0 / 8.1 |
 
-Above 3.6 m the tracker (ROI mode) and per-frame detection agree frame for frame. Below ~3.6 m, as
-the payload grows, the ROI path drifts from the full-frame answer (13 frames over 1 px, worst
-1.81 px at 2.49 m), while full-frame detection on the same images stays under 0.31 px. ID 7 on
-every frame in every run; nothing lost.
+(ms: laptop CPU, tracker only, excluding the first full-frame acquisition.)
 
 ![error vs height](error_vs_height.png)
 

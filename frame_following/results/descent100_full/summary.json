@@ -23,14 +23,14 @@
       "found": 601,
       "correct": 601,
       "wrong": 0,
-      "err_median_px": 0.3,
-      "err_max_px": 1.81,
+      "err_median_px": 0.25,
+      "err_max_px": 0.56,
       "modes": {
         "full": 1,
         "roi": 600
       },
-      "ms_median": 1.6,
-      "ms_roi_median": 1.6,
+      "ms_median": 2.0,
+      "ms_roi_median": 2.0,
       "id_frames_accepted": 601,
       "id_frames_wrong": 0,
       "id_vote_final": 7,
@@ -44,14 +44,14 @@
       "found": 601,
       "correct": 601,
       "wrong": 0,
-      "err_median_px": 0.3,
-      "err_max_px": 1.9,
+      "err_median_px": 0.24,
+      "err_max_px": 0.56,
       "modes": {
         "full": 1,
         "roi": 600
       },
-      "ms_median": 1.6,
-      "ms_roi_median": 1.6,
+      "ms_median": 1.8,
+      "ms_roi_median": 1.8,
       "id_frames_accepted": 601,
       "id_frames_wrong": 0,
       "id_vote_final": 7,
@@ -70,7 +70,7 @@
       "modes": {
         "full": 601
       },
-      "ms_median": 130.2,
+      "ms_median": 158.8,
       "ms_roi_median": null,
       "id_frames_accepted": 601,
       "id_frames_wrong": 0,
