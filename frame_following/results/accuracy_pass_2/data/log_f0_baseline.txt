@@ -1,0 +1,29 @@
+f0_baseline descent100_full      tracker   all {'n': 601, 'found': 601, 'med': 0.245, 'p95': 0.429, 'max': 0.561, 'ms_med': 2.16, 'ms_max': 9.13}  ID 601 wrong 0
+      4-10     {'n': 451, 'found': 451, 'med': 0.289, 'p95': 0.438, 'max': 0.561, 'ms_med': 1.82, 'ms_max': 3.4}
+      3-4      {'n': 75, 'found': 75, 'med': 0.201, 'p95': 0.27, 'max': 0.339, 'ms_med': 3.87, 'ms_max': 5.68}
+      2.5-3    {'n': 37, 'found': 37, 'med': 0.21, 'p95': 0.286, 'max': 0.363, 'ms_med': 4.97, 'ms_max': 5.47}
+      1.9-2.5  {'n': 38, 'found': 38, 'med': 0.13, 'p95': 0.298, 'max': 0.341, 'ms_med': 6.65, 'ms_max': 9.13}
+f0_baseline descent100_full      per_frame all {'n': 601, 'found': 601, 'med': 0.245, 'p95': 0.429, 'max': 0.561, 'ms_med': 161.9, 'ms_max': 174.48}  ID 601 wrong 0
+      4-10     {'n': 451, 'found': 451, 'med': 0.289, 'p95': 0.438, 'max': 0.561, 'ms_med': 162.4, 'ms_max': 174.48}
+      3-4      {'n': 75, 'found': 75, 'med': 0.201, 'p95': 0.27, 'max': 0.339, 'ms_med': 162.1, 'ms_max': 168.74}
+      2.5-3    {'n': 37, 'found': 37, 'med': 0.21, 'p95': 0.286, 'max': 0.363, 'ms_med': 160.04, 'ms_max': 168.48}
+      1.9-2.5  {'n': 38, 'found': 38, 'med': 0.109, 'p95': 0.311, 'max': 0.341, 'ms_med': 157.34, 'ms_max': 163.26}
+f0_baseline descent_A7           tracker   all {'n': 40, 'found': 40, 'med': 0.249, 'p95': 0.408, 'max': 0.458, 'ms_med': 1.54, 'ms_max': 1.55}  ID 40 wrong 0
+      4-10     {'n': 30, 'found': 30, 'med': 0.292, 'p95': 0.412, 'max': 0.458, 'ms_med': 1.54, 'ms_max': 1.55}
+      3-4      {'n': 5, 'found': 5, 'med': 0.217, 'p95': 0.247, 'max': 0.252, 'ms_med': 168.76, 'ms_max': 170.2}
+      2.5-3    {'n': 2, 'found': 2, 'med': 0.219, 'p95': 0.252, 'max': 0.256, 'ms_med': 165.99, 'ms_max': 168.4}
+      1.9-2.5  {'n': 3, 'found': 3, 'med': 0.07, 'p95': 0.108, 'max': 0.112, 'ms_med': 162.88, 'ms_max': 164.78}
+f0_baseline descent_A7           per_frame all {'n': 40, 'found': 40, 'med': 0.249, 'p95': 0.408, 'max': 0.458, 'ms_med': 164.66, 'ms_max': 173.78}  ID 40 wrong 0
+      4-10     {'n': 30, 'found': 30, 'med': 0.292, 'p95': 0.412, 'max': 0.458, 'ms_med': 164.41, 'ms_max': 173.78}
+      3-4      {'n': 5, 'found': 5, 'med': 0.217, 'p95': 0.247, 'max': 0.252, 'ms_med': 164.79, 'ms_max': 166.48}
+      2.5-3    {'n': 2, 'found': 2, 'med': 0.219, 'p95': 0.252, 'max': 0.256, 'ms_med': 164.89, 'ms_max': 166.26}
+      1.9-2.5  {'n': 3, 'found': 3, 'med': 0.07, 'p95': 0.108, 'max': 0.112, 'ms_med': 161.45, 'ms_max': 166.17}
+f0_baseline hover_A7             tracker   all {'n': 20, 'found': 20, 'med': 0.32, 'p95': 0.37, 'max': 0.413, 'ms_med': 2.37, 'ms_max': 3.64}  ID 20 wrong 0
+      4-10     {'n': 20, 'found': 20, 'med': 0.32, 'p95': 0.37, 'max': 0.413, 'ms_med': 2.37, 'ms_max': 3.64}
+f0_baseline hover_A7             per_frame all {'n': 20, 'found': 20, 'med': 0.32, 'p95': 0.37, 'max': 0.413, 'ms_med': 165.9, 'ms_max': 170.3}  ID 20 wrong 0
+      4-10     {'n': 20, 'found': 20, 'med': 0.32, 'p95': 0.37, 'max': 0.413, 'ms_med': 165.9, 'ms_max': 170.3}
+f0_baseline descent100_A7_0p5s   tracker   all {'n': 51, 'found': 51, 'med': 0.276, 'p95': 0.368, 'max': 0.433, 'ms_med': 1.34, 'ms_max': 1.42}  ID 51 wrong 0
+      4-10     {'n': 51, 'found': 51, 'med': 0.276, 'p95': 0.368, 'max': 0.433, 'ms_med': 1.34, 'ms_max': 1.42}
+f0_baseline descent100_A7_0p5s   per_frame all {'n': 51, 'found': 51, 'med': 0.276, 'p95': 0.368, 'max': 0.433, 'ms_med': 155.31, 'ms_max': 167.98}  ID 51 wrong 0
+      4-10     {'n': 51, 'found': 51, 'med': 0.276, 'p95': 0.368, 'max': 0.433, 'ms_med': 155.31, 'ms_max': 167.98}
+-> %USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following\results\accuracy_pass_2\data\eval_f0_baseline.json
