@@ -1,5 +1,11 @@
 # Ring labelling in payload_vision: plan (2026-12-14)
 
+> **Update, same day (implemented).** Section 4's "6.5 mm higher" was not a height: the twin's optics stage
+> magnified every render by 0.3 % (sim2real 62205bc fixes it; tracking_tests 1bc6db5 puts the legacy scale
+> into the truth). With it, the band edges sit at the mesh heights (within 0.6 mm), so the shipped geometry
+> uses the mesh, not mesh + 6.5 mm. The numbers in sections 2 and 3 were measured against the old truth
+> and are superseded by `labelling_result.md`.
+
 Status: **plan only, nothing in payload_vision changed.** Approve the design choices in section 5 before
 implementation. Numbers below are from existing `descent100_full`, `descent_A7`, `hover_A7` and
 `descent100_A7_0p5s` renders (CPU only, no rendering). Scripts: `scripts/label_feasibility.py`,

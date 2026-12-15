@@ -1,10 +1,12 @@
 """Before/after evaluation of payload_vision settings on the four rendered sequences (CPU only).
 
-    python evaluate.py --tag subpix_on  [--set subpixel_edges=False ...] [--seqs a,b] [--per-frame]
+    python evaluate.py --tag subpix_on  [--set subpixel_edges=False ...] [--seqs a,b] [--per-frame] [--labelled]
 
 Runs the shipped Tracker (and optionally per-frame detection) with DetectorConfig overrides, and writes
 data/eval_<tag>.json: per sequence and height band, centre error median / p95 / max, ms median / max
 (tracker, ROI frames), found, ID accepted / wrong (decode_id on every found frame).
+--labelled: the Tracker gets the calibrated camera, label_rings is set, and centre_labelled is scored
+(with the count of each centre_labelled_method).
 """
 from __future__ import annotations
 
@@ -20,6 +22,7 @@ import numpy as np
 
 import common as C
 from payload_vision import DetectorConfig, Tracker, decode_id, detect
+from proto_parallax import CAM
 
 
 def parse_set(items):
@@ -41,19 +44,20 @@ def stats(errs, ms=None):
     return d
 
 
-def run_seq(name, cfg, per_frame, k_true=7, frames=None):
+def run_seq(name, cfg, per_frame, k_true=7, frames=None, labelled=False):
     fdirs, poses = C.load_sequence(name)
     imgs = frames or [C.read(f) for f in fdirs]
     truths = [C.truth_px(p) for p in poses]
     hs = [p["height_m"] for p in poses]
     out = {}
-    runs = [("tracker", Tracker(cfg))] + ([("per_frame", None)] if per_frame else [])
+    cam = CAM if labelled else None
+    runs = [("tracker", Tracker(cfg, camera=cam))] + ([("per_frame", None)] if per_frame else [])
     for rn, trk in runs:
-        errs, ms, modes, ids = [], [], [], []
+        errs, ms, modes, ids, methods = [], [], [], [], []
         for img, tr in zip(imgs, truths):
             t0 = time.perf_counter()
             if trk is None:
-                d = detect(img, cfg)
+                d = detect(img, cfg, camera=cam)
                 d = d if d is not None and d.confident else None
                 mode = "full"
             else:
@@ -66,7 +70,8 @@ def run_seq(name, cfg, per_frame, k_true=7, frames=None):
                 errs.append(None)
                 ids.append(None)
                 continue
-            errs.append(math.dist(d.centre, tr))
+            errs.append(math.dist(d.centre_labelled if labelled else d.centre, tr))
+            methods.append(d.centre_labelled_method)
             r = decode_id(img, d)
             ids.append(r.k if r.accepted else 0)
         res = {"all": stats(errs, [m for m, md in zip(ms, modes) if md == "roi"] or ms)}
@@ -77,6 +82,8 @@ def run_seq(name, cfg, per_frame, k_true=7, frames=None):
         res["id_accepted"] = sum(1 for k in ids if k)
         res["id_wrong"] = sum(1 for k in ids if k and k != k_true)
         res["modes"] = {m: modes.count(m) for m in set(modes)}
+        if labelled:
+            res["methods"] = {m: methods.count(m) for m in set(methods)}
         res["errors"] = [None if e is None else round(e, 4) for e in errs]
         out[rn] = res
     return out
@@ -90,13 +97,14 @@ def main():
     ap.add_argument("--set", nargs="*", default=[])
     ap.add_argument("--seqs", default=",".join(C.SEQUENCES))
     ap.add_argument("--per-frame", action="store_true")
+    ap.add_argument("--labelled", action="store_true")
     a = ap.parse_args()
-    cfg = replace(DetectorConfig(), **parse_set(a.set))
+    cfg = replace(DetectorConfig(), **({"label_rings": True} if a.labelled else {}), **parse_set(a.set))
     res = {"tag": a.tag, "config": {k: v for k, v in vars(cfg).items()}, "sequences": {}}
     for s in a.seqs.split(","):
-        res["sequences"][s] = run_seq(s, cfg, a.per_frame)
+        res["sequences"][s] = run_seq(s, cfg, a.per_frame, labelled=a.labelled)
         for rn, r in res["sequences"][s].items():
-            print(f"{a.tag} {s:20s} {rn:9s} all {r['all']}  ID {r['id_accepted']} wrong {r['id_wrong']}")
+            print(f"{a.tag} {s:20s} {rn:9s} all {r['all']}  ID {r['id_accepted']} wrong {r['id_wrong']} {r.get('methods', '')}")
             for b in C.BANDS:
                 if b in r:
                     print(f"      {b:8s} {r[b]}")
