@@ -1,0 +1,194 @@
+{
+ "tag": "lab_try",
+ "config": {
+  "window_px": 41,
+  "sd_margin": 0.5,
+  "min_contour_points": 10,
+  "min_semi_major_px": 3.0,
+  "max_semi_major_px": 150.0,
+  "min_axis_ratio": 0.6,
+  "max_area_mismatch": 0.25,
+  "group_tol_abs_px": 2.0,
+  "group_tol_rel": 0.15,
+  "min_distinct_sizes": 2,
+  "centre_method": "median",
+  "confident_strength": 12.0,
+  "confident_min_sizes": 3,
+  "confident_strength_multi": 6.0,
+  "gradient_median_stride": 4,
+  "subpixel_edges": true,
+  "subpixel_samples": 96,
+  "subpixel_step_px": 0.25,
+  "subpixel_half_frac": 0.25,
+  "subpixel_half_min_px": 0.75,
+  "subpixel_half_max_px": 2.0,
+  "subpixel_min_rel": 0.3,
+  "subpixel_min_points": 12,
+  "label_rings": true,
+  "ring_geometry": "RingGeometry(edges=(RingEdge(name='floor_in', r_m=0.01, z_m=0.3103, polarity=1), RingEdge(name='floor_out', r_m=0.025, z_m=0.3103, polarity=-1), RingEdge(name='hole', r_m=0.044, z_m=0.385, polarity=0), RingEdge(name='b1_in', r_m=0.055, z_m=0.3905, polarity=1), RingEdge(name='b1_out', r_m=0.075, z_m=0.4, polarity=-1), RingEdge(name='b2_in', r_m=0.095, z_m=0.4093, polarity=1), RingEdge(name='b2_out', r_m=0.125, z_m=0.4234, polarity=-1), RingEdge(name='code_in', r_m=0.13, z_m=0.426, polarity=0), RingEdge(name='code_out', r_m=0.148, z_m=0.4283, polarity=-1)), bands=(('b1_in', 'b1_out'), ('b2_in', 'b2_out')), inner=('hole', 'b1_in', 'b2_in'), z_ref_m=0.405)",
+  "label_size_tol": 0.05,
+  "label_dup_tol": 0.015,
+  "label_prior_tol": 0.15,
+  "label_polarity_offset_px": 1.5,
+  "label_polarity_samples": 48,
+  "label_max_depth_m": 3.57,
+  "label_max_shift_px": 0.75
+ },
+ "sequences": {
+  "hover_A7": {
+   "tracker": {
+    "all": {
+     "n": 20,
+     "found": 20,
+     "med": 0.054,
+     "p95": 0.093,
+     "max": 0.106,
+     "ms_med": 4.42,
+     "ms_max": 4.92
+    },
+    "4-10": {
+     "n": 20,
+     "found": 20,
+     "med": 0.054,
+     "p95": 0.093,
+     "max": 0.106,
+     "ms_med": 4.42,
+     "ms_max": 4.92
+    },
+    "id_accepted": 20,
+    "id_wrong": 0,
+    "modes": {
+     "full": 1,
+     "roi": 19
+    },
+    "methods": {
+     "none": 20
+    },
+    "errors": [
+     0.0861,
+     0.0636,
+     0.0619,
+     0.0467,
+     0.0492,
+     0.0309,
+     0.0525,
+     0.0911,
+     0.0361,
+     0.1065,
+     0.0747,
+     0.0479,
+     0.0388,
+     0.0137,
+     0.0555,
+     0.0927,
+     0.0854,
+     0.0131,
+     0.0914,
+     0.0435
+    ]
+   }
+  },
+  "descent_A7": {
+   "tracker": {
+    "all": {
+     "n": 40,
+     "found": 40,
+     "med": 0.091,
+     "p95": 0.471,
+     "max": 0.589,
+     "ms_med": 3.34,
+     "ms_max": 3.86
+    },
+    "4-10": {
+     "n": 30,
+     "found": 30,
+     "med": 0.134,
+     "p95": 0.507,
+     "max": 0.589,
+     "ms_med": 3.34,
+     "ms_max": 3.86
+    },
+    "3-4": {
+     "n": 5,
+     "found": 5,
+     "med": 0.042,
+     "p95": 0.088,
+     "max": 0.089,
+     "ms_med": 141.88,
+     "ms_max": 143.72
+    },
+    "2.5-3": {
+     "n": 2,
+     "found": 2,
+     "med": 0.035,
+     "p95": 0.04,
+     "max": 0.041,
+     "ms_med": 141.29,
+     "ms_max": 142.73
+    },
+    "1.9-2.5": {
+     "n": 3,
+     "found": 3,
+     "med": 0.127,
+     "p95": 0.186,
+     "max": 0.193,
+     "ms_med": 140.21,
+     "ms_max": 141.51
+    },
+    "id_accepted": 40,
+    "id_wrong": 0,
+    "modes": {
+     "full": 36,
+     "roi": 4
+    },
+    "methods": {
+     "pair": 5,
+     "inner": 4,
+     "none": 31
+    },
+    "errors": [
+     0.5399,
+     0.4664,
+     0.5887,
+     0.1285,
+     0.4675,
+     0.4281,
+     0.4593,
+     0.4028,
+     0.3136,
+     0.2526,
+     0.2609,
+     0.3031,
+     0.301,
+     0.4606,
+     0.337,
+     0.1038,
+     0.0925,
+     0.0785,
+     0.0776,
+     0.0446,
+     0.1399,
+     0.0152,
+     0.0223,
+     0.0532,
+     0.0348,
+     0.0535,
+     0.0223,
+     0.0683,
+     0.0698,
+     0.0656,
+     0.0838,
+     0.0893,
+     0.042,
+     0.0279,
+     0.0153,
+     0.0407,
+     0.0301,
+     0.0412,
+     0.1273,
+     0.1926
+    ]
+   }
+  }
+ }
+}
