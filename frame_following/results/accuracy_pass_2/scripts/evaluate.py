@@ -7,6 +7,8 @@ data/eval_<tag>.json: per sequence and height band, centre error median / p95 / 
 (tracker, ROI frames), found, ID accepted / wrong (decode_id on every found frame).
 --labelled: the Tracker gets the calibrated camera, label_rings is set, and centre_labelled is scored
 (with the count of each centre_labelled_method).
+--attitude: with --labelled, every frame also passes the camera's gravity direction (from pose.json) as
+gravity_cam, so centre_labelled is corrected for a tilted camera (payload_vision, 2026-12-15).
 """
 from __future__ import annotations
 
@@ -44,24 +46,25 @@ def stats(errs, ms=None):
     return d
 
 
-def run_seq(name, cfg, per_frame, k_true=7, frames=None, labelled=False):
+def run_seq(name, cfg, per_frame, k_true=7, frames=None, labelled=False, attitude=False):
     fdirs, poses = C.load_sequence(name)
     imgs = frames or [C.read(f) for f in fdirs]
     truths = [C.truth_px(p) for p in poses]
     hs = [p["height_m"] for p in poses]
+    gs = [C.cam(p)[0] @ np.array([0.0, 0.0, -1.0]) if attitude else None for p in poses]
     out = {}
     cam = CAM if labelled else None
     runs = [("tracker", Tracker(cfg, camera=cam))] + ([("per_frame", None)] if per_frame else [])
     for rn, trk in runs:
         errs, ms, modes, ids, methods = [], [], [], [], []
-        for img, tr in zip(imgs, truths):
+        for img, tr, g in zip(imgs, truths, gs):
             t0 = time.perf_counter()
             if trk is None:
-                d = detect(img, cfg, camera=cam)
+                d = detect(img, cfg, camera=cam, gravity_cam=g)
                 d = d if d is not None and d.confident else None
                 mode = "full"
             else:
-                d = trk.update(img)
+                d = trk.update(img, gravity_cam=g) if g is not None else trk.update(img)
                 mode = trk.last_mode
             dt = (time.perf_counter() - t0) * 1e3
             modes.append(mode)
@@ -98,11 +101,12 @@ def main():
     ap.add_argument("--seqs", default=",".join(C.SEQUENCES))
     ap.add_argument("--per-frame", action="store_true")
     ap.add_argument("--labelled", action="store_true")
+    ap.add_argument("--attitude", action="store_true")
     a = ap.parse_args()
     cfg = replace(DetectorConfig(), **({"label_rings": True} if a.labelled else {}), **parse_set(a.set))
     res = {"tag": a.tag, "config": {k: v for k, v in vars(cfg).items()}, "sequences": {}}
     for s in a.seqs.split(","):
-        res["sequences"][s] = run_seq(s, cfg, a.per_frame, labelled=a.labelled)
+        res["sequences"][s] = run_seq(s, cfg, a.per_frame, labelled=a.labelled, attitude=a.attitude)
         for rn, r in res["sequences"][s].items():
             print(f"{a.tag} {s:20s} {rn:9s} all {r['all']}  ID {r['id_accepted']} wrong {r['id_wrong']} {r.get('methods', '')}")
             for b in C.BANDS:

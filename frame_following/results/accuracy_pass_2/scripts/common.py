@@ -94,9 +94,9 @@ def match_edge(e, pred):
 
 
 def band(h):
-    for lo, hi in ((4, 10.01), (3, 4), (2.5, 3), (1.9, 2.5)):
+    for lo, hi in ((4, 10.1), (3, 4), (2.5, 3), (1.9, 2.5)):    # 10.1: the flight-noise descent starts at 10.05 m
         if lo <= h < hi:
-            return f"{lo:g}-{hi:g}".replace("10.01", "10")
+            return f"{lo:g}-{hi:g}".replace("10.1", "10")
     return "other"
 
 
