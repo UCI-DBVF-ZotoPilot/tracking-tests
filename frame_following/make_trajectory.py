@@ -13,6 +13,11 @@ Noisy trajectories (flight_noise.py; parameters and sources in trajectories/nois
   ``cam_pitch_deg`` (camera attitude, the convention in flight_noise.camera_look) plus the drone's
   own roll/pitch; writes the navigation estimate to ``<name>_estimate.csv`` and the settings and
   image-motion statistics to ``<name>_meta.json``.
+* ``descent_mounted`` (prompt 08): ``descent_noisy``'s horizontal path and heading with a land-mode
+  height profile (speed tapering 1.73 -> 1.0 m/s, 10 -> 2 m in 6 s), flown with flight_noise's
+  ``mounted_realistic`` profile (PX4 vertical cascade with estimate errors: descent-rate surging;
+  attitude jitter with a closed-loop band and bursts; yaw wander). ``--profile`` overrides the
+  per-kind default (06 for the other kinds).
 * ``ascent_noisy``: a go-around after an aborted landing: from the descent's end point at 2 m,
   holding position over the payload (still on the ground) while climbing to 10 m in 6 s on a
   minimum-jerk profile (peak 2.5 m/s), heading held at 25 deg.
@@ -85,7 +90,36 @@ def ascent_nominal(t):
     return np.full_like(t, x0), np.full_like(t, y0), 2.0 + 8.0 * mj, np.full_like(t, yaw0)
 
 
-NOISY = {"descent_noisy": descent_nominal, "ascent_noisy": ascent_nominal}
+def land_taper_k(v_final, dh, t_total):
+    """Rate k (1/s) of a land-mode speed taper v(h) = v_final + k (h - h_end) that covers dh metres in
+    t_total s: v decays as exp(-k t), so v_final + k dh = v_final exp(k t_total) (bisection)."""
+    lo, hi = 1e-6, 5.0
+    for _ in range(200):
+        k = (lo + hi) / 2
+        if v_final + k * dh - v_final * math.exp(k * t_total) > 0:
+            lo = k
+        else:
+            hi = k
+    return (lo + hi) / 2
+
+
+def descent_mounted_nominal(t, h0=10.0, h1=2.0, T=6.0):
+    """Prompt 08: land-mode descent 10 -> 2 m in 6 s. Speed tapers linearly with height (PX4's
+    MPC_LAND_ALT1 -> ALT2 taper, ArduPilot's two-stage LAND_SPEED_HIGH -> LAND_SPEED), compressed into
+    the 601-frame render budget: ~1.73 m/s at 10 m down to V_LAND_FINAL_MS = 1.0 m/s at 2 m. The
+    horizontal convergence and the heading are descent_nominal's."""
+    import flight_noise as fn
+    t = np.asarray(t, float)
+    v1 = fn.mounted_params["V_LAND_FINAL_MS"]
+    k = land_taper_k(v1, h0 - h1, T)
+    u = (v1 + k * (h0 - h1)) * np.exp(-k * np.clip(t, 0.0, None))     # speed, m/s
+    h = h1 + (u - v1) / k
+    x, y, _, yaw = descent_nominal(t)
+    return x, y, h, yaw
+
+
+NOISY = {"descent_noisy": descent_nominal, "ascent_noisy": ascent_nominal, "descent_mounted": descent_mounted_nominal}
+KIND_PROFILE = {"descent_mounted": "mounted_realistic"}          # others: prompt 06's model
 
 
 def image_track(dx, dy, h, yaw, roll=None, pitch=None):
@@ -122,9 +156,11 @@ def motion_stats(uv, r_px, gate_px, ok):
             "steps_over_half_gate": int(over.sum()), "gate_px_range": [float(gate_px.min()), float(gate_px.max())]}
 
 
-def write_noisy(kind, wind, mount, seed, nav, frames, out_dir, quiet=False):
+def write_noisy(kind, wind, mount, seed, nav, frames, out_dir, quiet=False, profile=None):
     import flight_noise as fn
-    fl = fn.simulate(NOISY[kind], frames, wind=wind, mount=mount, seed=seed, nav=nav)
+    profile = profile or KIND_PROFILE.get(kind, "06")
+    kw = {} if profile == "06" else {"profile": profile}
+    fl = fn.simulate(NOISY[kind], frames, wind=wind, mount=mount, seed=seed, nav=nav, **kw)
     name = f"{kind}_{wind}_s{seed}" + ("_gimbal" if mount == "gimbal" else "") + ("" if nav == "gnss" else f"_{nav}")
     out_dir.mkdir(parents=True, exist_ok=True)
     csv_path = out_dir / f"{name}.csv"
@@ -156,6 +192,8 @@ def write_noisy(kind, wind, mount, seed, nav, frames, out_dir, quiet=False):
                                       ("drone_roll_deg", tr["drone_roll"]), ("drone_pitch_deg", tr["drone_pitch"]))},
             "position_error_vs_nominal_m": {k: float(np.std(tr[k] - fl.nominal[k])) for k in ("dx", "dy", "h")},
             "params": params, "sources": "trajectories/noise_sources.md"}
+    if profile != "06":
+        meta["profile_params"] = fn.mounted_params
     (out_dir / f"{name}_meta.json").write_text(json.dumps(meta, indent=1))
     if not quiet:
         print(f"wrote {csv_path.name} (+ _estimate.csv, _meta.json): wind {wind} (to {fl.info['wind_to_azimuth_deg']:.0f} deg), "
@@ -172,7 +210,9 @@ DEFAULTS = [("descent_noisy", "light", "hard"), ("descent_noisy", "moderate", "h
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("name", choices=["descent", "hover", "descent_noisy", "ascent_noisy", "defaults"])
+    ap.add_argument("name", choices=["descent", "hover", "descent_noisy", "ascent_noisy", "descent_mounted", "defaults"])
+    ap.add_argument("--profile", choices=["06", "mounted_realistic"], default=None,
+                    help="noise profile (default: mounted_realistic for descent_mounted, else 06)")
     ap.add_argument("--frames", type=int, default=None, help="default 40 (descent, hover), 601 (noisy)")
     ap.add_argument("--out", type=Path, default=None, help="CSV path (default trajectories/<name>.csv)")
     ap.add_argument("--wind", choices=["calm", "light", "moderate", "severe"], default="light")
@@ -184,7 +224,8 @@ def main():
         out_dir = a.out or HERE / "trajectories"
         jobs = DEFAULTS if a.name == "defaults" else [(a.name, a.wind, a.mount)]
         for kind, wind, mount in jobs:
-            write_noisy(kind, wind, mount, a.seed, a.nav, a.frames or 601, out_dir)
+            write_noisy(kind, wind, mount, a.seed, a.nav, a.frames or 601, out_dir,
+                        profile=a.profile if a.name != "defaults" else None)
         return
     a.frames = a.frames or 40
     t, dx, dy, h, yaw = {"descent": descent, "hover": hover}[a.name](a.frames)

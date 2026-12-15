@@ -98,6 +98,56 @@ DT = 1e-3                    # integration step (s)
 FPS = 100.0
 BURN_IN_S = 60.0             # run the air and the loops this long before t = 0 (stationary start)
 
+# --- profile "mounted_realistic" (prompt 08; sources and labels in trajectories/noise_sources.md) ---
+# Lower-case name on purpose: make_trajectory collects the upper-case module constants into the 06
+# meta.json, which must stay byte-identical; this dict is written only into the new profile's meta.
+mounted_params = {
+    # land-mode descent (nominal in make_trajectory.descent_mounted_nominal)
+    "V_LAND_FINAL_MS": 1.0,        # ASSUMPTION: speed at 2 m; ArduPilot LAND_SPEED 0.3-2.0 m/s (default 0.5), PX4 MPC_LAND_SPEED 0.7
+    "MASS_KG": 1.5,                # ASSUMPTION: IRIS+ class (06), for the hover induced velocity
+    "PROP_RADIUS_M": 0.127,        # 10 in props (06)
+    "N_ROTORS": 4,
+    "RHO_KG_M3": 1.225,            # ISA sea level
+    # PX4 v1.14 defaults: MPC_Z_P, MPC_Z_VEL_P_ACC, MPC_Z_VEL_I_ACC (vertical position -> velocity -> acceleration)
+    "KZ_P": 1.0, "KVZ_P": 4.0, "KVZ_I": 2.0,
+    "OMEGA_THRUST": 25.0,          # rad/s, ASSUMPTION: motor + ESC lag ~40 ms
+    "EST_H_SIGMA_M": 0.10,         # ASSUMPTION: EKF height error fed back (baro 0.10 m RMS, 06 [MS56]); Gauss-Markov
+    "EST_H_TAU_S": 2.0,
+    "EST_VZ_SIGMA_MS": 0.08,       # ASSUMPTION: EKF vertical-velocity error fed back
+    "EST_VZ_TAU_S": 0.5,
+    "THRUST_DIST_SIGMA_MS2": 0.2,  # ASSUMPTION: rotor thrust unsteadiness (2 % g), x (1 + |v_z| / v_h): grows towards VRS
+    "THRUST_DIST_TAU_S": 0.2,
+    # attitude: 06's cited totals (sigma 2.17 deg [BER], rate RMS 5.15 deg/s [JUH]) split into a slow
+    # gust-response band and a fast closed-loop band near the attitude crossover, with bursts
+    "ATT_FAST_SIGMA_DEG": 0.25,    # ASSUMPTION (shape from the video: image-rate PSD flat to ~3 Hz)
+    "ATT_FAST_HZ": 2.5,            # ASSUMPTION: just below the 20 rad/s (3.2 Hz) attitude crossover [BER]
+    "ATT_FAST_ZETA": 0.5,          # ASSUMPTION
+    "ATT_ENV_SIGMA_LN": 0.7,       # ASSUMPTION: log-normal burst envelope on both bands' input (intermittent gusts);
+    "ATT_ENV_TAU_S": 0.5,          # ASSUMPTION: gust time scale L_w / V ~ 0.3-1.4 s at 2-10 m. Gives image-rate kurtosis ~4.3 (results/flight_noise_mounted)
+    "YAW_WANDER_SIGMA_DEG": 1.5,   # ASSUMPTION: slow heading wander (magnetometer / yaw integrator), not wind-scaled
+    "YAW_WANDER_TAU_S": 3.0,
+    "YAW_WANDER_LAG_S": 0.5,       # ASSUMPTION: wander passed through a yaw-loop lag (~2 rad/s, cf. OMEGA_YAW_DIST 1.5)
+    "ATT_ENV_ON_SLOW_BAND": True,  # the burst envelope also modulates the slow (gust) band's input
+}
+_mp = mounted_params
+_mp["V_HOVER_INDUCED_MS"] = math.sqrt(_mp["MASS_KG"] * G / (2 * _mp["RHO_KG_M3"] * _mp["N_ROTORS"] * math.pi * _mp["PROP_RADIUS_M"] ** 2))
+_mp["ATT_SLOW_SIGMA_DEG"] = math.sqrt(SIGMA_ATT_LIGHT_DEG ** 2 - _mp["ATT_FAST_SIGMA_DEG"] ** 2)   # total sigma kept [BER]
+_mp["ATT_SLOW_OMEGA"] = OMEGA_ATT_DIST   # 06's band unchanged: on its own it already reproduced [JUH]'s rate RMS
+# DERIVED, before the attitude-loop lag: total roll/pitch rate RMS = sqrt(slow^2 + fast^2) (06: RATE_RMS_DEG_S)
+_mp["ATT_RATE_RMS_DEG_S"] = math.hypot(_mp["ATT_SLOW_SIGMA_DEG"] * OMEGA_ATT_DIST,
+                                       _mp["ATT_FAST_SIGMA_DEG"] * 2 * math.pi * _mp["ATT_FAST_HZ"])
+PROFILES = ("06", "mounted_realistic")
+
+
+def _gm_fine(rng, n, dt, sigma, tau):
+    """Gauss-Markov sequence on a fine grid (vectorised AR(1), stationary start)."""
+    from scipy.signal import lfilter
+    phi = math.exp(-dt / tau)
+    x_prev = sigma * rng.standard_normal()            # stationary state before the first sample
+    e = rng.standard_normal(n)
+    q = sigma * math.sqrt(1 - phi * phi)
+    return lfilter([q], [1.0, -phi], e, zi=[phi * x_prev])[0]   # x[i] = phi x[i-1] + q e[i]
+
 
 def mil_low_altitude(h_m: float, w20_ms: float):
     """MIL-F-8785C low-altitude (< 1000 ft) Dryden parameters at height h (m), W20 (m/s):
@@ -188,13 +238,28 @@ def _gm(rng, n, dt, sigma, tau):
 
 
 def simulate(nominal_fn, n_frames: int, wind: str = "light", mount: str = "hard", seed: int = 1,
-             nav: str = "gnss", fps: float = FPS, record_dense: bool = False) -> Flight:
+             nav: str = "gnss", fps: float = FPS, record_dense: bool = False, profile: str = "06") -> Flight:
     """Fly the nominal path nominal_fn(t) -> (dx, dy, h, yaw_deg) through the noise model.
-    Frames are at t = i / fps, i = 0..n_frames-1 (descent_100fps.csv uses the same grid)."""
+    Frames are at t = i / fps, i = 0..n_frames-1 (descent_100fps.csv uses the same grid).
+
+    profile "06": prompt 06's model, unchanged (byte-identical output).
+    profile "mounted_realistic" (prompt 08): the same air, drone and vibration, plus
+      - height flown by PX4's cascaded vertical loop (position -> velocity -> acceleration, default
+        gains) on estimated height and vertical speed (Gauss-Markov errors) with a thrust disturbance
+        that grows towards the vortex-ring regime: descent-rate surging instead of a smooth follow;
+      - roll/pitch disturbance split into 06's slow band (re-tuned so 06's cited totals hold) and a
+        fast closed-loop band near the attitude crossover (2nd order, then the attitude-loop lag),
+        modulated by a log-normal burst envelope (intermittency);
+      - slow yaw wander on top of 06's yaw disturbance.
+    Extra random streams are spawned after 06's six, so the shared streams (wind, attitude, vibration,
+    navigation) are the same draws as the 06 profile with the same seed."""
     if wind not in W20_KT:
         raise ValueError(f"wind must be one of {list(W20_KT)}")
     if mount not in ("hard", "gimbal"):
         raise ValueError("mount must be hard or gimbal")
+    if profile not in PROFILES:
+        raise ValueError(f"profile must be one of {PROFILES}")
+    mr = profile == "mounted_realistic"
     ss = np.random.SeedSequence(seed)
     s_dir, s_wind, s_att, s_vib, s_gim, s_nav = ss.spawn(6)
     w20 = W20_KT[wind] * KT
@@ -234,6 +299,35 @@ def simulate(nominal_fn, n_frames: int, wind: str = "light", mount: str = "hard"
     ba = sa * math.sqrt(4 * ZETA_ATT_DIST * OMEGA_ATT_DIST ** 3)
     by = sy_ * math.sqrt(4 * ZETA_YAW_DIST * OMEGA_YAW_DIST ** 3)
 
+    if mr:
+        mp = mounted_params
+        (s_mr,) = ss.spawn(1)
+        rm = np.random.default_rng(s_mr)
+        rf = rm.standard_normal((n_tot, 2))                     # fast attitude band, roll and pitch
+        env = np.exp(mp["ATT_ENV_SIGMA_LN"] * _gm_fine(rm, n_tot, DT, 1.0, mp["ATT_ENV_TAU_S"])
+                     - mp["ATT_ENV_SIGMA_LN"] ** 2)             # E[env^2] = 1: the band's variance is kept
+        from scipy.signal import lfilter
+        yaw_w = _gm_fine(rm, n_tot, DT, mp["YAW_WANDER_SIGMA_DEG"], mp["YAW_WANDER_TAU_S"])
+        c_y = DT / mp["YAW_WANDER_LAG_S"]                       # first-order lag: a heading the yaw loop
+        yaw_w = lfilter([c_y], [1.0, c_y - 1.0], yaw_w, zi=[(1.0 - c_y) * yaw_w[0]])[0]   # can follow (finite rate)
+        e_h = _gm_fine(rm, n_tot, DT, mp["EST_H_SIGMA_M"], mp["EST_H_TAU_S"])
+        e_vz = _gm_fine(rm, n_tot, DT, mp["EST_VZ_SIGMA_MS"], mp["EST_VZ_TAU_S"])
+        a_dist = _gm_fine(rm, n_tot, DT, mp["THRUST_DIST_SIGMA_MS2"], mp["THRUST_DIST_TAU_S"]) \
+            * (1.0 + np.abs(nvz) / mp["V_HOVER_INDUCED_MS"])
+        sa = math.radians(mp["ATT_SLOW_SIGMA_DEG"]) * scale     # slow band replaces 06's single band
+        ba = sa * math.sqrt(4 * ZETA_ATT_DIST * mp["ATT_SLOW_OMEGA"] ** 3)
+        w_att = mp["ATT_SLOW_OMEGA"]
+        wf, zf = 2 * math.pi * mp["ATT_FAST_HZ"], mp["ATT_FAST_ZETA"]
+        bf = math.radians(mp["ATT_FAST_SIGMA_DEG"]) * scale * math.sqrt(4 * zf * wf ** 3)
+        fr_ = np.zeros(2); fp_ = np.zeros(2); f_lag = np.zeros(2)   # fast band (angle, rate) + lagged output
+        azT = 0.0; eiv = 0.0
+        c_lag = min(1.0, OMEGA_ATT * DT)
+        c_thr = min(1.0, mp["OMEGA_THRUST"] * DT)
+        env_slow = bool(mp["ATT_ENV_ON_SLOW_BAND"])
+    else:
+        w_att = OMEGA_ATT_DIST
+        env_slow = False
+
     # states
     gu = 0.0; gv = np.zeros(2); gw = np.zeros(2)                # Dryden filter states
     ex = np.zeros(2); ev = np.zeros(2); ei = None               # horizontal error, velocity, integrator
@@ -264,12 +358,19 @@ def simulate(nominal_fn, n_frames: int, wind: str = "light", mount: str = "hard"
         gvv, gww = outs
         air = (umean + gu) * ew + gvv * ec                       # air velocity (world, horizontal)
         # attitude disturbance (roll, pitch, yaw), 2nd order each
-        for st, w_, z_, b_, r in ((ar, OMEGA_ATT_DIST, ZETA_ATT_DIST, ba, ra[k, 0]),
-                                  (ap, OMEGA_ATT_DIST, ZETA_ATT_DIST, ba, ra[k, 1]),
+        ba_k = ba * env[k] if env_slow else ba
+        for st, w_, z_, b_, r in ((ar, w_att, ZETA_ATT_DIST, ba_k, ra[k, 0]),
+                                  (ap, w_att, ZETA_ATT_DIST, ba_k, ra[k, 1]),
                                   (ay, OMEGA_YAW_DIST, ZETA_YAW_DIST, by, ra[k, 2])):
             st[0] += st[1] * DT
             st[1] += (-w_ * w_ * st[0] - 2 * z_ * w_ * st[1]) * DT + b_ * sq * r
         yaw = nyaw[k] + math.degrees(ay[0])
+        if mr:
+            yaw += yaw_w[k]
+            for j_, st in enumerate((fr_, fp_)):                # fast band: 2nd order, bursty input
+                st[0] += st[1] * DT
+                st[1] += (-wf * wf * st[0] - 2 * zf * wf * st[1]) * DT + bf * env[k] * sq * rf[k, j_]
+                f_lag[j_] += (st[0] - f_lag[j_]) * c_lag        # through the attitude-loop lag
         vtrue = np.array([nvx[k], nvy[k]]) + ev
         drag = DRAG_XY * (air - vtrue)
         if ei is None:                                           # start trimmed against the mean wind
@@ -281,6 +382,9 @@ def simulate(nominal_fn, n_frames: int, wind: str = "light", mount: str = "hard"
         rT, pT = tilt_from_accel(aT, yaw)
         roll = rT + math.degrees(ar[0])
         pitch = pT + math.degrees(ap[0])
+        if mr:
+            roll += math.degrees(f_lag[0])
+            pitch += math.degrees(f_lag[1])
         a_tilt = np.array(accel_from_tilt(roll, pitch, yaw))     # what the tilted thrust really gives
         acc = a_tilt + drag
         ei = ei + ki * ex * DT
@@ -288,8 +392,15 @@ def simulate(nominal_fn, n_frames: int, wind: str = "light", mount: str = "hard"
         ex = ex + ev * DT
         # height
         azd = DRAG_Z * (gww - evz)        # the nominal climb/sink drag is in the thrust feedforward
-        az = -kpz * ez - kdz * evz - eiz + azd
-        eiz += kiz * ez * DT
+        if mr:
+            # PX4 cascade on the estimate: v_sp = v_ff + Kp (h_sp - h_est); a = a_ff + Kv (v_sp - v_est) + Ki int
+            verr = -mp["KZ_P"] * (ez + e_h[k]) - (evz + e_vz[k])
+            eiv += verr * DT
+            azT += (mp["KVZ_P"] * verr + mp["KVZ_I"] * eiv - azT) * c_thr
+            az = azT + azd + a_dist[k]
+        else:
+            az = -kpz * ez - kdz * evz - eiz + azd
+            eiz += kiz * ez * DT
         evz += az * DT
         ez += evz * DT
         # gimbal residual: high-pass of the drone's roll/pitch above OMEGA_GIMBAL
@@ -346,6 +457,11 @@ def simulate(nominal_fn, n_frames: int, wind: str = "light", mount: str = "hard"
     nomf = nominal_fn(t_frames)
     info = {"seed": seed, "wind": wind, "mount": mount, "nav": nav, "w20_ms": w20, "wind_to_azimuth_deg": wind_az,
             "level_scale": scale, "t_end_s": float(t_end)}
+    if mr:                                                   # (06 meta keeps its exact keys)
+        vz = np.gradient(rec["h"], 1 / fps)
+        info["profile"] = profile
+        info["descent_rate_max_ms"] = float(-vz.min())
+        info["descent_rate_max_over_v_hover_induced"] = float(-vz.min() / mounted_params["V_HOVER_INDUCED_MS"])
     flight = Flight(t=t_frames, nominal=dict(zip(("dx", "dy", "h", "yaw"), (np.asarray(v, float) for v in nomf))),
                     true={"dx": rec["dx"], "dy": rec["dy"], "h": rec["h"], "yaw": rec["yaw"],
                           "drone_roll": rec["roll"], "drone_pitch": rec["pitch"]},

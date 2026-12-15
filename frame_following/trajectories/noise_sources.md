@@ -22,6 +22,15 @@ below (2026-12-14), not hand-evaluated.
 | [MS56] | TE Connectivity MS5611-01BA03 data sheet: RMS pressure resolution 0.012 mbar at OSR 4096. |
 | [ICM] | TDK InvenSense ICM-42688-P (DS-000347): gyro noise 2.8 mdps/sqrt(Hz), accelerometer 70 ug/sqrt(Hz) (product-page summary; the PDF was not opened). |
 | [DJI] | DJI Inspire 2 / Zenmuse X4S/X5S specifications: gimbal "angular vibration range +/-0.01 deg". |
+| [PX4] | PX4 v1.14 Parameter Reference, Multicopter Position Control (read in full for these entries 2026-12-15): MPC_LAND_SPEED 0.7 m/s, MPC_LAND_ALT1 10 m (descent limited between MPC_Z_VEL_MAX_DN / MPC_Z_V_AUTO_DN and MPC_LAND_SPEED below it), MPC_LAND_ALT2 5 m (MPC_LAND_SPEED below it), MPC_LAND_ALT3 1 m, MPC_LAND_CRWL 0.3 m/s, MPC_Z_VEL_MAX_DN 1.5 m/s, MPC_Z_P 1.0, MPC_Z_VEL_P_ACC 4.0, MPC_Z_VEL_I_ACC 2.0. https://docs.px4.io/v1.14/en/advanced_config/parameter_reference.html; Land mode: https://docs.px4.io/main/en/flight_modes_mc/land.html |
+| [APL] | ArduPilot Copter, Land mode and parameter lists: above LAND_ALT_LOW (default 10 m) descend at LAND_SPEED_HIGH (0: WPNAV_SPEED_DN), below it at LAND_SPEED, default 50 cm/s, range 30-200 cm/s. https://ardupilot.org/copter/docs/land-mode.html, https://ardupilot.org/copter/docs/parameters-Copter-stable-V4.0.2.html (search summaries; names vary by version: LAND_SPD_MS in newer docs) |
+| [APV] | ArduPilot, "Measuring Vibration": VIBE = standard deviation of the accelerometer, < 30 m/s/s normally acceptable, > 60 m/s/s nearly always causes position/altitude-hold problems. https://ardupilot.org/copter/docs/common-measuring-vibration.html (search summary) |
+| [VRS-C] | M. Veismann et al. (Caltech/JPL), multirotor in axial descent, VFS 77th Forum 2021: mean thrust losses up to 20 % vs hover and amplified thrust fluctuations and attitude oscillations as descent rate rises. https://rotorcraft.arc.nasa.gov/Publications/files/77-2021-0193_Veismann.pdf (search summary; PDF not read) |
+| [VRS-G] | GARTEUR AG28, "Experimental Investigation of Vortex Ring State for Multicopters" (ERF): descent angles 40-90 deg, normalised descent rates -0.4 to -1.7; the quadrotor is more susceptible to VRS than an isolated rotor. https://dspace-erf.nlr.nl/items/fb74536c-9f6b-46c9-97a0-641fe6d71a01 (search summary) |
+| [VRS-S] | Student wind-tunnel study (Society for Science abstract): small quadcopter susceptible to VRS from about half the hover induced velocity. https://abstracts.societyforscience.org/Home/PrintPdf/12050 (weak source, search summary) |
+| [JOH] | W. Johnson, "Model for Vortex Ring State Influence on Rotorcraft Flight Dynamics", AHS 2004 (NASA): VRS when descending at low forward speed with vertical velocity approaching the wake-induced velocity. https://rotorcraft.arc.nasa.gov/Publications/files/Johnson%20AHS-SF2004.pdf (search summary) |
+| [ISP] | Camera vibration on a gyrocopter, ISPRS Archives XXXIX-B1, 497 (2012): propeller-induced vibration 90-120 Hz (blade multiple of the shaft rate); a soft mount amplifies when its eigenfrequency meets an excitation. https://isprs-archives.copernicus.org/articles/XXXIX-B1/497/2012/isprsarchives-XXXIX-B1-497-2012.pdf (search summary; manned aircraft) |
+| [VID] | Reference video "Drone Cam Looking Down" (YouTube Oj3ueBgRUT0, 2017), analysed in `results/flight_noise_mounted/` (prompt 08): one extreme example, not ground truth; video not versioned. |
 | [CB] | I. C. Cheeseman, W. E. Bennett, "The Effect of the Ground on a Helicopter Rotor in Forward Flight", ARC R&M 3021, 1955 (method of images; hover T_IGE/T_OGE = 1 / (1 - (R/4z)^2)). The exact expression was taken from the standard textbook form; the search confirmed the method and its validity for z/R > ~0.6, not the printed equation. |
 
 ## Parameter table
@@ -107,8 +116,57 @@ these and is not modelled separately.
 | heading estimate error (magnetometer) | 2 deg sigma, 60 s | deg | 1-5 | ASSUMPTION | |
 | GNSS in the control loop | no: the true path is the nominal path plus wind/attitude response; the nominal path stands for vision-guided descent | | | ASSUMPTION | with GNSS in the loop, hold error would approach [BER]'s Loiter figures |
 
+## Profile `mounted_realistic` (prompt 08: `descent_mounted_*`)
+
+`flight_noise.simulate(..., profile="mounted_realistic")`, constants in `flight_noise.mounted_params`
+(written into each trajectory's `_meta.json` as `profile_params`). Everything above still applies
+(Dryden wind, drag, position loop, 06's vibration, navigation estimate); the profile changes what the
+comparison with the reference video and the literature showed missing or mis-shaped in 06
+(`results/flight_noise_mounted/report.md`). The 06 profile is unchanged: regenerating the 06
+trajectories gives byte-identical files.
+
+### Land-mode descent and controller surging
+
+| parameter | value | unit | label | source / reason |
+|---|---|---|---|---|
+| descent profile | speed tapers linearly with height, v(h) = v_final + k (h - 2 m): 1.73 m/s at 10 m to 1.0 m/s at 2 m (k = 0.092 1/s, solved so 10 -> 2 m takes 6 s) | | CITED (shape), ASSUMPTION (speeds) | [PX4] MPC_LAND_ALT1 -> ALT2 taper, [APL] two-stage land. Real land speeds (0.5-0.7 m/s) would need 11-16 s for 8 m; the render budget is 601 frames = 6 s, so the taper is compressed. Time-to-contact slope -0.60 (06: -0.96 = constant speed; video -0.3 to -0.7) |
+| v_final | 1.0 | m/s | ASSUMPTION | inside [APL]'s LAND_SPEED range (0.3-2.0 m/s); above [PX4]'s 0.7 default to fit the budget |
+| hover induced velocity v_h | sqrt(m g / (2 rho 4 pi R^2)) = 5.44 | m/s | DERIVED | momentum theory, m = 1.5 kg (ASSUMPTION, IRIS+ class), R = 0.127 m, rho = 1.225 |
+| vortex-ring margin | max descent 1.71 m/s = 0.31 v_h | | DERIVED | onset reported from ~0.5 v_h for small quads [VRS-S] and over a broad envelope for quads [VRS-G], [JOH]: the profile stays below it |
+| vertical loop | PX4 cascade: v_sp = v_ff + 1.0 (h_sp - h_est); a = a_ff + 4.0 (v_sp - v_est) + 2.0 int(...) | | CITED | [PX4] MPC_Z_P, MPC_Z_VEL_P_ACC, MPC_Z_VEL_I_ACC defaults (06 used an assumed 2 rad/s position loop on the true height) |
+| thrust lag | 25 | rad/s | ASSUMPTION | motor + ESC ~40 ms |
+| height estimate error fed back | Gauss-Markov 0.10 m, 2 s | | ASSUMPTION | baro RMS 0.10 m ([MS56], above) |
+| vertical-velocity estimate error fed back | Gauss-Markov 0.08 m/s, 0.5 s | | ASSUMPTION | |
+| thrust disturbance | Gauss-Markov 0.2 m/s^2 (2 % g), 0.2 s, x (1 + abs(v_z) / v_h) | | ASSUMPTION | rotor unsteadiness growing with descent rate towards VRS [VRS-C] |
+| result | descent-speed CV 0.10 about the trend (0.06 above 0.3 Hz), peak 0.37 Hz (mean of 8 seeds, light) | | DERIVED | 06: 0.06 / 0.04; video: 0.16-0.19 / 0.12-0.13 at 0.2-0.4 Hz |
+
+### Attitude jitter spectrum and intermittency
+
+| parameter | value | unit | label | source / reason |
+|---|---|---|---|---|
+| slow (gust-response) band | 06's 2nd-order band unchanged in frequency (2.37 rad/s), sigma 2.156 deg so that the total stays 2.17 deg | | CITED, DERIVED | [BER] Table 8, [JUH] Table 2 (06 reproduced the 5.15 deg/s rate RMS with this band alone) |
+| fast (closed-loop) band | 2nd order, 2.5 Hz, zeta 0.5, sigma 0.25 deg (light), through the 20 rad/s attitude-loop lag | | ASSUMPTION (shape from [VID]) | the video's image-rate PSD is flat to a 3-3.4 Hz corner and falls steeply above it: an attitude loop near the [BER] 20 rad/s crossover. 06's rate PSD fell as f^-2 from 0.4 Hz |
+| total rate RMS (light, before the lag) | 6.4 | deg/s | DERIVED | 1.25 x [JUH]'s single flight figure; the video shows ~2-3x more (FOV-dependent) |
+| burst envelope on both bands | log-normal, sigma_ln 0.7, 0.5 s, E[env^2] = 1 (variance kept) | | ASSUMPTION | gust time scale L_w / V ~ 0.3-1.4 s at 2-10 m ([MIL]); gives image-rate kurtosis ~4.4 (06: 3.2 = Gaussian; video 4.4-9.5). This one shape parameter was chosen with the video's kurtosis in view; no amplitude was fitted to the video |
+
+### Yaw wander
+
+| parameter | value | unit | label | source / reason |
+|---|---|---|---|---|
+| slow heading wander | Gauss-Markov 1.5 deg, 3 s, through a 0.5 s first-order lag (finite yaw rate) | | ASSUMPTION | magnetometer / yaw-integrator wander; added to 06's yaw disturbance. Yaw rate RMS 2.0 deg/s (06: 1.6; video 2.7-3.2) |
+
+### Vibration (unchanged from 06, now with evidence)
+
+| item | value | label | source |
+|---|---|---|---|
+| hard-mount roll/pitch jitter | 0.05 deg RMS (06) kept | ASSUMPTION, consistent | the video's intra-frame "jello" (row-band residual) is 0.75 px median = 0.067 deg at its assumed fx: an upper bound that includes tracking noise [VID]; prop vibration 90-120 Hz [ISP]; IMU acceptance < 30 m/s^2 [APV] |
+| smear within one exposure | 1P tone 0.055 deg at <= 104 Hz -> 36 deg/s x 0.055 ms = 0.03 px | DERIVED | exposure_s 5.3-5.5e-5 s from the rendered pose.json files |
+| rolling shutter | none: the B0332 has a global shutter; one pose per frame | | the video's shear (median 10 px over the frame height) is vibration seen through its row readout and was excluded |
+
 ## Trajectories
 
+- `descent_mounted_*` (prompt 08): `descent_noisy`'s horizontal path and heading, the land-mode
+  height profile above, profile `mounted_realistic`, hard mount, seed 1; light and moderate wind.
 - `descent_noisy_*`: the old descent without its sine wobble: start offset (1.2, -0.8) m converging
   with exp(-t/2), height 10 -> 2 m linear over 6 s, heading 0 -> 25 deg linear.
 - `ascent_noisy_*`: go-around after an aborted landing: starts at the descent's end point (0.060,
