@@ -1,0 +1,22 @@
+{
+ "sequence": "descent_mounted_light_s1",
+ "frames": 601,
+ "found": 601,
+ "losses": [],
+ "reacquisitions": [],
+ "methods": {
+  "inner": 165,
+  "pair": 436
+ },
+ "fallback_frames": [],
+ "id_accepted": 601,
+ "id_wrong": 0,
+ "max_abs_diff_vs_eval_px": 4.969661635743569e-05,
+ "err": {
+  "med": 0.041861301786470635,
+  "p95": 0.22307965583229034,
+  "max": 0.37499155540099954
+ },
+ "crf30": 20,
+ "crf100": 18
+}

@@ -1,0 +1,33 @@
+== track_noisy 08:10:47
+descent_mounted_light_s1: 601 frames; optics_image_scale [1.0]
+[off] found 601/601, wrong 0, err {'n': 601, 'med': 0.111, 'p95': 0.434, 'max': 0.581}, modes {'full': 1, 'roi': 600}, methods {}, ID accepted 601 wrong 0
+   segments [(0, 600, True)]
+   losses []
+   reacquisitions []
+[on] found 601/601, wrong 0, err {'n': 601, 'med': 0.361, 'p95': 0.715, 'max': 0.895}, modes {'full': 1, 'roi': 600}, methods {'inner': 165, 'pair': 436}, ID accepted 601 wrong 0
+   segments [(0, 600, True)]
+   losses []
+   reacquisitions []
+wrote descent_mounted_light_s1_frames.csv descent_mounted_light_s1_summary.json
+== eval off 08:11:10
+mounted_off descent_mounted_light_s1 tracker   all {'n': 601, 'found': 601, 'med': 0.111, 'p95': 0.434, 'max': 0.581, 'ms_med': 2.21, 'ms_max': 7.61}  ID 601 wrong 0 
+      4-10     {'n': 412, 'found': 412, 'med': 0.095, 'p95': 0.452, 'max': 0.581, 'ms_med': 1.91, 'ms_max': 3.27}
+      3-4      {'n': 85, 'found': 85, 'med': 0.09, 'p95': 0.126, 'max': 0.139, 'ms_med': 3.52, 'ms_max': 4.25}
+      2.5-3    {'n': 50, 'found': 50, 'med': 0.195, 'p95': 0.23, 'max': 0.245, 'ms_med': 4.49, 'ms_max': 5.02}
+      1.9-2.5  {'n': 54, 'found': 54, 'med': 0.292, 'p95': 0.432, 'max': 0.495, 'ms_med': 5.91, 'ms_max': 7.61}
+-> %USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following\results\accuracy_pass_2\data\eval_mounted_off.json
+== eval labelled 08:11:23
+mounted_lab descent_mounted_light_s1 tracker   all {'n': 601, 'found': 601, 'med': 0.361, 'p95': 0.715, 'max': 0.895, 'ms_med': 2.73, 'ms_max': 8.37}  ID 601 wrong 0 {'inner': 165, 'pair': 436}
+      4-10     {'n': 412, 'found': 412, 'med': 0.344, 'p95': 0.536, 'max': 0.637, 'ms_med': 2.41, 'ms_max': 3.69}
+      3-4      {'n': 85, 'found': 85, 'med': 0.391, 'p95': 0.45, 'max': 0.5, 'ms_med': 4.13, 'ms_max': 4.85}
+      2.5-3    {'n': 50, 'found': 50, 'med': 0.561, 'p95': 0.672, 'max': 0.676, 'ms_med': 5.15, 'ms_max': 5.85}
+      1.9-2.5  {'n': 54, 'found': 54, 'med': 0.74, 'p95': 0.86, 'max': 0.895, 'ms_med': 6.75, 'ms_max': 8.37}
+-> %USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following\results\accuracy_pass_2\data\eval_mounted_lab.json
+== eval labelled+attitude 08:11:36
+mounted_lab_att descent_mounted_light_s1 tracker   all {'n': 601, 'found': 601, 'med': 0.042, 'p95': 0.223, 'max': 0.375, 'ms_med': 3.08, 'ms_max': 8.75}  ID 601 wrong 0 {'pair': 436, 'inner': 165}
+      4-10     {'n': 412, 'found': 412, 'med': 0.053, 'p95': 0.239, 'max': 0.375, 'ms_med': 2.71, 'ms_max': 4.14}
+      3-4      {'n': 85, 'found': 85, 'med': 0.032, 'p95': 0.066, 'max': 0.085, 'ms_med': 4.43, 'ms_max': 5.08}
+      2.5-3    {'n': 50, 'found': 50, 'med': 0.024, 'p95': 0.044, 'max': 0.056, 'ms_med': 5.46, 'ms_max': 6.35}
+      1.9-2.5  {'n': 54, 'found': 54, 'med': 0.029, 'p95': 0.056, 'max': 0.081, 'ms_med': 6.93, 'ms_max': 8.75}
+-> %USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following\results\accuracy_pass_2\data\eval_mounted_lab_att.json
+== done 08:11:50
