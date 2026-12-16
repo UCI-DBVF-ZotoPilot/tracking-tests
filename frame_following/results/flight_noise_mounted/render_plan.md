@@ -65,7 +65,7 @@ a non-K16 exe.
 
 - Plain tracker: `run_tracking.py renders\descent_mounted_light_s1` (truth from pose.json includes the tilt).
   `run_tracking.py` does not pass an attitude.
-- Labelled tracker with tilt (payload_vision 2aece37): `validation_07/scripts/eval_cfg.py --tag mounted_light
+- Labelled tracker with tilt (payload_vision 2f4567a): `validation_07/scripts/eval_cfg.py --tag mounted_light
   --labelled --attitude --seqs descent_mounted_light_s1` passes `gravity_cam` from pose.json on every frame
   (shipped Tracker via accuracy_pass_2's evaluate.run_seq). Check that the sequence name resolves to the
   render folder there first: `SEQS` lists the older sequences.

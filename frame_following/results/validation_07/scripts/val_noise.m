@@ -7,8 +7,8 @@
 %      -> renders/validation_07/noise/<set>/fNNNN/sK/{2_sensor_dn.png,3_mjpeg.png}
 % The original commit's 0.3 % magnification is NOT applied here (current optics): this isolates the render
 % (61 vs 16 wavelengths per ray, spp); the magnification is scored separately on the as-rendered frames.
-cd('%USERPROFILE%\projects\dbvf_studies\sim2real'); startup_sim2real; s2r.isetInit();
-root = '%USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following\renders\validation_07';
+cd([getenv('USERPROFILE') '\projects\dbvf_studies\sim2real']); startup_sim2real; s2r.isetInit();
+root = [getenv('USERPROFILE') '\projects\dbvf_studies\tracking_tests\frame_following\renders\validation_07'];
 sets = {'c_ref1024', 'b_current', 'a_orig_e76f256', 'a1_origsettings_tilt', 'b_spp64'};
 NSEED = 6;
 % small-scale proof: VAL_NOISE_SETS='c_ref1024', VAL_NOISE_FRAMES='f0000', VAL_NOISE_NSEED='2'

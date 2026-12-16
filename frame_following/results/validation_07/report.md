@@ -7,7 +7,7 @@ while the user slept. Every number below names its source file under `data/` or 
 
 * **The current pipeline is as accurate as the original one, and 2.5 times faster.** Ten poses
   from 10 m down to 2 m (four of them tilted 8-18 degrees) were rendered three ways: with the original code
-  (git e76f256, 61 wavelengths per ray), with today's code (16 wavelengths per ray), and as a 1024-sample
+  (git 5f185b2 (was e76f256 before the 2026-12-15 history cleanup), 61 wavelengths per ray), with today's code (16 wavelengths per ray), and as a 1024-sample
   reference. The camera noise was held fixed (same exposure, same six noise seeds), so the only difference
   was the render itself. The payload centre found by the detector moved by **0.000 px on average and at
   most 0.031 px** between today's render and the reference. For the original render the figures were
@@ -26,7 +26,7 @@ while the user slept. Every number below names its source file under `data/` or 
   commit. The 14-15 GiB VRAM target cannot be reached usefully: one pass already fits the whole
   1344x840 film in 7.2 GiB. The time goes into ~7.3 s of fixed start-up per pbrt call plus ray work.
   The number of passes is not the limit.
-* **Detector (Part 2):** three labelling fixes kept (payload_vision 64684d4, b40f516, 2aece37). On the noisy
+* **Detector (Part 2):** three labelling fixes kept (payload_vision 5ff8c2c, d56f114, 2f4567a). On the noisy
   tilted flight, the worst labelled frame dropped from 0.987 px to 0.622 px and the 2.5-3 m p95 from
   0.306 px to 0.046 px. No sequence got worse by more than 0.03 px on any frame.
 * **Trust score** (same formula as before): **0.655 → 0.725**. Render noise is now measured (it barely matters)
@@ -37,10 +37,10 @@ while the user slept. Every number below names its source file under `data/` or 
 
 | repo | commit | change |
 |---|---|---|
-| payload_vision | 64684d4 | no prior-less ring labels from fewer than 3 ring sizes (`label_min_sizes_no_prior=3`) |
-| payload_vision | b40f516 | fall back to the next ring sizes as depth anchors (`label_anchor_clusters=3`) |
-| payload_vision | 2aece37 | drop an edge blurred into the code band (`label_merged_gap_px=2.0`) |
-| sim2real | c04024f | opt-in K16 memory model in the lint + build guard in renderLocal |
+| payload_vision | 5ff8c2c | no prior-less ring labels from fewer than 3 ring sizes (`label_min_sizes_no_prior=3`) |
+| payload_vision | d56f114 | fall back to the next ring sizes as depth anchors (`label_anchor_clusters=3`) |
+| payload_vision | 2f4567a | drop an edge blurred into the code band (`label_merged_gap_px=2.0`) |
+| sim2real | 1be2301 | opt-in K16 memory model in the lint + build guard in renderLocal |
 | tracking_tests | the commit that adds this file (hash in sim2real docs/overnight-20261215.md) | this folder: scripts, data, report |
 
 ## Part 1: validation set and the three renders
@@ -52,7 +52,7 @@ while the user slept. Every number below names its source file under `data/` or 
 **Sets** (`renders/validation_07/`, not tracked; scripts `val_render_main.m`, `val_render_orig.m`,
 `run_val.ps1`):
 
-* **a**: the original setup, a `git worktree` of sim2real at e76f256 (`build_nir_s2r`, 61 wavelengths per ray,
+* **a**: the original setup, a `git worktree` of sim2real at 5f185b2 (`build_nir_s2r`, 61 wavelengths per ray,
   original camera stage incl. its 0.3 % magnification), nadir poses only. The original code has no attitude
   inputs, so the tilted poses were rendered as **a'**: today's code with the original render settings
   (61-wavelength build, non-mono path).
@@ -175,9 +175,9 @@ noisy 0.279/0.662/0.987, 490 IDs, 0 wrong).
 
 | # | lead | hypothesis and check | result | decision |
 |---|---|---|---|---|
-| 1 | ≥ 3 ring sizes before prior-less labelling | With only two size clusters, the depth hypotheses alias (two sizes fit two depths), and a wrong label set passes the guards. Seen on noisy 4-10 m frames with only two size clusters; one-frame diagnosis with `diag_frame.py`. | noisy 4-10 m max 0.713 → 0.622 px; all nadir sequences identical (`eval_lab_min0` vs `eval_lab_min3`) | **kept**, payload_vision 64684d4, test `test_two_sizes_without_prior_are_not_labelled` (fails before) |
-| 2 | frame-599 fallback | At 1.95 m, a spurious largest ellipse (shadow/blob) became the only depth anchor, so no hypothesis survived and labels were lost. Anchoring on the next one or two size clusters as a fallback, accepted only with ≥ 3 labels, recovers them. | noisy f599 0.987 → 0.017 px; descent100_full f576 0.302 → 0.045, f590 0.261 → 0.037; 1.9-2.5 m p95 0.102 → 0.062 (descent100_full), 0.053 → 0.047 (noisy); nothing worse (`eval_lab_anchor3`) | **kept**, b40f516, test `test_spurious_largest_ellipse_does_not_block_labels` |
-| 3 | 2.8-3.0 m frames | Between 2.5 and 3 m, the outer edge of ring b2 blurs into the code band's edge (gap < 2 px), and the merged edge gets b2_out's label with a biased radius. Drop an edge whose next edge outward is a code-band edge closer than `label_merged_gap_px`. Thresholds 1.5, 2.0 and 2.5 px tested. | 2.0 px: noisy 2.5-3 m p95 0.306 → 0.046, max 0.319 → 0.053, overall p95 0.227 → 0.198; 3 frames worse by ≤ 0.031 px. 1.5 px: no change; 2.5 px: slightly worse at 1.9-2.5 m (`eval_gap*.json`) | **kept at 2.0 px**, 2aece37, test `test_edge_merged_with_code_band_is_not_labelled`; 1.5 and 2.5 **dropped** |
+| 1 | ≥ 3 ring sizes before prior-less labelling | With only two size clusters, the depth hypotheses alias (two sizes fit two depths), and a wrong label set passes the guards. Seen on noisy 4-10 m frames with only two size clusters; one-frame diagnosis with `diag_frame.py`. | noisy 4-10 m max 0.713 → 0.622 px; all nadir sequences identical (`eval_lab_min0` vs `eval_lab_min3`) | **kept**, payload_vision 5ff8c2c, test `test_two_sizes_without_prior_are_not_labelled` (fails before) |
+| 2 | frame-599 fallback | At 1.95 m, a spurious largest ellipse (shadow/blob) became the only depth anchor, so no hypothesis survived and labels were lost. Anchoring on the next one or two size clusters as a fallback, accepted only with ≥ 3 labels, recovers them. | noisy f599 0.987 → 0.017 px; descent100_full f576 0.302 → 0.045, f590 0.261 → 0.037; 1.9-2.5 m p95 0.102 → 0.062 (descent100_full), 0.053 → 0.047 (noisy); nothing worse (`eval_lab_anchor3`) | **kept**, d56f114, test `test_spurious_largest_ellipse_does_not_block_labels` |
+| 3 | 2.8-3.0 m frames | Between 2.5 and 3 m, the outer edge of ring b2 blurs into the code band's edge (gap < 2 px), and the merged edge gets b2_out's label with a biased radius. Drop an edge whose next edge outward is a code-band edge closer than `label_merged_gap_px`. Thresholds 1.5, 2.0 and 2.5 px tested. | 2.0 px: noisy 2.5-3 m p95 0.306 → 0.046, max 0.319 → 0.053, overall p95 0.227 → 0.198; 3 frames worse by ≤ 0.031 px. 1.5 px: no change; 2.5 px: slightly worse at 1.9-2.5 m (`eval_gap*.json`) | **kept at 2.0 px**, 2f4567a, test `test_edge_merged_with_code_band_is_not_labelled`; 1.5 and 2.5 **dropped** |
 | 4 | outer-ring edge bias (dual conic / partial area) | A dual-conic or partial-area edge fit would remove the blur bias of the outer edges at range. | not attempted for lack of time: the fit change touches every detection, so it needs its own full detector_eval (IDs, null margins), and the night's time went to passes 1-3. The residual labelled 4-10 m p95 is 0.215 px (noisy) and 0.264 px (descent100_full); whether outer-edge bias causes it was not measured | **dropped tonight**, carried as an open lead |
 | 5 | trust metric update | refresh the inputs for the post-fix baseline and tilt data | see below | **done**, `scripts/trust_v2.py` |
 | 6 | larger PBRT_MAX_SAMPLES / fewer passes | fewer, bigger passes amortise the per-pass cost | 4 / 3 / 2 / 1 passes: 13.4 / 13.1 / 13.0 / 13.3 s (spread 2 s within each); VRAM 3.4 → 7.1 GiB | **dropped** (no measurable gain, more VRAM and host commit) |

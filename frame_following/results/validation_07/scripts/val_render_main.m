@@ -2,19 +2,19 @@
 %   b   : current pipeline (K16 exe, mono stage, 128 spp), all 10 poses
 %   c   : high-sample reference, same pipeline at 1024 spp, all 10 poses
 %   a1  : original SETTINGS on the current code for the 4 tilted poses (61 wavelengths per ray via
-%         build_nir_s2r, 61-band camera stage), because the original commit e76f256 cannot tilt
-% The pure original (commit e76f256, nadir poses) is val_render_orig.m in a worktree.
+%         build_nir_s2r, 61-band camera stage), because the original commit 5f185b2 cannot tilt
+% The pure original (commit 5f185b2, nadir poses) is val_render_orig.m in a worktree.
 % Every render goes through s2r.renderLocal's gates. Stop between frames: sim2real/work/STOP_SWEEP.
-cd('%USERPROFILE%\projects\dbvf_studies\sim2real');
+cd([getenv('USERPROFILE') '\projects\dbvf_studies\sim2real']);
 startup_sim2real;                             % renderPayloadPoses runs s2r.isetInit (no workspace clear)
-tt = '%USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following';
+tt = [getenv('USERPROFILE') '\projects\dbvf_studies\tracking_tests\frame_following'];
 dataDir = fullfile(tt, 'results', 'validation_07', 'data');
 out = fullfile(tt, 'renders', 'validation_07');
 common = {'Rings', '0.055:0.075,0.095:0.125,0.130:0.148@k7', 'Floor', '0.010:0.025', 'KeepExr', true};
 which = getenv('VAL_SETS'); if isempty(which), which = 'b,c,a1'; end
 sets = strsplit(which, ',');
-k16 = '%USERPROFILE%\projects\pbrt-v4-cu129\build_nir_k16\pbrt.exe';
-s61 = '%USERPROFILE%\projects\pbrt-v4-cu129\build_nir_s2r\pbrt.exe';
+k16 = [getenv('USERPROFILE') '\projects\pbrt-v4-cu129\build_nir_k16\pbrt.exe'];
+s61 = [getenv('USERPROFILE') '\projects\pbrt-v4-cu129\build_nir_s2r\pbrt.exe'];
 for s = sets
     tS = tic;
     switch s{1}

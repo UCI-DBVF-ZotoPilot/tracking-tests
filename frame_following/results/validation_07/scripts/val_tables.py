@@ -20,7 +20,7 @@ V = HERE.parent
 FF = V.parents[1]
 R = FF / "renders" / "validation_07"
 LOGS = V / "data" / "logs"
-SETS = {"a_orig_e76f256": "a original (e76f256)", "a1_origsettings_tilt": "a' original settings, tilted",
+SETS = {"a_orig_e76f256": "a original (5f185b2)", "a1_origsettings_tilt": "a' original settings, tilted",
         "b_current": "b current", "c_ref1024": "c reference 1024 spp", "b_spp64": "b at 64 spp",
         "cap327680": "cap 327680", "cap524288": "cap 524288", "cap1048576": "cap 1048576", "cap1179648": "cap 1179648"}
 

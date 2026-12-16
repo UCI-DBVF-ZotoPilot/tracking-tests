@@ -56,7 +56,7 @@ calibrated K and distortion, then an ellipse fit. That splits each frame's error
 
 ![error vs height](error_vs_height.png)
 
-## Fix 1: sub-pixel gradient-maximum refit (payload_vision fe3e8ad)
+## Fix 1: sub-pixel gradient-maximum refit (payload_vision 5830a6b)
 
 Each group ellipse is refit on edge points found as the gradient maximum along its normals:
 - 96 angles;

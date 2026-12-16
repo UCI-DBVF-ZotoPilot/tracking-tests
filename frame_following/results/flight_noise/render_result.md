@@ -1,8 +1,8 @@
 # Flight-noise renders: smoke + moderate descent (2026-12-14/15)
 
 Approved by the user: render plan steps 0 and 1 only ("Yes, smoke + descent"). Steps 2-5 are not run.
-Renderer: sim2real 62205bc (optics fix; pose.json `optics_image_scale` = 1 on every frame), truth
-tracking_tests 1bc6db5, payload_vision d9c7303. Render frames are not versioned (`renders/` is ignored);
+Renderer: sim2real ab9e40d (optics fix; pose.json `optics_image_scale` = 1 on every frame), truth
+tracking_tests 0275a8d, payload_vision b73ebce. Render frames are not versioned (`renders/` is ignored);
 logs `renders_descent_noisy_moderate_s1_smoke3_20261214_231704.log`, `renders_descent_noisy_moderate_s1_20261214_231946.log`.
 
 ## Render

@@ -1,7 +1,7 @@
 # Ring labelling: result (2026-12-14)
 
-Implemented in payload_vision 8a5e7ec (`DetectorConfig.label_rings`, off by default), after the render
-geometry fix (sim2real 62205bc, truth tracking_tests 1bc6db5). Plan: `labelling_plan.md`.
+Implemented in payload_vision ff1618f (`DetectorConfig.label_rings`, off by default), after the render
+geometry fix (sim2real ab9e40d, truth tracking_tests 0275a8d). Plan: `labelling_plan.md`.
 
 **Update:** the 4 m limit is lifted (user, 2026-12-14): `label_max_depth_m` now defaults to no limit, so
 the labelled centre is used at every height; labelling itself stays off by default. The re-run with the

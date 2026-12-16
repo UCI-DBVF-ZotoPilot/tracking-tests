@@ -20,6 +20,6 @@ Headline numbers:
 - For comparison (not in a video): labelling OFF gives 0.111 / 0.434 / 0.581 px. Labelling ON without attitude gives 0.361 / 0.715 / 0.895 px: under tilt, labelling needs the gravity direction.
 
 Sources:
-- Script: results/flight_noise_mounted/scripts/make_videos.py (tracking_tests), payload_vision 2aece37. It re-tracks on the CPU exactly as accuracy_pass_2/scripts/evaluate.py --labelled --attitude does. It asserts the same found frames as data/eval_mounted_lab_att.json; the per-frame errors match within 0.00005 px.
+- Script: results/flight_noise_mounted/scripts/make_videos.py (tracking_tests), payload_vision 2f4567a. It re-tracks on the CPU exactly as accuracy_pass_2/scripts/evaluate.py --labelled --attitude does. It asserts the same found frames as data/eval_mounted_lab_att.json; the per-frame errors match within 0.00005 px.
 - Truth: truth.py via accuracy_pass_2/scripts/common.py, using camera_to_m. Every pose file has optics_image_scale = 1.
 - Report: results/flight_noise_mounted/render_result.md.

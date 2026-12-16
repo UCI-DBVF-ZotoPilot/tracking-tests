@@ -2,7 +2,7 @@
 
 Rendered exactly as `render_plan.md` says (launcher: `launch_render.ps1`, same command and environment
 variables), then tracked three ways on the CPU and made into two videos. Nothing failed.
-Versions: sim2real b6d34e4, payload_vision 2aece37 (clean), tracking_tests 808d74b + this commit.
+Versions: sim2real 58557b7 (was b6d34e4 before the 2026-12-15 history cleanup), payload_vision 2f4567a (clean), tracking_tests 7c1ac78 + this commit.
 Render frames are not versioned (`renders/` is ignored). The render log is
 `frame_following/renders_descent_mounted_light_s1_20261215_050313.log` (ignored by `renders_*.log`).
 
@@ -24,7 +24,7 @@ The wall time per frame is 18.7 s, faster than the 21.6 s prompt 07 measured (pb
 13.4-14.6 s there, 14.1 s mean here). The difference is in the per-frame overhead outside pbrt. Not investigated.
 Nothing else ran beside the render apart from the 5 s memory sampler.
 
-## Tracking (CPU, payload_vision 2aece37)
+## Tracking (CPU, payload_vision 2f4567a)
 
 All three runs found the payload on **601 / 601** frames: one full-frame search at frame 0, then ROI
 tracking. There were no lock losses, no lost frames, and no wrong locks (> 10 px). ID 7 was accepted on

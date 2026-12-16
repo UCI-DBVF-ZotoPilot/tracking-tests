@@ -13,7 +13,7 @@ Rendered: every frame a full pbrt render (no keyframe reprojection; sim2real spe
 194.9 min for 601 frames (19.5 s/frame, RTX 5080 Laptop, PBRT_MAX_SAMPLES 327680). The 601-frame
 sheet from `run_tracking.py` (72 MB) stays local in `renders/descent100_full/contact_sheet_all601.png`.
 
-Tracker fix (payload_vision 614edcf). The first run, with the shipped tracker, drifted from the
+Tracker fix (payload_vision 6960e90). The first run, with the shipped tracker, drifted from the
 full-frame answer below ~3.6 m (13 frames over 1 px, worst 1.81 px at 2.49 m), where the ROI starts
 being downscaled. Two causes: the downscaled crop was not a multiple of the factor, so the map back to
 frame pixels was off by w / (w // s) (a bug), and downscaling 40-80 px rings costs precision. With the

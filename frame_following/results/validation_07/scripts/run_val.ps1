@@ -4,17 +4,17 @@
 #   powershell -ExecutionPolicy Bypass -File run_val.ps1 -Jobs "orig:val_nadir1.csv"
 #   powershell -ExecutionPolicy Bypass -File run_val.ps1 -Jobs "main:b,c,a1;orig:val_nadir6.csv" -MaxSamples 327680
 # Jobs: ';'-separated "main:<sets>" (VAL_SETS for val_render_main.m) or "orig:<csv>" (VAL_ORIG_CSV for
-# val_render_orig.m, run with PYTHONPATH = the e76f256 worktree's python/).
+# val_render_orig.m, run with PYTHONPATH = the 5f185b2 worktree's python/).
 # Never kills anything: to stop, create sim2real\work\STOP_SWEEP (and the worktree's) between frames.
 # -KModel 16: the K16 sets (b, c) use sim2real's opt-in K16 lint memory model (S2R_LINT_LAMBDA_PER_RAY);
-# 61-wavelength sets never do (val_render_main.m clears it for a1; the e76f256 lint has no such option).
+# 61-wavelength sets never do (val_render_main.m clears it for a1; the 5f185b2 lint has no such option).
 param([string]$Jobs = 'orig:val_nadir1.csv', [string]$MaxSamples = '327680', [string]$Tag = 'val', [string]$KModel = '')
 $env:VAL_KMODEL = $KModel
 Remove-Item Env:S2R_LINT_LAMBDA_PER_RAY -ErrorAction SilentlyContinue
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$tt = '%USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following'
-$wt = '%USERPROFILE%\projects\dbvf_studies\sim2real_orig_e76f256'
+$tt = "$env:USERPROFILE\projects\dbvf_studies\tracking_tests\frame_following"
+$wt = "$env:USERPROFILE\projects\dbvf_studies\sim2real_orig_e76f256"
 $ts = Get-Date -Format 'yyyyMMdd_HHmmss'
 $logDir = Join-Path $tt 'results\validation_07\data\logs'
 New-Item -ItemType Directory -Force $logDir | Out-Null
@@ -54,7 +54,7 @@ try {
         & matlab -batch $m 2>&1 | ForEach-Object { "$_" } | Out-File -Encoding utf8 $log
         $ErrorActionPreference = 'Stop'
         "[run_val] $(Get-Date -Format s) job $kind exit $LASTEXITCODE" | Out-File -Append -Encoding utf8 (Join-Path $logDir "run_val_$ts.txt")
-        if (Test-Path '%USERPROFILE%\projects\dbvf_studies\sim2real\work\STOP_SWEEP') { break }
+        if (Test-Path "$env:USERPROFILE\projects\dbvf_studies\sim2real\work\STOP_SWEEP") { break }
     }
 } finally {
     New-Item -ItemType File $doneFlag -Force | Out-Null

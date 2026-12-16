@@ -2,8 +2,8 @@
 % (val_analyze.py). S = s2r.readMonoEXR(radiance.exr, pose radiance_scale): the same signal the mono
 % camera stage starts from (sum_b photons_b x QE_b x band width), on the 1344 x 840 overscan grid.
 % Writes fNNNN/mono.mat (S, single) next to each radiance.exr. CPU only, no pbrt.
-cd('%USERPROFILE%\projects\dbvf_studies\sim2real'); startup_sim2real; s2r.isetInit();
-root = '%USERPROFILE%\projects\dbvf_studies\tracking_tests\frame_following\renders\validation_07';
+cd([getenv('USERPROFILE') '\projects\dbvf_studies\sim2real']); startup_sim2real; s2r.isetInit();
+root = [getenv('USERPROFILE') '\projects\dbvf_studies\tracking_tests\frame_following\renders\validation_07'];
 exrs = dir(fullfile(root, '**', 'radiance.exr'));
 for i = 1:numel(exrs)
     d = exrs(i).folder; out = fullfile(d, 'mono.mat');

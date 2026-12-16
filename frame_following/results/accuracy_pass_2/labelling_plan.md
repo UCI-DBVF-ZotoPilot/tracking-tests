@@ -1,7 +1,7 @@
 # Ring labelling in payload_vision: plan (2026-12-14)
 
 > **Update, same day (implemented).** Section 4's "6.5 mm higher" was not a height: the twin's optics stage
-> magnified every render by 0.3 % (sim2real 62205bc fixes it; tracking_tests 1bc6db5 puts the legacy scale
+> magnified every render by 0.3 % (sim2real ab9e40d fixes it; tracking_tests 0275a8d puts the legacy scale
 > into the truth). With it, the band edges sit at the mesh heights (within 0.6 mm), so the shipped geometry
 > uses the mesh, not mesh + 6.5 mm. The numbers in sections 2 and 3 were measured against the old truth
 > and are superseded by `labelling_result.md`.
@@ -13,7 +13,7 @@ implementation. Numbers below are from existing `descent100_full`, `descent_A7`,
 
 ## 1. Why labelling
 
-After fix 1 (sub-pixel refit, payload_vision fe3e8ad), the detector's centre is the median of every ring
+After fix 1 (sub-pixel refit, payload_vision 5830a6b), the detector's centre is the median of every ring
 edge's ellipse centre. Two systematic errors are left, and both need to know *which physical edge* each
 ellipse is:
 

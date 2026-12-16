@@ -33,7 +33,7 @@ def ring_centre_px(camera_from, camera_up, payload_at, ring_z, camera_to=None):
     return uv[0], bool(ok[0])
 
 
-# The twin's optics stage magnified renders made before sim2real 62205bc (2026-12-14) about the image
+# The twin's optics stage magnified renders made before sim2real ab9e40d (2026-12-14) about the image
 # centre: ISETCam sized the optical image at the image distance f d/(d - f) for the central scene depth d
 # (1 m on the mono camera stage) with f = 914.7 px, against the render's focal length 914.513 px.
 LEGACY_F_OPTICS_PX = 914.7

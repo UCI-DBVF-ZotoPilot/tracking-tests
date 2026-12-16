@@ -1,8 +1,8 @@
 # Ring labelling with a tilted camera (2026-12-15)
 
-payload_vision 69c137d (`gravity_cam`: tilt-aware `centre_labelled`) and 972a314 (with an attitude the
+payload_vision 2f50dd2 (`gravity_cam`: tilt-aware `centre_labelled`) and 1b4dca3 (with an attitude the
 Tracker drops a depth prior that labels nothing). Request: the flight-noise result
-(`../flight_noise/render_result.md`, tracking_tests b10c455) found `centre_labelled` worse than `centre` on the
+(`../flight_noise/render_result.md`, tracking_tests 95dc910) found `centre_labelled` worse than `centre` on the
 tilted moderate descent. CPU only; no renders.
 
 ## What was wrong
@@ -57,4 +57,4 @@ Four nadir sequences, `centre_labelled` (gravity from pose.json, i.e. (0, 0, 1))
 - f599 (1.97 m): no labels, falls back to `centre` (0.987 px).
 - 2.8-3.0 m (f520-535): 0.25-0.32 px, about `centre`'s error there; not investigated.
 - Dropping a prior that labels nothing could also apply without an attitude (no change on the nadir runs).
-- The truth for these renders has no magnification term (optics_image_scale 1, sim2real 62205bc).
+- The truth for these renders has no magnification term (optics_image_scale 1, sim2real ab9e40d).
