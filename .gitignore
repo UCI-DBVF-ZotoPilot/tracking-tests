@@ -7,3 +7,5 @@ detector_eval/out/sheet.png
 # Videos and preview frames stay local (large; some may be third-party footage)
 *.mp4
 frame_following/results/time_of_day/previews/
+# Real camera captures (can show people or rooms) never go in git; they live in %TEMP%\sim2real\captures
+captures/
