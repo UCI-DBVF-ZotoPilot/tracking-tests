@@ -6,7 +6,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-out_dir = Path(r"%USERPROFILE%/projects/dbvf_studies/tracking_tests/detector_eval/out")
+out_dir = Path(__file__).resolve().parent / "out"
 dst = Path(sys.argv[1])
 rows = json.load(open(out_dir / "eval_results.json"))["rows"]
 by = {f"{r['set']}__{r['pose']}": r for r in rows}
