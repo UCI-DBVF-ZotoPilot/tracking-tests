@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 detector_eval/out/overlays/
 detector_eval/out/sheet.png
+# Videos and preview frames stay local (large; some may be third-party footage)
+*.mp4
+frame_following/results/time_of_day/previews/
